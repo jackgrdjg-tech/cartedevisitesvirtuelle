@@ -1,1672 +1,2139 @@
+<!-- index.html -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GRD Solutions Numériques | Le numérique accessible à tous — Jean-Jacques GRUNDIG</title>
-  <meta name="description" content="GRD Solutions Numériques à Saint-Gervais-sur-Roubion (Drôme). Applications pratiques pour thérapeutes holistiques, outils web autonomes et création de sites vitrines minimalistes sans hébergement payant.">
-  <meta name="keywords" content="GRD Solutions Numériques, Jean-Jacques GRUNDIG, applications thérapeutes, Bilan Énergétique, Bons Cadeaux, Concours QR code, Mon Carnet de Recettes, Régie Multiposte Pro, création site vitrine minimaliste, Saint-Gervais-sur-Roubion, Montélimar, Drôme">
-  <meta name="author" content="Jean-Jacques GRUNDIG">
-  <meta name="robots" content="index, follow">
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="GRD Solutions Numériques | Le numérique accessible à tous">
-  <meta property="og:description" content="Applications dédiées aux thérapeutes holistiques, utilitaires web autonomes et création de sites vitrines minimalistes sans hébergement payant.">
-  <meta property="og:image" content="./Logo GRD Solutions Numeriques.jpg">
-
-  <!-- Google Fonts : Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Données Structurées Schema.org : ProfessionalService -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "GRD Solutions Numériques",
-    "slogan": "Le numérique accessible à tous.",
-    "image": "./Logo GRD Solutions Numeriques.jpg",
-    "telephone": "+33686907768",
-    "email": "grdjack@yahoo.fr",
-    "founder": {
-      "@type": "Person",
-      "name": "Jean-Jacques GRUNDIG",
-      "jobTitle": "Créateur de solutions numériques & auto-entrepreneur"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "1 impasse des Oliviers",
-      "addressLocality": "Saint-Gervais-sur-Roubion",
-      "postalCode": "26160",
-      "addressRegion": "Drôme",
-      "addressCountry": "FR"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 44.582845,
-      "longitude": 4.877884
-    },
-    "areaServed": [
-      { "@type": "City", "name": "Saint-Gervais-sur-Roubion" },
-      { "@type": "City", "name": "Montélimar" },
-      { "@type": "AdministrativeArea", "name": "Drôme-Ardèche" },
-      { "@type": "Country", "name": "France" }
-    ],
-    "priceRange": "0€ - 250€"
-  }
-  </script>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#124420" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Cartes de Visite Wallet — GRD Solutions Numériques</title>
   <style>
-    /* Palette principale : bleu marine/nuit, bleu roi et vert (aucun jaune, ambre ou orange) */
     :root {
-      --primary: #1e3a8a;
-      --primary-dark: #0f172a;
-      --primary-hover: #172554;
-      --primary-light: #eff6ff;
-      --primary-border: #bfdbfe;
-
-      --royal: #1d4ed8;
-      --royal-soft: #2563eb;
-      --royal-hover: #1e40af;
-      --royal-light: #eff6ff;
-      --royal-border: #bfdbfe;
-
-      --green: #059669;
-      --green-soft: #10b981;
-      --green-light: #ecfdf5;
-      --green-border: #a7f3d0;
-
-      --bg-page: #f8fafc;
-      --bg-surface: #ffffff;
-      --bg-alt: #f1f5f9;
-
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --text-light: #64748b;
-      --border-color: #e2e8f0;
-
-      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.09);
-      --radius: 14px;
-      --radius-lg: 18px;
+      --fond-page: #eef2ef;
+      --fond-bloc: #ffffff;
+      --texte-principal: #18221b;
+      --texte-secondaire: #4f5f54;
+      --bordure: #d6dfd9;
+      --accent: #1e6b34;
+      --accent-fonce: #124420;
+      --bleu-grd: #163c72;
+      --rayon: 16px;
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      font-family: var(--font-sans);
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--fond-page);
+      color: var(--texte-principal);
+      line-height: 1.45;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-      transition: all 0.2s ease;
+    /* Écran d'accueil à l'ouverture de l'application */
+    .ecran-accueil-grd {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(160deg, #f4f7f5 0%, #e4ede7 100%);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
+      overflow-y: auto;
     }
 
-    img {
-      max-width: 100%;
+    .ecran-accueil-grd.cache {
+      display: none;
+    }
+
+    .carte-accueil-grd {
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      border: 1px solid var(--bordure);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 16px 40px rgba(18, 68, 32, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .accueil-logo-boite {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 6px;
+    }
+
+    .accueil-logo-boite img {
+      max-width: 310px;
+      width: 100%;
       height: auto;
       display: block;
     }
 
-    .container {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* ================= HEADER STICKY ================= */
-    header {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 78px;
-      gap: 16px;
-    }
-
-    .logo-link {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-shrink: 0;
-    }
-
-    .logo-img {
-      height: 52px;
-      width: auto;
-      object-fit: contain;
-      border-radius: 6px;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-light);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .nav-links a {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .nav-links a:hover {
-      color: var(--royal);
-    }
-
-    .mobile-menu-btn {
+    .accueil-logo-secours {
       display: none;
-      background: var(--bg-alt);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 1.1rem;
-      color: var(--primary-dark);
-      cursor: pointer;
-    }
-
-    /* ================= BOUTONS ================= */
-    .btn-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 22px;
-      border-radius: 50px;
-      background: var(--primary);
-      color: #ffffff !important;
-      font-weight: 700;
-      font-size: 0.9rem;
-      border: 1.5px solid transparent;
-      cursor: pointer;
-      transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
-    }
-
-    .btn-cta:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.22);
-    }
-
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 9px 18px;
-      border-radius: 50px;
-      background: #ffffff;
-      border: 1.5px solid var(--primary);
-      color: var(--primary) !important;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-outline:hover {
-      background: var(--primary-light);
-      transform: translateY(-1px);
-    }
-
-    .btn-royal {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 9px 16px;
-      border-radius: 50px;
-      background: var(--royal-light);
-      border: 1.5px solid var(--royal-border);
-      color: var(--royal) !important;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-royal:hover {
-      background: #dbeafe;
-      border-color: var(--royal-soft);
-      color: var(--royal-hover) !important;
-      transform: translateY(-1px);
-    }
-
-    .btn-green {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 9px 18px;
-      border-radius: 50px;
-      background: var(--green);
-      border: 1.5px solid var(--green);
-      color: #ffffff !important;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-green:hover {
-      background: #047857;
-      transform: translateY(-1px);
-    }
-
-    /* ================= HERO ================= */
-    .hero {
-      padding: 68px 0 76px;
-      text-align: center;
-      background: linear-gradient(180deg, #ffffff 0%, var(--bg-page) 100%);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .hero-content {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .hero-emblem {
-      margin: 0 auto 24px;
-      max-height: 150px;
-      width: auto;
-      object-fit: contain;
-      border-radius: 12px;
-      box-shadow: var(--shadow-sm);
-      background: #ffffff;
-      padding: 10px 18px;
-      border: 1px solid var(--border-color);
-    }
-
-    .hero-badge-top {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-transform: uppercase;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--primary);
-      background: var(--primary-light);
-      border: 1px solid var(--primary-border);
-      padding: 6px 16px;
-      border-radius: 30px;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4.2vw, 3.1rem);
-      font-weight: 800;
-      line-height: 1.18;
-      color: var(--primary-dark);
-      margin-bottom: 18px;
-      letter-spacing: -0.02em;
-    }
-
-    .hero h1 span {
-      color: var(--royal);
-    }
-
-    .hero-divider {
-      width: 72px;
-      height: 4px;
-      border-radius: 4px;
-      background: linear-gradient(90deg, var(--primary-dark) 0%, var(--royal-soft) 55%, var(--green-soft) 100%);
-      margin: 0 auto 22px;
-    }
-
-    .hero p {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      margin-bottom: 30px;
-      max-width: 720px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 36px;
-    }
-
-    .hero-actions .btn-cta,
-    .hero-actions .btn-outline {
-      padding: 12px 26px;
-      font-size: 0.96rem;
-    }
-
-    .hero-badges {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px 24px;
-      list-style: none;
-      padding-top: 22px;
-      border-top: 1px solid var(--border-color);
-    }
-
-    .hero-badges li {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .hero-badges li::before {
-      content: "✓";
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--green-light);
-      color: var(--green);
-      font-size: 0.72rem;
-      font-weight: 800;
-    }
-
-    /* ================= SECTIONS ================= */
-    section {
-      padding: 76px 0;
-    }
-
-    .bg-alt {
-      background-color: var(--bg-alt);
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 760px;
-      margin: 0 auto 48px;
-    }
-
-    .section-eyebrow {
-      display: inline-block;
-      text-transform: uppercase;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: var(--royal);
-      margin-bottom: 10px;
-    }
-
-    .section-eyebrow.green {
-      color: var(--green);
-    }
-
-    .section-header h2 {
-      font-size: clamp(1.75rem, 3vw, 2.35rem);
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 14px;
-      line-height: 1.2;
-      letter-spacing: -0.015em;
-    }
-
-    .section-divider {
-      width: 52px;
-      height: 3px;
-      border-radius: 3px;
-      background: var(--royal);
-      margin: 0 auto 16px;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 1.02rem;
-    }
-
-    /* ================= CARTES APPLICATIONS ================= */
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    .apps-grid.cols-2 {
-      grid-template-columns: repeat(2, 1fr);
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .app-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-
-    .app-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--royal-border);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
-    .app-icon-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: var(--primary-light);
-      color: var(--primary);
-      display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 1.45rem;
-      flex-shrink: 0;
+      gap: 3px;
     }
 
-    .app-icon-box.green {
-      background: var(--green-light);
-      color: var(--green);
-      border: 1px solid var(--green-border);
-    }
-
-    .app-icon-box.royal {
-      background: var(--royal-light);
-      color: var(--royal);
-      border: 1px solid var(--royal-border);
-    }
-
-    .status-badges {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .badge-blue {
-      background: #f1f5f9;
-      color: var(--primary);
-      border: 1px solid var(--border-color);
-    }
-
-    .badge-green {
-      background: var(--green-light);
-      color: var(--green);
-      border: 1px solid var(--green-border);
-    }
-
-    .badge-royal {
-      background: var(--royal-light);
-      color: var(--royal);
-      border: 1px solid var(--royal-border);
-    }
-
-    a.badge-royal,
-    button.badge-royal {
-      cursor: pointer;
-      font-family: inherit;
-      transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
-    }
-
-    a.badge-royal:hover,
-    button.badge-royal:hover {
-      background: #dbeafe;
-      border-color: var(--royal-soft);
-      color: var(--royal-hover);
-      transform: translateY(-1px);
-    }
-
-    .app-title {
-      font-size: 1.32rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 4px;
-      line-height: 1.25;
-    }
-
-    .app-subtitle {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--royal);
-      margin-bottom: 12px;
-    }
-
-    .app-description {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      line-height: 1.58;
-      margin-bottom: 16px;
-    }
-
-    .app-features {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 18px;
-      padding-left: 0;
-    }
-
-    .app-features li {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .app-features li::before {
-      content: "•";
-      color: var(--green-soft);
+    .accueil-logo-secours .marque-grd {
+      font-size: 2rem;
       font-weight: 900;
-      font-size: 1.15rem;
+      color: var(--bleu-grd);
+      letter-spacing: 0.04em;
       line-height: 1;
     }
 
-    .app-footer {
-      border-top: 1px solid var(--border-color);
-      padding-top: 16px;
+    .accueil-logo-secours .sous-marque-grd {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--bleu-grd);
+    }
+
+    .accueil-logo-secours .slogan-grd {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #2f4858;
+    }
+
+    .accueil-texte {
       display: flex;
       flex-direction: column;
       gap: 10px;
+      font-size: 0.95rem;
+      color: var(--texte-principal);
     }
 
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
+    .accueil-texte h2 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--accent-fonce);
     }
 
-    .price-label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-light);
+    .accueil-texte p {
+      color: var(--texte-secondaire);
     }
 
-    .price-value {
-      font-size: 1.38rem;
+    .badge-offert {
+      display: inline-block;
+      align-self: center;
+      background: #e6f4ea;
+      color: var(--accent-fonce);
+      border: 1px solid #b7dfc2;
       font-weight: 800;
-      color: var(--primary-dark);
+      font-size: 0.84rem;
+      padding: 5px 12px;
+      border-radius: 999px;
     }
 
-    .price-value.green {
-      color: var(--green);
-    }
-
-    .price-value.royal {
-      color: var(--royal);
-    }
-
-    .price-note {
-      font-size: 0.78rem;
-      color: var(--text-light);
-      line-height: 1.45;
-    }
-
-    .card-actions {
+    .accueil-actions {
+      width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       margin-top: 4px;
     }
 
-    .card-actions-row {
-      display: flex;
+    .bouton-exemples-grd {
+      background: #eef3f8;
+      color: var(--bleu-grd);
+      border: 1.5px solid #c6d6e8;
+      width: 100%;
+      text-decoration: none;
+    }
+
+    header {
+      background: var(--accent-fonce);
+      color: #ffffff;
+      padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    header h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    header p {
+      font-size: 0.78rem;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    /* Barre d'onglets rapide mobile (Masquée sur grand écran) */
+    .barre-onglets-mobile {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .card-actions-row a,
-    .card-actions-row button {
-      flex: 1;
-      min-width: 120px;
-    }
-
-    /* ================= SITE VITRINE FEATURE ================= */
-    .showcase-wrap {
-      max-width: 900px;
+      padding: 10px 12px 0;
+      max-width: 1020px;
       margin: 0 auto;
     }
 
-    .showcase-card {
-      background: var(--bg-surface);
-      border: 2px solid var(--primary);
-      border-radius: var(--radius-lg);
-      padding: 36px;
-      box-shadow: var(--shadow-md);
-      display: grid;
-      grid-template-columns: 1.4fr 0.85fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    .showcase-highlights {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      list-style: none;
-      margin-top: 18px;
-    }
-
-    .showcase-highlights li {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .showcase-highlights li::before {
-      content: "✓";
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--green-light);
-      color: var(--green);
-      font-size: 0.72rem;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .showcase-price-panel {
-      background: var(--primary-light);
-      border: 1px solid var(--primary-border);
-      border-radius: var(--radius);
-      padding: 24px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .showcase-price-big {
-      font-size: 2.5rem;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.1;
-    }
-
-    /* ================= À PROPOS ================= */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 44px;
-      align-items: center;
-    }
-
-    .about-text h2 {
-      font-size: clamp(1.75rem, 3vw, 2.25rem);
-      font-weight: 800;
-      margin-bottom: 16px;
-      line-height: 1.25;
-      color: var(--primary-dark);
-    }
-
-    .about-text p {
-      color: var(--text-muted);
-      margin-bottom: 14px;
-      font-size: 0.98rem;
-    }
-
-    .about-points {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    .about-points li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 600;
-      font-size: 0.94rem;
-      color: var(--text-main);
-    }
-
-    .about-points li::before {
-      content: "✓";
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--green-light);
-      color: var(--green);
-      font-size: 0.8rem;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .about-card-stats {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-sm);
-      display: grid;
-      gap: 18px;
-    }
-
-    .stat-item {
-      border-left: 4px solid var(--primary);
-      padding-left: 16px;
-    }
-
-    .stat-item.green {
-      border-left-color: var(--green);
-    }
-
-    .stat-item.royal {
-      border-left-color: var(--royal);
-    }
-
-    .stat-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 2px;
-    }
-
-    .stat-desc {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    /* ================= CONTACT ================= */
-    .contact-card-wrapper {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 36px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 40px;
-      box-shadow: var(--shadow-md);
-    }
-
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 5px;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.94rem;
-      background: var(--bg-page);
-      color: var(--text-main);
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--royal);
+    .onglet-mobile {
+      border: 1.5px solid var(--bordure);
       background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
-    }
-
-    .contact-details-list {
-      list-style: none;
-      display: grid;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .contact-details-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 0.95rem;
-      color: var(--text-muted);
-    }
-
-    .contact-details-list strong {
-      color: var(--primary-dark);
-    }
-
-    .contact-details-list a {
-      color: var(--royal);
-      font-weight: 700;
-    }
-
-    .contact-details-list a:hover {
-      text-decoration: underline;
-    }
-
-    .map-box {
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid var(--border-color);
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* ================= FOOTER ================= */
-    footer {
-      background: var(--primary-dark);
-      color: #cbd5e1;
-      padding: 54px 0 28px;
-      border-top: 1px solid #1e293b;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 16px;
-    }
-
-    /* Cartouche blanc arrondi pour préserver les couleurs originales du logo */
-    .footer-logo-badge {
-      background: #ffffff;
-      padding: 8px 16px;
+      color: var(--texte-principal);
       border-radius: 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      padding: 10px 8px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
     }
 
-    .footer-logo-badge img {
-      height: 54px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    .footer-tagline {
-      font-size: 1rem;
-      font-weight: 600;
-      color: #e2e8f0;
-    }
-
-    .footer-contacts {
-      display: flex;
-      gap: 12px 20px;
-      flex-wrap: wrap;
-      justify-content: center;
-      font-size: 0.88rem;
-      color: #94a3b8;
-    }
-
-    .footer-contacts a:hover {
+    .onglet-mobile.actif {
+      background: var(--accent);
+      border-color: var(--accent);
       color: #ffffff;
     }
 
-    .footer-tva-note {
-      font-size: 0.82rem;
-      color: #94a3b8;
-      font-style: italic;
-    }
-
-    .footer-bottom {
-      width: 100%;
-      border-top: 1px solid #1e293b;
-      margin-top: 18px;
-      padding-top: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.84rem;
-      color: #94a3b8;
-    }
-
-    /* ================= MODALE MENTIONS LÉGALES ================= */
-    dialog#legal-modal {
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 32px;
-      max-width: 740px;
-      width: 92%;
-      margin: auto;
-      background: var(--bg-surface);
-      color: var(--text-main);
-      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28);
-      font-family: var(--font-sans);
-    }
-
-    dialog#legal-modal::backdrop {
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(4px);
-    }
-
-    /* ================= RESPONSIVE ================= */
-    @media (max-width: 960px) {
-      .apps-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .showcase-card {
-        grid-template-columns: 1fr;
-        padding: 28px;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 820px) {
-      .nav-links {
+    @media (min-width: 820px) {
+      .barre-onglets-mobile {
         display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: #ffffff;
-        border-bottom: 1px solid var(--border-color);
-        flex-direction: column;
-        padding: 18px 24px;
-        gap: 14px;
-        box-shadow: var(--shadow-md);
       }
-
-      .nav-links.open {
-        display: flex;
+      body {
+        padding-bottom: 40px;
       }
+    }
 
-      .mobile-menu-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+    .conteneur {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .conteneur {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+        padding: 18px;
       }
+    }
 
-      .apps-grid,
-      .apps-grid.cols-2 {
-        grid-template-columns: 1fr;
+    .panneau {
+      background: var(--fond-bloc);
+      border: 1px solid var(--bordure);
+      border-radius: var(--rayon);
+      padding: 15px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    @media (max-width: 819px) {
+      .panneau.masque-mobile {
+        display: none;
       }
+    }
 
-      .contact-card-wrapper {
-        grid-template-columns: 1fr;
-        padding: 24px;
+    .panneau h2 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--accent-fonce);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .barre-cartes {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 4px;
+      width: 100%;
+    }
+
+    .puce-carte {
+      border: 1.5px solid var(--bordure);
+      background: #f8faf9;
+      color: var(--texte-principal);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .puce-carte.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .grille-champs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    @media (min-width: 540px) {
+      .grille-champs.deux-colonnes {
+        grid-template-columns: 1fr 1fr;
       }
+    }
 
-      .form-grid-2,
-      .showcase-highlights {
-        grid-template-columns: 1fr;
+    .champ {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .champ label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--texte-secondaire);
+    }
+
+    .champ input,
+    .champ textarea,
+    .champ select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--bordure);
+      border-radius: 10px;
+      font-size: 16px;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--texte-principal);
+    }
+
+    .champ input:focus,
+    .champ textarea:focus,
+    .champ select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .champ textarea {
+      min-height: 64px;
+      resize: vertical;
+    }
+
+    .ligne-couleurs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .pastille-couleur {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1.5px var(--bordure);
+      cursor: pointer;
+    }
+
+    .pastille-couleur.active {
+      box-shadow: 0 0 0 2.5px #111111;
+      transform: scale(1.08);
+    }
+
+    .bouton {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s;
+    }
+
+    .bouton:active {
+      transform: scale(0.98);
+    }
+
+    .bouton-principal {
+      background: var(--accent);
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .bouton-secondaire {
+      background: #e9efeb;
+      color: var(--texte-principal);
+      width: 100%;
+    }
+
+    .bouton-danger {
+      background: #fdecec;
+      color: #a61d24;
+      width: 100%;
+    }
+
+    .actions-principales {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .actions-secondaires {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .bloc-sauvegarde {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--bordure);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bloc-sauvegarde-titre {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--accent-fonce);
+    }
+
+    .bloc-sauvegarde-desc {
+      font-size: 0.8rem;
+      color: var(--texte-secondaire);
+    }
+
+    /* Aperçu carte */
+    .cadre-apercu {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .carte-visuelle {
+      width: 100%;
+      max-width: 360px;
+      border-radius: 24px;
+      padding: 20px 16px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      transition: background 0.2s;
+    }
+
+    .carte-entreprise {
+      background: rgba(0, 0, 0, 0.36);
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 800;
+    }
+
+    .carte-identite {
+      background: rgba(0, 0, 0, 0.45);
+      padding: 10px 14px;
+      border-radius: 16px;
+      width: 100%;
+    }
+
+    .carte-nom {
+      font-size: 1.42rem;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .carte-activite {
+      font-size: 0.86rem;
+      opacity: 0.92;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .carte-qr-boite {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+      min-width: 204px;
+      min-height: 204px;
+    }
+
+    .carte-qr-boite canvas {
+      display: block;
+      width: 180px;
+      height: 180px;
+    }
+
+    .carte-pied {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .carte-badge-info {
+      background: rgba(0, 0, 0, 0.44);
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      max-width: 100%;
+      word-break: break-word;
+    }
+
+    .carte-mention-scan {
+      font-size: 0.78rem;
+      opacity: 0.9;
+      font-weight: 600;
+    }
+
+    .message-statut {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-fonce);
+      background: #e6f4ea;
+      border: 1px solid #b7dfc2;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-align: center;
+      width: 100%;
+      display: none;
+    }
+
+    .message-statut.visible {
+      display: block;
+    }
+
+    .encart-aide {
+      background: #f5f9f6;
+      border: 1px solid #d4e3d8;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.84rem;
+      color: var(--texte-secondaire);
+      width: 100%;
+    }
+
+    .encart-aide strong {
+      color: var(--texte-principal);
+    }
+
+    .encart-aide ol {
+      margin-left: 18px;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Bloc signature cadeau / promotion GRD Solutions Numériques (3 lignes empilées) */
+    .conteneur-signature {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    @media (min-width: 820px) {
+      .conteneur-signature {
+        padding: 0 18px;
       }
+    }
 
-      .footer-bottom {
-        justify-content: center;
-        text-align: center;
+    .bloc-signature-grd {
+      background: #ffffff;
+      border: 1px solid var(--bordure);
+      border-radius: var(--rayon);
+      padding: 18px 15px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .ligne-signature-logo {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .ligne-signature-logo img {
+      max-width: 280px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .logo-secours-texte {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .logo-secours-texte .marque-grd {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--bleu-grd);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .logo-secours-texte .sous-marque-grd {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--bleu-grd);
+    }
+
+    .logo-secours-texte .slogan-grd {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #2f4858;
+    }
+
+    .ligne-signature-descriptif {
+      max-width: 720px;
+      font-size: 0.9rem;
+      color: var(--texte-principal);
+    }
+
+    .ligne-signature-descriptif .titre-grd {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--accent-fonce);
+      margin-bottom: 4px;
+    }
+
+    .ligne-signature-descriptif p {
+      color: var(--texte-secondaire);
+    }
+
+    .ligne-signature-coordonnees {
+      width: 100%;
+      max-width: 720px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--texte-principal);
+      background: #f4f8f5;
+      border: 1px solid #dde7e0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      line-height: 1.6;
+    }
+
+    /* Barre d'action fixe en bas sur smartphone */
+    .barre-flottante-mobile {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--bordure);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 8px;
+      z-index: 40;
+      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .barre-flottante-mobile .bouton {
+      padding: 12px 10px;
+      font-size: 0.88rem;
+    }
+
+    @media (min-width: 820px) {
+      .barre-flottante-mobile {
+        display: none;
       }
     }
   </style>
 </head>
-<body id="haut">
-
-  <!-- 1. HEADER STICKY -->
-  <header>
-    <div class="container header-inner">
-      <a href="#haut" class="logo-link">
-        <img src="./Logo GRD Solutions Numeriques.jpg" alt="GRD Solutions Numériques" class="logo-img">
-        <div class="brand-text">
-          <span class="brand-title">GRD Solutions Numériques</span>
-          <span class="brand-sub">Le numérique accessible à tous.</span>
+<body>
+  <!-- Écran d'accueil affiché à l'ouverture de l'application -->
+  <div class="ecran-accueil-grd" id="ecranAccueilGrd" role="dialog" aria-modal="true" aria-labelledby="titreAccueilGrd">
+    <div class="carte-accueil-grd">
+      <div class="accueil-logo-boite">
+        <img
+          src="Logo%20GRD%20Solutions%20Numeriques.jpg"
+          alt="Logo GRD Solutions Numériques"
+          onerror="this.style.display='none'; document.getElementById('accueilLogoSecours').style.display='flex';"
+        />
+        <div class="accueil-logo-secours" id="accueilLogoSecours">
+          <div class="marque-grd">GRD</div>
+          <div class="sous-marque-grd">Solutions Numériques</div>
+          <div class="slogan-grd">Le numérique accessible à tous.</div>
         </div>
-      </a>
+      </div>
 
-      <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Ouvrir le menu">☰</button>
+      <span class="badge-offert">Application offerte</span>
 
-      <nav class="nav-links" id="main-nav" aria-label="Navigation principale">
-        <a href="#therapeutes">Thérapeutes</a>
-        <a href="#autres-applis">Autres applis</a>
-        <a href="#sites-vitrines">Sites vitrines</a>
-        <a href="#a-propos">À propos</a>
-        <a href="#contact" class="btn-cta" onclick="reinitialiserFormulaire()">Contact</a>
-      </nav>
+      <div class="accueil-texte">
+        <h2 id="titreAccueilGrd">GRD Solutions Numériques</h2>
+        <p>
+          <strong>GRD Solutions Numériques</strong> conçoit et développe des petites applications simples, autonomes et adaptées aux besoins concrets des professionnels, artisans, thérapeutes et associations.
+        </p>
+        <p>
+          Cette application de création de cartes de visite QR code vous est <strong>offerte gratuitement</strong>.
+        </p>
+      </div>
+
+      <div class="accueil-actions">
+        <button type="button" class="bouton bouton-principal" id="boutonOuvrirApplication">
+          Ouvrir l'application de cartes
+        </button>
+        <a
+          href="https://grd-solutions-numeriques.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bouton bouton-exemples-grd"
+          id="lienExemplesApplications"
+        >
+          Découvrir les applications &amp; réalisations GRD
+        </a>
+      </div>
     </div>
+  </div>
+
+  <header>
+    <h1>Cartes de Visite &amp; Pass Wallet</h1>
+    <p>Crée ta carte QR contact — Offert par GRD Solutions Numériques</p>
   </header>
 
-  <main>
-    <!-- 2. SECTION HÉROS -->
-    <section class="hero">
-      <div class="container hero-content">
-        <img src="./Logo GRD Solutions Numeriques.jpg" alt="GRD Solutions Numériques" class="hero-emblem">
-        <div>
-          <span class="hero-badge-top">GRD Solutions Numériques — Le numérique accessible à tous.</span>
-        </div>
-        <h1>Des solutions numériques <span>simples, fiables et accessibles</span></h1>
-        <div class="hero-divider"></div>
-        <p>Applications métier pour thérapeutes holistiques, outils web autonomes et création de sites vitrines minimalistes, pensés pour être concrets et faciles à prendre en main.</p>
+  <!-- Navigation rapide sur smartphone -->
+  <nav class="barre-onglets-mobile" aria-label="Navigation mobile">
+    <button type="button" class="onglet-mobile actif" id="ongletMobileSaisie">1. Saisir mes infos</button>
+    <button type="button" class="onglet-mobile" id="ongletMobileApercu">2. Voir carte &amp; QR</button>
+  </nav>
 
-        <div class="hero-actions">
-          <a href="#therapeutes" class="btn-cta">Découvrir le catalogue</a>
-          <a href="#contact" class="btn-outline" onclick="reinitialiserFormulaire()">Prendre contact</a>
+  <main class="conteneur">
+    <!-- Colonne Formulaire -->
+    <section class="panneau" id="sectionSaisie">
+      <h2>
+        <span>1. Informations de la carte</span>
+        <button type="button" class="puce-carte active" id="boutonNouvelleCarte" style="padding: 7px 12px; font-size: 0.82rem;">+ Nouvelle carte</button>
+      </h2>
+
+      <div class="barre-cartes" id="listeCartesSaisie"></div>
+
+      <div class="grille-champs">
+        <div class="champ">
+          <label for="champLibelleCarte">Nom de l'onglet / fiche</label>
+          <input type="text" id="champLibelleCarte" placeholder="Ex : Carte principale" />
         </div>
 
-        <ul class="hero-badges">
-          <li>Zéro usine à gaz</li>
-          <li>Accès gratuit ou essai sur demande</li>
-          <li>Sans hébergement payant pour les sites vitrines</li>
-          <li>Interlocuteur direct dans la Drôme</li>
-        </ul>
+        <div class="grille-champs deux-colonnes">
+          <div class="champ">
+            <label for="champEntreprise">Entreprise / Enseigne</label>
+            <input type="text" id="champEntreprise" placeholder="Nom de l'entreprise" />
+          </div>
+          <div class="champ">
+            <label for="champActivite">Fonction / Activité</label>
+            <input type="text" id="champActivite" placeholder="Ex : Artisan, Consultant..." />
+          </div>
+        </div>
+
+        <div class="grille-champs deux-colonnes">
+          <div class="champ">
+            <label for="champPrenom">Prénom</label>
+            <input type="text" id="champPrenom" autocomplete="given-name" placeholder="Prénom" />
+          </div>
+          <div class="champ">
+            <label for="champNom">Nom</label>
+            <input type="text" id="champNom" autocomplete="family-name" placeholder="NOM" />
+          </div>
+        </div>
+
+        <div class="grille-champs deux-colonnes">
+          <div class="champ">
+            <label for="champTelephone">Téléphone</label>
+            <input type="tel" id="champTelephone" inputmode="tel" autocomplete="tel" placeholder="06 00 00 00 00" />
+          </div>
+          <div class="champ">
+            <label for="champEmail">E-mail</label>
+            <input type="email" id="champEmail" inputmode="email" autocomplete="email" placeholder="contact@exemple.fr" />
+          </div>
+        </div>
+
+        <div class="grille-champs deux-colonnes">
+          <div class="champ">
+            <label for="champSiteWeb">Site web</label>
+            <input type="url" id="champSiteWeb" inputmode="url" placeholder="https://www.exemple.fr" />
+          </div>
+          <div class="champ">
+            <label for="champVille">Adresse / Ville</label>
+            <input type="text" id="champVille" placeholder="Code postal et ville" />
+          </div>
+        </div>
+
+        <div class="grille-champs deux-colonnes">
+          <div class="champ">
+            <label for="champFacebook">Page Facebook</label>
+            <input type="url" id="champFacebook" inputmode="url" placeholder="https://facebook.com/..." />
+          </div>
+          <div class="champ">
+            <label for="champInstagram">Instagram</label>
+            <input type="text" id="champInstagram" placeholder="@moncompte ou lien" />
+          </div>
+        </div>
+
+        <div class="grille-champs deux-colonnes">
+          <div class="champ">
+            <label for="champTiktok">TikTok</label>
+            <input type="text" id="champTiktok" placeholder="@moncompte ou lien" />
+          </div>
+          <div class="champ">
+            <label for="champAutresReseaux">Autres réseaux (LinkedIn, YouTube...)</label>
+            <input type="text" id="champAutresReseaux" placeholder="Lien ou identifiant" />
+          </div>
+        </div>
+
+        <div class="champ">
+          <label for="champNote">Description / Prestations (ajoutée dans la fiche contact)</label>
+          <textarea id="champNote" placeholder="Activités, spécialités, horaires..."></textarea>
+        </div>
+
+        <div class="champ">
+          <label for="champModeQr">Contenu encodé dans le QR code</label>
+          <select id="champModeQr">
+            <option value="vcard">Fiche Contact complète (ajout direct aux contacts)</option>
+            <option value="lien">Lien direct vers le site web uniquement</option>
+          </select>
+        </div>
+
+        <div class="champ">
+          <label>Couleur de fond de la carte</label>
+          <div class="ligne-couleurs" id="paletteCouleurs"></div>
+        </div>
       </div>
-    </section>
 
-    <!-- 3. SECTION #therapeutes -->
-    <section id="therapeutes">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Activité 1 · Bien-être &amp; Accompagnement</span>
-          <h2>Applications pour thérapeutes holistiques</h2>
-          <div class="section-divider"></div>
-          <p>Des outils pratiques conçus pour vos salons et votre cabinet : animer vos stands, remettre des bilans professionnels et suivre vos bons cadeaux en toute simplicité.</p>
+      <div class="actions-principales">
+        <button type="button" class="bouton bouton-principal" id="boutonTelechargerPng">
+          Télécharger l'image PNG pour Google Wallet
+        </button>
+        <div class="actions-secondaires">
+          <button type="button" class="bouton bouton-secondaire" id="boutonTelechargerVcf">
+            Télécharger contact (.vcf)
+          </button>
+          <button type="button" class="bouton bouton-danger" id="boutonSupprimerCarte">
+            Réinitialiser / Supprimer
+          </button>
         </div>
 
-        <div class="apps-grid">
-          <!-- Carte 1 : Concours -->
-          <article class="app-card">
-            <div>
-              <div class="card-top">
-                <div class="app-icon-box">🎁</div>
-                <div class="status-badges">
-                  <span class="badge badge-blue">49 € / an*</span>
-                  <button type="button" class="badge badge-royal" onclick="preselectionnerObjet('essai', 'Concours')">Demander un code d'essai par message</button>
-                </div>
-              </div>
-              <h3 class="app-title">Concours</h3>
-              <div class="app-subtitle">Collecte de contacts et tirage au sort sur salon</div>
-              <p class="app-description">
-                Jeu concours par QR code pour salons, affiche A4 prête à imprimer, jusqu'à 3 questions, tirage au sort et transfert automatique des contacts.
-              </p>
-              <ul class="app-features">
-                <li>Affiche A4 générée avec QR code</li>
-                <li>Jusqu'à 3 questions personnalisables</li>
-                <li>Tirage au sort &amp; transfert automatique</li>
-              </ul>
-            </div>
-
-            <div class="app-footer">
-              <div class="price-row">
-                <span class="price-label">Tarif annuel</span>
-                <span class="price-value">49 € / an*</span>
-              </div>
-              <p class="price-note">* TVA non applicable, art. 293 B du CGI. Réduction possible avec un code promo.</p>
-              <div class="card-actions">
-                <a href="https://concours.lumiere-et-guerison.fr" target="_blank" rel="noopener" class="btn-cta">Voir l'application</a>
-                <button type="button" class="btn-outline" onclick="preselectionnerObjet('info', 'Concours')">Demander un devis / info</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Carte 2 : Bons Cadeaux -->
-          <article class="app-card">
-            <div>
-              <div class="card-top">
-                <div class="app-icon-box">🎟️</div>
-                <div class="status-badges">
-                  <span class="badge badge-blue">49 € / an*</span>
-                  <button type="button" class="badge badge-royal" onclick="preselectionnerObjet('essai', 'Bons Cadeaux')">Demander un code d'essai par message</button>
-                </div>
-              </div>
-              <h3 class="app-title">Bons Cadeaux</h3>
-              <div class="app-subtitle">Émission, suivi et impression PDF sur salon</div>
-              <p class="app-description">
-                Émission de bons cadeaux avec code unique, aperçu PDF imprimable, suivi des bons utilisés ou expirés et affiche A4 de vos offres.
-              </p>
-              <ul class="app-features">
-                <li>Code unique généré par bon cadeau</li>
-                <li>Aperçu PDF imprimable propre</li>
-                <li>Suivi des statuts &amp; affiche A4</li>
-              </ul>
-            </div>
-
-            <div class="app-footer">
-              <div class="price-row">
-                <span class="price-label">Tarif annuel</span>
-                <span class="price-value">49 € / an*</span>
-              </div>
-              <p class="price-note">* TVA non applicable, art. 293 B du CGI. Réduction possible avec un code promo.</p>
-              <div class="card-actions">
-                <a href="https://bons-cadeaux.lumiere-et-guerison.fr" target="_blank" rel="noopener" class="btn-cta">Voir l'application</a>
-                <button type="button" class="btn-outline" onclick="preselectionnerObjet('info', 'Bons Cadeaux')">Demander un devis / info</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Carte 3 : Bilan Énergétique -->
-          <article class="app-card">
-            <div>
-              <div class="card-top">
-                <div class="app-icon-box">✨</div>
-                <div class="status-badges">
-                  <span class="badge badge-blue">49 € / an*</span>
-                  <button type="button" class="badge badge-royal" onclick="preselectionnerObjet('essai', 'Bilan Énergétique')">Demander un code d'essai par message</button>
-                </div>
-              </div>
-              <h3 class="app-title">Bilan Énergétique</h3>
-              <div class="app-subtitle">Lecture des 7 chakras, rapport PDF &amp; QR code visiteur</div>
-              <p class="app-description">
-                Lecture des 7 chakras en cabinet ou sur salon, rapport de 3 pages en PDF, QR code visiteur et synchronisation Google Sheets.
-              </p>
-              <ul class="app-features">
-                <li>Lecture instantanée ou avant / après soin</li>
-                <li>Rapport visuel 3 pages (PDF)</li>
-                <li>QR code visiteur &amp; Google Sheets</li>
-              </ul>
-            </div>
-
-            <div class="app-footer">
-              <div class="price-row">
-                <span class="price-label">Tarif annuel</span>
-                <span class="price-value">49 € / an*</span>
-              </div>
-              <p class="price-note">* TVA non applicable, art. 293 B du CGI. Réduction possible avec un code promo.</p>
-              <div class="card-actions">
-                <a href="https://bilan-energetique.lumiere-et-guerison.fr" target="_blank" rel="noopener" class="btn-cta">Voir l'application</a>
-                <button type="button" class="btn-outline" onclick="preselectionnerObjet('info', 'Bilan Énergétique')">Demander un devis / info</button>
-              </div>
-            </div>
-          </article>
+        <!-- Sauvegarde / Restauration pour changement de téléphone -->
+        <div class="bloc-sauvegarde">
+          <div class="bloc-sauvegarde-titre">Sauvegarde &amp; transfert (changement de téléphone)</div>
+          <div class="bloc-sauvegarde-desc">
+            Tes cartes sont enregistrées dans ce navigateur. Exporte un fichier de sauvegarde pour les transférer sur un nouveau téléphone.
+          </div>
+          <div class="actions-secondaires">
+            <button type="button" class="bouton bouton-secondaire" id="boutonExporterSauvegarde" style="font-size: 0.85rem; padding: 10px 8px;">
+              Sauvegarder (.json)
+            </button>
+            <button type="button" class="bouton bouton-secondaire" id="boutonImporterSauvegarde" style="font-size: 0.85rem; padding: 10px 8px;">
+              Restaurer (.json)
+            </button>
+          </div>
+          <input type="file" id="champFichierSauvegarde" accept=".json,application/json" style="display: none;" />
         </div>
       </div>
     </section>
 
-    <!-- 4. SECTION #autres-applis -->
-    <section id="autres-applis" class="bg-alt">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow green">Activité 2 · Utilitaires &amp; Création</span>
-          <h2>Autres applications &amp; utilitaires</h2>
-          <div class="section-divider"></div>
-          <p>Des outils web autonomes accessibles à tous : en accès gratuit sans mot de passe ou sur demande de code d'essai temporaire.</p>
+    <!-- Colonne Aperçu -->
+    <section class="panneau cadre-apercu masque-mobile" id="sectionApercu">
+      <h2 style="width: 100%;">
+        <span>2. Aperçu en direct &amp; QR code</span>
+      </h2>
+
+      <!-- Sélecteur de cartes directement disponible dans l'onglet Voir carte & QR -->
+      <div class="barre-cartes" id="listeCartesApercu"></div>
+
+      <div class="carte-visuelle" id="carteVisuelle" style="background: #1f6b2c;">
+        <div class="carte-entreprise" id="apercuEntreprise" style="display: none;"></div>
+        <div class="carte-identite">
+          <div class="carte-nom" id="apercuNomComplet">Prénom NOM</div>
+          <div class="carte-activite" id="apercuActivite" style="display: none;"></div>
         </div>
-
-        <div class="apps-grid cols-2">
-          <!-- Mon Carnet de Recettes -->
-          <article class="app-card">
-            <div>
-              <div class="card-top">
-                <div class="app-icon-box green">🍲</div>
-                <div class="status-badges">
-                  <span class="badge badge-green">Gratuit · Sans mot de passe</span>
-                </div>
-              </div>
-              <h3 class="app-title">Mon Carnet de Recettes</h3>
-              <div class="app-subtitle">Gestion locale autonome de vos recettes</div>
-              <p class="app-description">
-                Recettes stockées en local (<em>localStorage</em>), adaptation automatique des parts, import/export JSON, et import assisté par IA depuis un texte, une photo ou un lien.
-              </p>
-              <ul class="app-features">
-                <li>100 % local, sans création de compte ni mot de passe</li>
-                <li>Adaptation automatique des portions et quantités</li>
-                <li>Import assisté par IA (texte, photo ou lien)</li>
-              </ul>
-            </div>
-
-            <div class="app-footer">
-              <div class="price-row">
-                <span class="price-label">Accès</span>
-                <span class="price-value green">Gratuit</span>
-              </div>
-              <p class="price-note">Utilisation libre dans votre navigateur, sans abonnement.</p>
-              <div class="card-actions">
-                <button type="button" class="btn-outline" onclick="preselectionnerObjet('info', 'Mon Carnet de Recettes')">Me contacter / info</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Régie Multiposte Pro -->
-          <article class="app-card">
-            <div>
-              <div class="card-top">
-                <div class="app-icon-box royal">🎛️</div>
-                <div class="status-badges">
-                  <span class="badge badge-blue">Sur devis / Code d'essai</span>
-                </div>
-              </div>
-              <h3 class="app-title">Régie Multiposte Pro</h3>
-              <div class="app-subtitle">Conduite de spectacle, son &amp; équipes synchronisées</div>
-              <p class="app-description">
-                Conduite de spectacle par tableaux et étapes, banque audio embarquée, gestion d'équipe, thèmes jour/nuit, export/import <code>.spectacle</code> et connexion smartphone via QR code / IP.
-              </p>
-              <ul class="app-features">
-                <li>Tableaux, étapes et banque audio intégrée</li>
-                <li>Connexion smartphone instantanée via QR code / IP</li>
-                <li>Export et import portable au format .spectacle</li>
-              </ul>
-            </div>
-
-            <div class="app-footer">
-              <div class="price-row">
-                <span class="price-label">Accès</span>
-                <span class="price-value royal">Sur devis</span>
-              </div>
-              <p class="price-note">Code d'essai temporaire disponible sur simple demande par message.</p>
-              <div class="card-actions">
-                <button type="button" class="btn-royal" onclick="preselectionnerObjet('essai', 'Régie Multiposte Pro')">Demander un code d'essai par message</button>
-                <button type="button" class="btn-outline" onclick="preselectionnerObjet('devis', 'Régie Multiposte Pro')">Demander un devis</button>
-              </div>
-            </div>
-          </article>
+        <div class="carte-qr-boite" id="zoneQrCode"></div>
+        <div class="carte-pied">
+          <div class="carte-badge-info" id="apercuTelephone" style="display: none;"></div>
+          <div class="carte-badge-info" id="apercuEmail" style="display: none;"></div>
+          <div class="carte-badge-info" id="apercuSite" style="display: none;"></div>
+          <div class="carte-badge-info" id="apercuReseaux" style="display: none;"></div>
         </div>
+        <div class="carte-mention-scan">Scannez pour enregistrer le contact</div>
+        <div id="apercuLienEncode" style="font-size: 0.68rem; opacity: 0.78; word-break: break-all; max-width: 100%; background: rgba(0,0,0,0.28); padding: 4px 8px; border-radius: 8px;"></div>
       </div>
-    </section>
 
-    <!-- 5. SECTION #sites-vitrines -->
-    <section id="sites-vitrines">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Présence en ligne simple</span>
-          <h2>Création de votre site vitrine minimaliste</h2>
-          <div class="section-divider"></div>
-          <p>Une présence en ligne claire, sobre et rapide, sans abonnement d'hébergement mensuel inutile.</p>
-        </div>
+      <div class="message-statut" id="messageStatut"></div>
 
-        <div class="showcase-wrap">
-          <div class="showcase-card">
-            <div>
-              <span class="badge badge-green" style="margin-bottom: 12px;">Sans hébergement payant</span>
-              <h3 style="font-size: 1.55rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 10px;">Site vitrine minimaliste clé en main</h3>
-              <p style="font-size: 0.96rem; color: var(--text-muted); line-height: 1.65;">
-                L'essentiel clair et lisible pour présenter votre activité : vos offres, vos coordonnées, votre prise de rendez-vous et une base SEO locale propre. Aucun hébergement payant : seul le nom de domaine reste à la charge du client.
-              </p>
-              <ul class="showcase-highlights">
-                <li>100 % adapté mobile &amp; ordinateur</li>
-                <li>Formulaire de contact intégré</li>
-                <li>Base de référencement local (SEO)</li>
-                <li>Nom de domaine seul à votre charge</li>
-              </ul>
-            </div>
-
-            <div class="showcase-price-panel">
-              <span style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary);">Forfait création</span>
-              <div class="showcase-price-big">250 €*</div>
-              <p class="price-note" style="margin-bottom: 6px;">
-                * Auto-entrepreneur en franchise en base de TVA — <em>TVA non applicable, art. 293 B du CGI</em>.
-              </p>
-              <button type="button" class="btn-cta" style="width: 100%;" onclick="preselectionnerObjet('vitrine', 'Site vitrine minimaliste')">Demander un devis site vitrine</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. SECTION #a-propos -->
-    <section id="a-propos" class="bg-alt">
-      <div class="container about-grid">
-        <div class="about-text">
-          <span class="section-eyebrow">À propos</span>
-          <h2>Un parcours pragmatique et technique au service de l'utile</h2>
-          <p>
-            Je suis <strong>Jean-Jacques GRUNDIG</strong>, créateur de <strong>GRD Solutions Numériques</strong>. Issu d'un parcours technique et industriel, j'aborde le numérique avec méthode, bon sens et clarté.
-          </p>
-          <p>
-            Ma priorité : concevoir des outils légers, autonomes et compréhensibles dès la première minute, sans abonnements superflus ni usines à gaz.
-          </p>
-          <ul class="about-points">
-            <li>Approche pragmatique, directe et sans jargon</li>
-            <li>Outils légers, rapides et autonomes</li>
-            <li>Sans abonnements superflus</li>
-            <li>Interlocuteur unique à Saint-Gervais-sur-Roubion (Drôme)</li>
-          </ul>
-        </div>
-
-        <div class="about-card-stats">
-          <div class="stat-item">
-            <div class="stat-title">Simple &amp; lisible</div>
-            <div class="stat-desc">Des interfaces épurées conçues pour aller droit à l'essentiel sur ordinateur comme sur mobile.</div>
-          </div>
-          <div class="stat-item green">
-            <div class="stat-title">Autonome &amp; léger</div>
-            <div class="stat-desc">Applications autonomes et sites vitrines statiques sans hébergement payant.</div>
-          </div>
-          <div class="stat-item royal">
-            <div class="stat-title">Échange direct</div>
-            <div class="stat-desc">Un contact humain pour vos questions, devis ou demandes de code d'essai.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. SECTION #contact -->
-    <section id="contact">
-      <div class="container">
-        <div class="section-header" style="margin-bottom: 36px;">
-          <span class="section-eyebrow">Contact</span>
-          <h2>Prendre contact</h2>
-          <div class="section-divider"></div>
-          <p>Une question, une demande de devis ou un code d'essai ? Adressez-moi un message directement via ce formulaire.</p>
-        </div>
-
-        <div class="contact-card-wrapper">
-          <!-- Formulaire compatible Netlify -->
-          <div>
-            <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 8px;">M'adresser un message</h3>
-            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">Réponse rapide par e-mail, téléphone ou SMS.</p>
-
-            <form name="contact-grd" method="POST" data-netlify="true" action="mailto:grdjack@yahoo.fr" style="display: flex; flex-direction: column; gap: 14px;">
-              <input type="hidden" name="form-name" value="contact-grd">
-
-              <div class="form-grid-2">
-                <div>
-                  <label class="form-label" for="contact-name">Votre nom</label>
-                  <input class="form-control" type="text" id="contact-name" name="name" required placeholder="Prénom et nom">
-                </div>
-                <div>
-                  <label class="form-label" for="contact-phone">Téléphone</label>
-                  <input class="form-control" type="tel" id="contact-phone" name="phone" placeholder="06 .. .. .. ..">
-                </div>
-              </div>
-
-              <div>
-                <label class="form-label" for="contact-subject">Objet</label>
-                <select class="form-control" id="contact-subject" name="subject">
-                  <option value="Demande générale de renseignement">Demande générale de renseignement</option>
-                  <option value="Demande de code d'essai pour une application">Demande de code d'essai pour une application</option>
-                  <option value="Demande de devis">Demande de devis</option>
-                  <option value="Création de site vitrine">Création de site vitrine</option>
-                  <option value="Information sur une application">Information sur une application</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="form-label" for="contact-body">Message</label>
-                <textarea class="form-control" id="contact-body" name="body" rows="5" required placeholder="Écrivez votre message ici..." style="resize: vertical;"></textarea>
-              </div>
-
-              <button type="submit" class="btn-cta" style="align-self: flex-start; padding: 12px 26px;">Envoyer ma demande</button>
-            </form>
-          </div>
-
-          <!-- Coordonnées complètes & Carte -->
-          <div style="display: flex; flex-direction: column; justify-content: space-between;">
-            <ul class="contact-details-list">
-              <li>
-                <span>🏢</span>
-                <div>
-                  <strong style="font-size: 1.02rem;">GRD Solutions Numériques</strong><br>
-                  <span style="font-size: 0.88rem;">Jean-Jacques GRUNDIG — Auto-entrepreneur</span>
-                </div>
-              </li>
-              <li>
-                <span>📞</span>
-                <div>
-                  <a href="tel:0686907768">06 86 90 77 68</a>
-                  <span style="font-size: 0.84rem; color: var(--text-light);"> (appels, SMS &amp; WhatsApp)</span>
-                </div>
-              </li>
-              <li>
-                <span>✉️</span>
-                <div><a href="mailto:grdjack@yahoo.fr">grdjack@yahoo.fr</a></div>
-              </li>
-              <li>
-                <span>💬</span>
-                <div>
-                  <a href="https://wa.me/33686907768?text=Bonjour%2C%20je%20souhaite%20des%20informations%20concernant%20GRD%20Solutions%20Num%C3%A9riques." target="_blank" rel="noopener" style="color: var(--green);">
-                    Échanger directement sur WhatsApp →
-                  </a>
-                </div>
-              </li>
-              <li>
-                <span>📍</span>
-                <div>1 impasse des Oliviers, 26160 Saint-Gervais-sur-Roubion</div>
-              </li>
-            </ul>
-
-            <div class="map-box">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11364.576882200236!2d4.877884!3d44.582845!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12b545f470000001%3A0x6b447e179e8c460!2sSaint-Gervais-sur-Roubion!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr"
-                width="100%"
-                height="210"
-                style="border:0; display:block;"
-                allowfullscreen=""
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                title="Localisation de Saint-Gervais-sur-Roubion">
-              </iframe>
-            </div>
-          </div>
-        </div>
+      <div class="encart-aide">
+        <strong>Utilisation rapide sur smartphone Android :</strong>
+        <ol>
+          <li>Choisis ta carte ci-dessus ou saisis tes coordonnées dans l'onglet <strong>1. Saisir mes infos</strong>.</li>
+          <li>Appuie sur <strong>« PNG Google Wallet »</strong> pour enregistrer l'image de ta carte dans ta galerie.</li>
+          <li>Ouvre <strong>Google Wallet</strong> &rarr; <strong>+ Ajouter à Wallet</strong> &rarr; <strong>Photo</strong> (ou <em>Tout le reste</em>) et sélectionne l'image.</li>
+        </ol>
       </div>
     </section>
   </main>
 
-  <!-- 8. FOOTER -->
-  <footer>
-    <div class="container footer-inner">
-      <div class="footer-logo-badge">
-        <img src="./Logo GRD Solutions Numeriques.jpg" alt="GRD Solutions Numériques">
-      </div>
-
-      <p class="footer-tagline">GRD Solutions Numériques — Le numérique accessible à tous.</p>
-
-      <div class="footer-contacts">
-        <a href="tel:0686907768">06 86 90 77 68</a>
-        <span>•</span>
-        <a href="mailto:grdjack@yahoo.fr">grdjack@yahoo.fr</a>
-        <span>•</span>
-        <span>1 impasse des Oliviers, 26160 Saint-Gervais-sur-Roubion</span>
-      </div>
-
-      <p class="footer-tva-note">TVA non applicable, art. 293 B du CGI</p>
-
-      <div class="footer-bottom">
-        <span>© 2026 GRD Solutions Numériques — Jean-Jacques GRUNDIG</span>
-        <div style="display: flex; gap: 14px; align-items: center;">
-          <a href="javascript:void(0)" onclick="document.getElementById('legal-modal').showModal()" style="text-decoration: underline;">Mentions Légales &amp; RGPD</a>
-          <span>•</span>
-          <span>Tous droits réservés</span>
+  <!-- Signature cadeau en 3 lignes empilées -->
+  <div class="conteneur-signature">
+    <section class="bloc-signature-grd">
+      <!-- Ligne 1 : Logo -->
+      <div class="ligne-signature-logo">
+        <img
+          src="Logo%20GRD%20Solutions%20Numeriques.jpg"
+          alt="Logo GRD Solutions Numériques"
+          onerror="this.style.display='none'; document.getElementById('logoSecoursGrd').style.display='flex';"
+        />
+        <div class="logo-secours-texte" id="logoSecoursGrd">
+          <div class="marque-grd">GRD</div>
+          <div class="sous-marque-grd">Solutions Numériques</div>
+          <div class="slogan-grd">Le numérique accessible à tous.</div>
         </div>
       </div>
-    </div>
-  </footer>
 
-  <!-- MODALE MENTIONS LÉGALES & RGPD -->
-  <dialog id="legal-modal">
-    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 14px; margin-bottom: 18px;">
-      <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--primary-dark);">Mentions Légales &amp; RGPD</h3>
-      <button type="button" onclick="document.getElementById('legal-modal').close()" style="background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--text-muted);" aria-label="Fermer">&times;</button>
-    </div>
-
-    <div style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.65; max-height: 60vh; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;">
-      <div>
-        <h4 style="color: var(--primary); font-size: 1rem; margin-bottom: 4px;">1. Éditeur du site</h4>
+      <!-- Ligne 2 : Descriptif -->
+      <div class="ligne-signature-descriptif">
+        <div class="titre-grd">GRD Solutions Numériques — Le numérique accessible à tous</div>
         <p>
-          <strong>GRD Solutions Numériques / GRD Distribution</strong><br>
-          Responsable de publication : Jean-Jacques GRUNDIG (Auto-entrepreneur)<br>
-          Adresse : 1 impasse des Oliviers, 26160 Saint-Gervais-sur-Roubion, France<br>
-          Téléphone : 06 86 90 77 68 — E-mail : grdjack@yahoo.fr
+          Cette application vous est offerte. Besoin d'un outil sur mesure ? Je développe des applications web, outils métiers et solutions numériques adaptés à vos besoins concrets, simples et autonomes.
         </p>
       </div>
 
-      <div>
-        <h4 style="color: var(--primary); font-size: 1rem; margin-bottom: 4px;">2. Régime fiscal</h4>
-        <p>Micro-entreprise en franchise en base de TVA — <em>TVA non applicable, art. 293 B du CGI</em>.</p>
+      <!-- Ligne 3 : Coordonnées -->
+      <div class="ligne-signature-coordonnees">
+        Jean-Jacques GRUNDIG — Tél : 06 86 90 77 68 — E-mail : grdjack@yahoo.fr<br />
+        26160 Saint-Gervais-sur-Roubion
       </div>
+    </section>
+  </div>
 
-      <div>
-        <h4 style="color: var(--primary); font-size: 1rem; margin-bottom: 4px;">3. Protection des données (RGPD)</h4>
-        <p>
-          Les informations recueillies via le formulaire de contact sont exclusivement utilisées pour répondre à vos demandes d'information, de devis ou de code d'essai. Elles ne sont jamais vendues ni cédées à des tiers. Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données en écrivant à <strong>grdjack@yahoo.fr</strong>.
-        </p>
-      </div>
-
-      <div>
-        <h4 style="color: var(--primary); font-size: 1rem; margin-bottom: 4px;">4. Propriété intellectuelle</h4>
-        <p>
-          L'ensemble des textes, logos, visuels et applications présentés sur ce site sont la propriété de Jean-Jacques GRUNDIG / GRD Solutions Numériques (GRD Distribution), sauf mention contraire.
-        </p>
-      </div>
-    </div>
-
-    <div style="margin-top: 22px; text-align: right; border-top: 1px solid var(--border-color); padding-top: 14px;">
-      <button type="button" class="btn-cta" onclick="document.getElementById('legal-modal').close()">Fermer</button>
-    </div>
-  </dialog>
+  <!-- Barre d'action rapide en bas sur smartphone -->
+  <div class="barre-flottante-mobile">
+    <button type="button" class="bouton bouton-principal" id="boutonMobilePng">
+      PNG Google Wallet
+    </button>
+    <button type="button" class="bouton bouton-secondaire" id="boutonMobileBasculerVue">
+      Voir QR code
+    </button>
+  </div>
 
   <script>
-    // Gestion du menu mobile
-    (function () {
-      const boutonMenu = document.getElementById('mobile-menu-toggle');
-      const navigation = document.getElementById('main-nav');
+    /* =========================================================================
+       PARAMÈTRES DE LIENS GRD SOLUTIONS NUMÉRIQUES
+       - URL_PAGE_EXEMPLES_APPLICATIONS : adresse du site présentant
+         les applications et réalisations GRD.
+       - URL_APPLICATION_OFFERTE : adresse de cette application (détectée
+         automatiquement en ligne si laissé vide).
+       ========================================================================= */
+    const URL_PAGE_EXEMPLES_APPLICATIONS = "https://grd-solutions-numeriques.vercel.app/";
+    const URL_APPLICATION_OFFERTE = "";
 
-      if (boutonMenu && navigation) {
-        boutonMenu.addEventListener('click', function () {
-          navigation.classList.toggle('open');
-        });
+    /* =========================================================================
+       GÉNÉRATEUR DE QR CODE AUTONOME EN JAVASCRIPT PUR (100 % HORS-LIGNE)
+       ========================================================================= */
+    const GenerateurQrAutonome = (function () {
+      const POLYNOME_EXP = new Array(512);
+      const POLYNOME_LOG = new Array(256);
+      (function initialiserGalois() {
+        let valeur = 1;
+        for (let i = 0; i < 255; i++) {
+          POLYNOME_EXP[i] = valeur;
+          POLYNOME_LOG[valeur] = i;
+          valeur <<= 1;
+          if (valeur & 256) valeur ^= 285;
+        }
+        for (let i = 255; i < 512; i++) {
+          POLYNOME_EXP[i] = POLYNOME_EXP[i - 255];
+        }
+      })();
 
-        navigation.querySelectorAll('a').forEach(function (lien) {
-          lien.addEventListener('click', function () {
-            navigation.classList.remove('open');
-          });
-        });
+      function multiplierGalois(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return POLYNOME_EXP[POLYNOME_LOG[a] + POLYNOME_LOG[b]];
       }
+
+      function polynomeGenerateur(nombreCorrections) {
+        let poly = [1];
+        for (let i = 0; i < nombreCorrections; i++) {
+          const suivant = new Array(poly.length + 1).fill(0);
+          const facteur = POLYNOME_EXP[i];
+          for (let j = 0; j < poly.length; j++) {
+            suivant[j] ^= poly[j];
+            suivant[j + 1] ^= multiplierGalois(poly[j], facteur);
+          }
+          poly = suivant;
+        }
+        return poly;
+      }
+
+      function calculerCorrectionReedSolomon(donnees, nombreCorrections) {
+        const gen = polynomeGenerateur(nombreCorrections);
+        const reste = new Array(nombreCorrections).fill(0);
+        for (let i = 0; i < donnees.length; i++) {
+          const facteur = donnees[i] ^ reste[0];
+          reste.shift();
+          reste.push(0);
+          if (facteur !== 0) {
+            for (let j = 0; j < nombreCorrections; j++) {
+              reste[j] ^= multiplierGalois(gen[j + 1], facteur);
+            }
+          }
+        }
+        return reste;
+      }
+
+      const TABLE_VERSIONS = [
+        null,
+        { total: 26, ecParBloc: 7, blocs: [1], align: [] },
+        { total: 44, ecParBloc: 10, blocs: [1], align: [6, 18] },
+        { total: 70, ecParBloc: 15, blocs: [1], align: [6, 22] },
+        { total: 100, ecParBloc: 20, blocs: [1], align: [6, 26] },
+        { total: 134, ecParBloc: 26, blocs: [1], align: [6, 30] },
+        { total: 172, ecParBloc: 18, blocs: [2], align: [6, 34] },
+        { total: 196, ecParBloc: 20, blocs: [2], align: [6, 22, 38] },
+        { total: 242, ecParBloc: 24, blocs: [2], align: [6, 24, 42] },
+        { total: 292, ecParBloc: 30, blocs: [2], align: [6, 26, 46] },
+        { total: 346, ecParBloc: 18, blocs: [2, 2], align: [6, 28, 50] },
+        { total: 404, ecParBloc: 20, blocs: [4], align: [6, 30, 54] },
+        { total: 466, ecParBloc: 24, blocs: [2, 2], align: [6, 32, 58] },
+        { total: 532, ecParBloc: 26, blocs: [4], align: [6, 34, 62] },
+        { total: 581, ecParBloc: 30, blocs: [3, 1], align: [6, 26, 46, 66] },
+        { total: 655, ecParBloc: 22, blocs: [5, 1], align: [6, 26, 48, 70] },
+        { total: 733, ecParBloc: 24, blocs: [5, 1], align: [6, 26, 50, 74] },
+        { total: 815, ecParBloc: 28, blocs: [1, 5], align: [6, 30, 54, 78] },
+        { total: 901, ecParBloc: 28, blocs: [7, 1], align: [6, 28, 54, 80] },
+        { total: 991, ecParBloc: 32, blocs: [1, 7], align: [6, 32, 58, 84] },
+        { total: 1085, ecParBloc: 30, blocs: [4, 5], align: [6, 30, 58, 86] },
+        { total: 1156, ecParBloc: 24, blocs: [6, 4], align: [6, 34, 62, 90] },
+        { total: 1258, ecParBloc: 28, blocs: [8, 4], align: [6, 26, 50, 74, 98] },
+        { total: 1340, ecParBloc: 28, blocs: [10, 2], align: [6, 30, 54, 78, 102] },
+        { total: 1464, ecParBloc: 26, blocs: [8, 4], align: [6, 24, 52, 80, 108] },
+        { total: 1552, ecParBloc: 28, blocs: [3, 10], align: [6, 28, 56, 84, 112] },
+        { total: 1662, ecParBloc: 30, blocs: [7, 7], align: [6, 32, 60, 88, 116] },
+        { total: 1776, ecParBloc: 28, blocs: [5, 10], align: [6, 26, 54, 82, 110] }
+      ];
+
+      function encoderUtf8(texte) {
+        const octets = [];
+        for (let i = 0; i < texte.length; i++) {
+          let code = texte.charCodeAt(i);
+          if (code < 0x80) {
+            octets.push(code);
+          } else if (code < 0x800) {
+            octets.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+          } else if (code >= 0xd800 && code <= 0xdbff && i + 1 < texte.length) {
+            const suivant = texte.charCodeAt(++i);
+            const point = 0x10000 + (((code & 0x3ff) << 10) | (suivant & 0x3ff));
+            octets.push(
+              0xf0 | (point >> 18),
+              0x80 | ((point >> 12) & 0x3f),
+              0x80 | ((point >> 6) & 0x3f),
+              0x80 | (point & 0x3f)
+            );
+          } else {
+            octets.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+          }
+        }
+        return octets;
+      }
+
+      function construireMatrice(texte) {
+        const octetsTexte = encoderUtf8(texte);
+        let versionChoisie = -1;
+        for (let v = 1; v < TABLE_VERSIONS.length; v++) {
+          const info = TABLE_VERSIONS[v];
+          const nbBlocsTotal = info.blocs.length === 1 ? info.blocs[0] : info.blocs[0] + info.blocs[1];
+          const capaciteOctets = info.total - nbBlocsTotal * info.ecParBloc;
+          const enteteBits = v <= 9 ? 12 : 20;
+          const capaciteUtile = Math.floor((capaciteOctets * 8 - enteteBits) / 8);
+          if (octetsTexte.length <= capaciteUtile) {
+            versionChoisie = v;
+            break;
+          }
+        }
+        if (versionChoisie === -1) {
+          throw new Error("Données trop longues pour un QR code standard.");
+        }
+
+        const info = TABLE_VERSIONS[versionChoisie];
+        const nbBlocsTotal = info.blocs.length === 1 ? info.blocs[0] : info.blocs[0] + info.blocs[1];
+        const capaciteOctets = info.total - nbBlocsTotal * info.ecParBloc;
+
+        const bits = [];
+        const ajouterBits = (val, longueur) => {
+          for (let b = longueur - 1; b >= 0; b--) {
+            bits.push((val >> b) & 1);
+          }
+        };
+
+        ajouterBits(4, 4);
+        ajouterBits(octetsTexte.length, versionChoisie <= 9 ? 8 : 16);
+        octetsTexte.forEach(o => ajouterBits(o, 8));
+        ajouterBits(0, Math.min(4, capaciteOctets * 8 - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const octetsDonnees = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let val = 0;
+          for (let j = 0; j < 8; j++) val = (val << 1) | bits[i + j];
+          octetsDonnees.push(val);
+        }
+        const remplissage = [0xec, 0x11];
+        let idxRempl = 0;
+        while (octetsDonnees.length < capaciteOctets) {
+          octetsDonnees.push(remplissage[idxRempl++ % 2]);
+        }
+
+        const tailleBlocCourt = Math.floor(capaciteOctets / nbBlocsTotal);
+        const nbBlocsLongs = capaciteOctets % nbBlocsTotal;
+        const nbBlocsCourts = nbBlocsTotal - nbBlocsLongs;
+
+        const blocsDonnees = [];
+        const blocsEc = [];
+        let curseur = 0;
+        for (let b = 0; b < nbBlocsTotal; b++) {
+          const taille = b < nbBlocsCourts ? tailleBlocCourt : tailleBlocCourt + 1;
+          const tranche = octetsDonnees.slice(curseur, curseur + taille);
+          curseur += taille;
+          blocsDonnees.push(tranche);
+          blocsEc.push(calculerCorrectionReedSolomon(tranche, info.ecParBloc));
+        }
+
+        const fluxFinal = [];
+        const maxLenDonnees = tailleBlocCourt + (nbBlocsLongs > 0 ? 1 : 0);
+        for (let i = 0; i < maxLenDonnees; i++) {
+          for (let b = 0; b < nbBlocsTotal; b++) {
+            if (i < blocsDonnees[b].length) fluxFinal.push(blocsDonnees[b][i]);
+          }
+        }
+        for (let i = 0; i < info.ecParBloc; i++) {
+          for (let b = 0; b < nbBlocsTotal; b++) {
+            fluxFinal.push(blocsEc[b][i]);
+          }
+        }
+
+        const taille = versionChoisie * 4 + 17;
+        const matrice = Array.from({ length: taille }, () => new Array(taille).fill(null));
+        const reserve = Array.from({ length: taille }, () => new Array(taille).fill(false));
+
+        function placerMotifRecherche(cx, cy) {
+          for (let dy = -4; dy <= 4; dy++) {
+            for (let dx = -4; dx <= 4; dx++) {
+              const x = cx + dx;
+              const y = cy + dy;
+              if (x < 0 || y < 0 || x >= taille || y >= taille) continue;
+              const dist = Math.max(Math.abs(dx), Math.abs(dy));
+              matrice[y][x] = dist !== 2 && dist !== 4 ? 1 : 0;
+              reserve[y][x] = true;
+            }
+          }
+        }
+
+        placerMotifRecherche(3, 3);
+        placerMotifRecherche(taille - 4, 3);
+        placerMotifRecherche(3, taille - 4);
+
+        const posAlign = info.align;
+        for (let i = 0; i < posAlign.length; i++) {
+          for (let j = 0; j < posAlign.length; j++) {
+            const cx = posAlign[i];
+            const cy = posAlign[j];
+            if (reserve[cy][cx]) continue;
+            for (let dy = -2; dy <= 2; dy++) {
+              for (let dx = -2; dx <= 2; dx++) {
+                const dist = Math.max(Math.abs(dx), Math.abs(dy));
+                matrice[cy + dy][cx + dx] = dist !== 1 ? 1 : 0;
+                reserve[cy + dy][cx + dx] = true;
+              }
+            }
+          }
+        }
+
+        for (let i = 8; i < taille - 8; i++) {
+          if (!reserve[6][i]) {
+            matrice[6][i] = i % 2 === 0 ? 1 : 0;
+            reserve[6][i] = true;
+          }
+          if (!reserve[i][6]) {
+            matrice[i][6] = i % 2 === 0 ? 1 : 0;
+            reserve[i][6] = true;
+          }
+        }
+
+        for (let i = 0; i < 9; i++) {
+          if (i !== 6) {
+            reserve[8][i] = true;
+            reserve[i][8] = true;
+          }
+        }
+        for (let i = 0; i < 8; i++) {
+          reserve[8][taille - 1 - i] = true;
+          reserve[taille - 1 - i][8] = true;
+        }
+        matrice[taille - 8][8] = 1;
+        reserve[taille - 8][8] = true;
+
+        if (versionChoisie >= 7) {
+          let rem = versionChoisie;
+          for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >> 11) * 0x1f25);
+          const bitsVer = (versionChoisie << 12) | rem;
+          for (let i = 0; i < 18; i++) {
+            const bit = (bitsVer >> i) & 1;
+            const a = Math.floor(i / 3);
+            const b = taille - 11 + (i % 3);
+            matrice[a][b] = bit;
+            reserve[a][b] = true;
+            matrice[b][a] = bit;
+            reserve[b][a] = true;
+          }
+        }
+
+        const bitsFlux = [];
+        fluxFinal.forEach(o => {
+          for (let b = 7; b >= 0; b--) bitsFlux.push((o >> b) & 1);
+        });
+
+        let idxBit = 0;
+        let versLeHaut = true;
+        for (let droite = taille - 1; droite >= 1; droite -= 2) {
+          if (droite === 6) droite = 5;
+          for (let pas = 0; pas < taille; pas++) {
+            const y = versLeHaut ? taille - 1 - pas : pas;
+            for (let decal = 0; decal < 2; decal++) {
+              const x = droite - decal;
+              if (!reserve[y][x]) {
+                const bit = idxBit < bitsFlux.length ? bitsFlux[idxBit++] : 0;
+                const masque = (x + y) % 2 === 0 ? 1 : 0;
+                matrice[y][x] = bit ^ masque;
+              }
+            }
+          }
+          versLeHaut = !versLeHaut;
+        }
+
+        const bitsFormat = 0x77c4;
+        for (let i = 0; i < 15; i++) {
+          const bit = (bitsFormat >> i) & 1;
+          if (i < 6) matrice[8][i] = bit;
+          else if (i < 8) matrice[8][i + 1] = bit;
+          else matrice[taille - 15 + i][8] = bit;
+
+          if (i < 8) matrice[8][taille - 1 - i] = bit;
+          else if (i < 9) matrice[7][8] = bit;
+          else matrice[14 - i][8] = bit;
+        }
+
+        return matrice;
+      }
+
+      function dessinerSurCanvas(canvas, texte, taillePixels) {
+        const matrice = construireMatrice(texte);
+        const nbModules = matrice.length;
+        const marge = 4;
+        const totalModules = nbModules + marge * 2;
+        canvas.width = taillePixels;
+        canvas.height = taillePixels;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, taillePixels, taillePixels);
+
+        const tailleCellule = taillePixels / totalModules;
+        ctx.fillStyle = "#000000";
+        for (let y = 0; y < nbModules; y++) {
+          for (let x = 0; x < nbModules; x++) {
+            if (matrice[y][x] === 1) {
+              const px = Math.floor((x + marge) * tailleCellule);
+              const py = Math.floor((y + marge) * tailleCellule);
+              const pw = Math.ceil((x + marge + 1) * tailleCellule) - px;
+              const ph = Math.ceil((y + marge + 1) * tailleCellule) - py;
+              ctx.fillRect(px, py, pw, ph);
+            }
+          }
+        }
+      }
+
+      return { dessinerSurCanvas };
     })();
 
-    // Pré-remplit l'objet et le message selon le type de demande puis scrolle vers #contact
-    function preselectionnerObjet(type, nomOffre) {
-      const listeObjet = document.getElementById('contact-subject');
-      const zoneMessage = document.getElementById('contact-body');
-      const sectionContact = document.getElementById('contact');
-      const champNom = document.getElementById('contact-name');
+    /* =========================================================================
+       LOGIQUE APPLICATIVE
+       ========================================================================= */
+    const CLE_STOCKAGE = "cartes_wallet_grd_accueil_v1";
+    let memoireSecours = null;
+    let vueMobileActive = "saisie";
 
-      const correspondances = {
-        essai: {
-          objet: "Demande de code d'essai pour une application",
-          message: "Bonjour, je souhaite recevoir un code d'essai temporaire pour tester l'application « " + nomOffre + " »."
-        },
-        devis: {
-          objet: 'Demande de devis',
-          message: "Bonjour, je souhaite obtenir un devis concernant « " + nomOffre + " »."
-        },
-        vitrine: {
-          objet: 'Création de site vitrine',
-          message: "Bonjour, je souhaite obtenir un devis et plus d'informations pour la création d'un « " + nomOffre + " »."
-        },
-        info: {
-          objet: 'Information sur une application',
-          message: "Bonjour, je souhaite avoir plus d'informations concernant « " + nomOffre + " »."
+    const COULEURS_DISPONIBLES = [
+      { nom: "Vert Forêt", valeur: "#1f6b2c" },
+      { nom: "Bleu Nuit", valeur: "#173f6b" },
+      { nom: "Prune", valeur: "#542663" },
+      { nom: "Terre Cuite", valeur: "#8a3c1d" },
+      { nom: "Ardoise", valeur: "#263238" },
+      { nom: "Turquoise", valeur: "#116466" }
+    ];
+
+    function obtenirLienApplication() {
+      if (URL_APPLICATION_OFFERTE && URL_APPLICATION_OFFERTE.trim()) {
+        return URL_APPLICATION_OFFERTE.trim();
+      }
+      if (window.location && window.location.protocol && window.location.protocol.startsWith("http")) {
+        return window.location.origin + window.location.pathname;
+      }
+      return "";
+    }
+
+    function configurerLienExemples() {
+      const lienExemples = document.getElementById("lienExemplesApplications");
+      if (!lienExemples) return;
+      const cible = (URL_PAGE_EXEMPLES_APPLICATIONS || "").trim();
+      if (cible) {
+        lienExemples.setAttribute("href", cible);
+        lienExemples.setAttribute("target", "_blank");
+        lienExemples.setAttribute("rel", "noopener noreferrer");
+      } else {
+        lienExemples.removeAttribute("href");
+        lienExemples.addEventListener("click", function (evenement) {
+          evenement.preventDefault();
+          fermerEcranAccueil();
+          afficherStatut("L'adresse de la page d'exemples n'est pas encore renseignée.");
+        });
+      }
+    }
+
+    function fermerEcranAccueil() {
+      const ecran = document.getElementById("ecranAccueilGrd");
+      if (ecran) {
+        ecran.classList.add("cache");
+      }
+    }
+
+    function creerCarteVierge(libelle, couleur) {
+      return {
+        identifiant: "carte_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        libelleCarte: libelle || "Carte 1",
+        entreprise: "",
+        activite: "",
+        prenom: "",
+        nom: "",
+        telephone: "",
+        email: "",
+        siteWeb: "",
+        ville: "",
+        facebook: "",
+        instagram: "",
+        tiktok: "",
+        autresReseaux: "",
+        note: "",
+        modeQr: "vcard",
+        couleur: couleur || "#1f6b2c"
+      };
+    }
+
+    let etatApplication = {
+      cartes: [],
+      identifiantActif: ""
+    };
+
+    function lireStockage() {
+      try {
+        const brut = localStorage.getItem(CLE_STOCKAGE);
+        if (brut) {
+          const donnees = JSON.parse(brut);
+          if (donnees && Array.isArray(donnees.cartes) && donnees.cartes.length > 0) {
+            return donnees;
+          }
+        }
+      } catch (erreur) {
+        if (memoireSecours) return memoireSecours;
+      }
+      const premiere = creerCarteVierge("Carte 1", "#1f6b2c");
+      return {
+        cartes: [premiere],
+        identifiantActif: premiere.identifiant
+      };
+    }
+
+    function ecrireStockage() {
+      memoireSecours = JSON.parse(JSON.stringify(etatApplication));
+      try {
+        localStorage.setItem(CLE_STOCKAGE, JSON.stringify(etatApplication));
+      } catch (erreur) {
+        // Repli mémoire actif
+      }
+    }
+
+    function obtenirCarteActive() {
+      return etatApplication.cartes.find(c => c.identifiant === etatApplication.identifiantActif) || etatApplication.cartes[0];
+    }
+
+    function lireChampsVersCarteActive() {
+      const carte = obtenirCarteActive();
+      carte.libelleCarte = document.getElementById("champLibelleCarte").value;
+      carte.entreprise = document.getElementById("champEntreprise").value;
+      carte.activite = document.getElementById("champActivite").value;
+      carte.prenom = document.getElementById("champPrenom").value;
+      carte.nom = document.getElementById("champNom").value;
+      carte.telephone = document.getElementById("champTelephone").value;
+      carte.email = document.getElementById("champEmail").value;
+      carte.siteWeb = document.getElementById("champSiteWeb").value;
+      carte.ville = document.getElementById("champVille").value;
+      carte.facebook = document.getElementById("champFacebook").value;
+      carte.instagram = document.getElementById("champInstagram").value;
+      carte.tiktok = document.getElementById("champTiktok").value;
+      carte.autresReseaux = document.getElementById("champAutresReseaux").value;
+      carte.note = document.getElementById("champNote").value;
+      carte.modeQr = document.getElementById("champModeQr").value;
+      return carte;
+    }
+
+    function formaterTelephoneInternational(numeroBrut) {
+      const propre = (numeroBrut || "").replace(/[^\d+]/g, "");
+      if (propre.startsWith("0") && propre.length === 10) {
+        return "+33" + propre.substring(1);
+      }
+      return propre;
+    }
+
+    function echapperVCard(texte) {
+      return (texte || "")
+        .replace(/\\/g, "\\\\")
+        .replace(/;/g, "\\;")
+        .replace(/,/g, "\\,")
+        .replace(/\r?\n/g, "\\n");
+    }
+
+    function construireResumeReseaux(carte) {
+      const elements = [];
+      if (carte.facebook && carte.facebook.trim()) elements.push("Facebook : " + carte.facebook.trim());
+      if (carte.instagram && carte.instagram.trim()) elements.push("Instagram : " + carte.instagram.trim());
+      if (carte.tiktok && carte.tiktok.trim()) elements.push("TikTok : " + carte.tiktok.trim());
+      if (carte.autresReseaux && carte.autresReseaux.trim()) elements.push(carte.autresReseaux.trim());
+      return elements;
+    }
+
+    function genererContenuVCard(carte) {
+      const nom = (carte.nom || "").trim();
+      const prenom = (carte.prenom || "").trim();
+      const nomComplet = [prenom, nom].filter(Boolean).join(" ") || carte.entreprise || "Contact";
+      const telIntl = formaterTelephoneInternational(carte.telephone);
+
+      const lignes = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:" + echapperVCard(nom) + ";" + echapperVCard(prenom) + ";;;",
+        "FN:" + echapperVCard(nomComplet)
+      ];
+
+      if (carte.entreprise) lignes.push("ORG:" + echapperVCard(carte.entreprise));
+      if (carte.activite) lignes.push("TITLE:" + echapperVCard(carte.activite));
+      if (telIntl) lignes.push("TEL;TYPE=CELL,VOICE:" + telIntl);
+      if (carte.email) lignes.push("EMAIL;TYPE=INTERNET:" + echapperVCard(carte.email.trim()));
+      if (carte.siteWeb) lignes.push("URL:" + echapperVCard(carte.siteWeb.trim()));
+      if (carte.ville) lignes.push("ADR;TYPE=WORK:;;;" + echapperVCard(carte.ville.trim()) + ";;;France");
+
+      const morceauNotes = [];
+      if (carte.note && carte.note.trim()) morceauNotes.push(carte.note.trim());
+      const reseaux = construireResumeReseaux(carte);
+      if (reseaux.length > 0) morceauNotes.push(reseaux.join(" | "));
+
+      const lienApp = obtenirLienApplication();
+      if (lienApp) {
+        morceauNotes.push("Vous pouvez accéder gratuitement à l'application pour créer votre carte : " + lienApp);
+      } else {
+        morceauNotes.push("Carte générée avec GRD Solutions Numériques (06 86 90 77 68)");
+      }
+
+      lignes.push("NOTE:" + echapperVCard(morceauNotes.join(" — ")));
+      lignes.push("END:VCARD");
+      return lignes.join("\r\n");
+    }
+
+    function construireUrlFicheCompacte(carte) {
+      let baseLien = obtenirLienApplication();
+      if (!baseLien || !baseLien.startsWith("http")) {
+        baseLien = URL_PAGE_EXEMPLES_APPLICATIONS;
+      }
+      const propreBase = baseLien.split("#")[0].split("?")[0];
+      const params = new URLSearchParams();
+      params.set("contact", "1");
+      if ((carte.prenom || "").trim()) params.set("pre", carte.prenom.trim());
+      if ((carte.nom || "").trim()) params.set("nom", carte.nom.trim());
+      if ((carte.entreprise || "").trim()) params.set("ent", carte.entreprise.trim());
+      if ((carte.activite || "").trim()) params.set("act", carte.activite.trim());
+      if ((carte.telephone || "").trim()) params.set("tel", carte.telephone.trim());
+      if ((carte.email || "").trim()) params.set("mel", carte.email.trim());
+      if ((carte.siteWeb || "").trim()) params.set("web", carte.siteWeb.trim());
+      if ((carte.note || "").trim()) params.set("not", carte.note.trim().slice(0, 100));
+      return propreBase + "?" + params.toString();
+    }
+
+    function obtenirDonneesQr(carte) {
+      if (carte.modeQr === "lien" && carte.siteWeb && carte.siteWeb.trim()) {
+        return carte.siteWeb.trim();
+      }
+      return construireUrlFicheCompacte(carte);
+    }
+
+    function afficherStatut(texte) {
+      const zone = document.getElementById("messageStatut");
+      zone.textContent = texte;
+      if (texte) {
+        zone.classList.add("visible");
+        setTimeout(() => {
+          if (zone.textContent === texte) {
+            zone.textContent = "";
+            zone.classList.remove("visible");
+          }
+        }, 4500);
+      } else {
+        zone.classList.remove("visible");
+      }
+    }
+
+    function basculerVueMobile(cible) {
+      vueMobileActive = cible;
+      const sectionSaisie = document.getElementById("sectionSaisie");
+      const sectionApercu = document.getElementById("sectionApercu");
+      const ongletSaisie = document.getElementById("ongletMobileSaisie");
+      const ongletApercu = document.getElementById("ongletMobileApercu");
+      const boutonBasculer = document.getElementById("boutonMobileBasculerVue");
+
+      if (cible === "apercu") {
+        sectionSaisie.classList.add("masque-mobile");
+        sectionApercu.classList.remove("masque-mobile");
+        ongletSaisie.classList.remove("actif");
+        ongletApercu.classList.add("actif");
+        boutonBasculer.textContent = "Modifier infos";
+      } else {
+        sectionApercu.classList.add("masque-mobile");
+        sectionSaisie.classList.remove("masque-mobile");
+        ongletApercu.classList.remove("actif");
+        ongletSaisie.classList.add("actif");
+        boutonBasculer.textContent = "Voir QR code";
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function remplirConteneurPucesCartes(idConteneur) {
+      const conteneur = document.getElementById(idConteneur);
+      if (!conteneur) return;
+      conteneur.innerHTML = "";
+      etatApplication.cartes.forEach(carte => {
+        const bouton = document.createElement("button");
+        bouton.type = "button";
+        bouton.className = "puce-carte" + (carte.identifiant === etatApplication.identifiantActif ? " active" : "");
+        bouton.textContent = carte.libelleCarte || carte.entreprise || "Sans titre";
+        bouton.addEventListener("click", () => {
+          etatApplication.identifiantActif = carte.identifiant;
+          ecrireStockage();
+          remplirFormulaire();
+          mettreAJourApercu();
+        });
+        conteneur.appendChild(bouton);
+      });
+    }
+
+    function rendreBarreCartes() {
+      remplirConteneurPucesCartes("listeCartesSaisie");
+      remplirConteneurPucesCartes("listeCartesApercu");
+    }
+
+    function rendrePaletteCouleurs(couleurActive) {
+      const conteneur = document.getElementById("paletteCouleurs");
+      conteneur.innerHTML = "";
+      COULEURS_DISPONIBLES.forEach(couleur => {
+        const pastille = document.createElement("button");
+        pastille.type = "button";
+        pastille.className = "pastille-couleur" + (couleur.valeur === couleurActive ? " active" : "");
+        pastille.style.backgroundColor = couleur.valeur;
+        pastille.title = couleur.nom;
+        pastille.addEventListener("click", () => {
+          const carte = obtenirCarteActive();
+          carte.couleur = couleur.valeur;
+          ecrireStockage();
+          rendrePaletteCouleurs(carte.couleur);
+          mettreAJourApercu();
+        });
+        conteneur.appendChild(pastille);
+      });
+    }
+
+    function remplirFormulaire() {
+      const carte = obtenirCarteActive();
+      rendreBarreCartes();
+      document.getElementById("champLibelleCarte").value = carte.libelleCarte || "";
+      document.getElementById("champEntreprise").value = carte.entreprise || "";
+      document.getElementById("champActivite").value = carte.activite || "";
+      document.getElementById("champPrenom").value = carte.prenom || "";
+      document.getElementById("champNom").value = carte.nom || "";
+      document.getElementById("champTelephone").value = carte.telephone || "";
+      document.getElementById("champEmail").value = carte.email || "";
+      document.getElementById("champSiteWeb").value = carte.siteWeb || "";
+      document.getElementById("champVille").value = carte.ville || "";
+      document.getElementById("champFacebook").value = carte.facebook || "";
+      document.getElementById("champInstagram").value = carte.instagram || "";
+      document.getElementById("champTiktok").value = carte.tiktok || "";
+      document.getElementById("champAutresReseaux").value = carte.autresReseaux || "";
+      document.getElementById("champNote").value = carte.note || "";
+      document.getElementById("champModeQr").value = carte.modeQr || "vcard";
+      rendrePaletteCouleurs(carte.couleur || "#1f6b2c");
+    }
+
+    function dessinerQrCodeDansConteneur(elementCible, texteQr, taille) {
+      elementCible.innerHTML = "";
+      const toile = document.createElement("canvas");
+      try {
+        GenerateurQrAutonome.dessinerSurCanvas(toile, texteQr, taille);
+        elementCible.appendChild(toile);
+      } catch (erreur) {
+        elementCible.textContent = "Trop d'infos pour un QR code : réduis un peu les champs ou choisis Lien site web.";
+      }
+    }
+
+    function mettreAJourApercu() {
+      const carte = obtenirCarteActive();
+      const carteVisuelle = document.getElementById("carteVisuelle");
+      carteVisuelle.style.background = carte.couleur || "#1f6b2c";
+
+      const blocEntreprise = document.getElementById("apercuEntreprise");
+      blocEntreprise.textContent = carte.entreprise || "";
+      blocEntreprise.style.display = carte.entreprise ? "inline-block" : "none";
+
+      const nomComplet = [carte.prenom, carte.nom].filter(Boolean).join(" ").trim() || carte.entreprise || "Prénom NOM";
+      document.getElementById("apercuNomComplet").textContent = nomComplet;
+
+      const blocActivite = document.getElementById("apercuActivite");
+      blocActivite.textContent = carte.activite || "";
+      blocActivite.style.display = carte.activite ? "block" : "none";
+
+      const blocTel = document.getElementById("apercuTelephone");
+      blocTel.textContent = carte.telephone ? "Tél : " + carte.telephone : "";
+      blocTel.style.display = carte.telephone ? "block" : "none";
+
+      const blocEmail = document.getElementById("apercuEmail");
+      blocEmail.textContent = carte.email ? "E-mail : " + carte.email : "";
+      blocEmail.style.display = carte.email ? "block" : "none";
+
+      const blocSite = document.getElementById("apercuSite");
+      blocSite.textContent = carte.siteWeb ? "Site : " + carte.siteWeb : "";
+      blocSite.style.display = carte.siteWeb ? "block" : "none";
+
+      const reseaux = construireResumeReseaux(carte);
+      const blocReseaux = document.getElementById("apercuReseaux");
+      blocReseaux.textContent = reseaux.length > 0 ? reseaux.join(" • ") : "";
+      blocReseaux.style.display = reseaux.length > 0 ? "block" : "none";
+
+      const donneesQr = obtenirDonneesQr(carte);
+      dessinerQrCodeDansConteneur(document.getElementById("zoneQrCode"), donneesQr, 220);
+      const zoneLienEncode = document.getElementById("apercuLienEncode");
+      if (zoneLienEncode) {
+        zoneLienEncode.textContent = donneesQr;
+      }
+    }
+
+    function lierChampsFormulaire() {
+      const champs = [
+        ["champLibelleCarte", "libelleCarte"],
+        ["champEntreprise", "entreprise"],
+        ["champActivite", "activite"],
+        ["champPrenom", "prenom"],
+        ["champNom", "nom"],
+        ["champTelephone", "telephone"],
+        ["champEmail", "email"],
+        ["champSiteWeb", "siteWeb"],
+        ["champVille", "ville"],
+        ["champFacebook", "facebook"],
+        ["champInstagram", "instagram"],
+        ["champTiktok", "tiktok"],
+        ["champAutresReseaux", "autresReseaux"],
+        ["champNote", "note"],
+        ["champModeQr", "modeQr"]
+      ];
+
+      champs.forEach(([idChamp, clePropriete]) => {
+        const element = document.getElementById(idChamp);
+        const gestionnaire = () => {
+          const carte = obtenirCarteActive();
+          carte[clePropriete] = element.value;
+          ecrireStockage();
+          if (clePropriete === "libelleCarte" || clePropriete === "entreprise") {
+            rendreBarreCartes();
+          }
+          mettreAJourApercu();
+        };
+        element.addEventListener("input", gestionnaire);
+        element.addEventListener("change", gestionnaire);
+      });
+    }
+
+    function dessinerRectangleArrondi(ctx, x, y, largeur, hauteur, rayon) {
+      ctx.beginPath();
+      ctx.moveTo(x + rayon, y);
+      ctx.lineTo(x + largeur - rayon, y);
+      ctx.quadraticCurveTo(x + largeur, y, x + largeur, y + rayon);
+      ctx.lineTo(x + largeur, y + hauteur - rayon);
+      ctx.quadraticCurveTo(x + largeur, y + hauteur, x + largeur - rayon, y + hauteur);
+      ctx.lineTo(x + rayon, y + hauteur);
+      ctx.quadraticCurveTo(x, y + hauteur, x, y + hauteur - rayon);
+      ctx.lineTo(x, y + rayon);
+      ctx.quadraticCurveTo(x, y, x + rayon, y);
+      ctx.closePath();
+    }
+
+    function decouperTexteLignes(ctx, texte, largeurMax) {
+      const mots = (texte || "").split(/\s+/);
+      const lignes = [];
+      let ligneCourante = "";
+      mots.forEach(mot => {
+        const test = ligneCourante ? ligneCourante + " " + mot : mot;
+        if (ctx.measureText(test).width <= largeurMax) {
+          ligneCourante = test;
+        } else {
+          if (ligneCourante) lignes.push(ligneCourante);
+          ligneCourante = mot;
+        }
+      });
+      if (ligneCourante) lignes.push(ligneCourante);
+      return lignes;
+    }
+
+    async function exporterCartePng() {
+      const carte = lireChampsVersCarteActive();
+      ecrireStockage();
+      mettreAJourApercu();
+      const donneesQr = obtenirDonneesQr(carte);
+
+      const toileQrHd = document.createElement("canvas");
+      try {
+        GenerateurQrAutonome.dessinerSurCanvas(toileQrHd, donneesQr, 480);
+      } catch (erreur) {
+        afficherStatut("Trop de caractères dans le QR code : allège un peu les champs.");
+        return;
+      }
+
+      const largeurCarte = 760;
+      const hauteurCarte = 1180;
+      const toile = document.createElement("canvas");
+      toile.width = largeurCarte;
+      toile.height = hauteurCarte;
+      const ctx = toile.getContext("2d");
+
+      ctx.fillStyle = carte.couleur || "#1f6b2c";
+      ctx.fillRect(0, 0, largeurCarte, hauteurCarte);
+
+      let curseurY = 56;
+      const centreX = largeurCarte / 2;
+
+      if (carte.entreprise) {
+        ctx.font = "800 30px system-ui, sans-serif";
+        const largeurTexte = Math.min(ctx.measureText(carte.entreprise).width + 54, largeurCarte - 80);
+        ctx.fillStyle = "rgba(0, 0, 0, 0.38)";
+        dessinerRectangleArrondi(ctx, (largeurCarte - largeurTexte) / 2, curseurY, largeurTexte, 52, 26);
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(carte.entreprise, centreX, curseurY + 27, largeurCarte - 110);
+        curseurY += 72;
+      }
+
+      const nomComplet = [carte.prenom, carte.nom].filter(Boolean).join(" ").trim() || carte.entreprise || "Contact";
+      const hauteurBlocNom = carte.activite ? 126 : 86;
+      ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
+      dessinerRectangleArrondi(ctx, 56, curseurY, largeurCarte - 112, hauteurBlocNom, 24);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = "900 44px system-ui, sans-serif";
+      ctx.fillText(nomComplet, centreX, curseurY + 44, largeurCarte - 140);
+
+      if (carte.activite) {
+        ctx.font = "600 25px system-ui, sans-serif";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+        ctx.fillText(carte.activite, centreX, curseurY + 91, largeurCarte - 140);
+      }
+
+      curseurY += hauteurBlocNom + 34;
+
+      const tailleCadreQr = 440;
+      const margeQr = 24;
+      const xCadreQr = (largeurCarte - tailleCadreQr) / 2;
+      ctx.fillStyle = "#ffffff";
+      dessinerRectangleArrondi(ctx, xCadreQr, curseurY, tailleCadreQr, tailleCadreQr, 32);
+      ctx.fill();
+
+      ctx.drawImage(
+        toileQrHd,
+        xCadreQr + margeQr,
+        curseurY + margeQr,
+        tailleCadreQr - margeQr * 2,
+        tailleCadreQr - margeQr * 2
+      );
+
+      curseurY += tailleCadreQr + 34;
+
+      const infos = [];
+      if (carte.telephone) infos.push("Tél : " + carte.telephone);
+      if (carte.email) infos.push("E-mail : " + carte.email);
+      if (carte.siteWeb) infos.push("Site : " + carte.siteWeb);
+      const reseaux = construireResumeReseaux(carte);
+      if (reseaux.length > 0) infos.push(reseaux.join(" • "));
+
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.font = "700 25px system-ui, sans-serif";
+
+      for (const ligne of infos) {
+        const lignesDecoupees = decouperTexteLignes(ctx, ligne, largeurCarte - 144);
+        for (const morceau of lignesDecoupees) {
+          if (curseurY + 46 > hauteurCarte - 55) break;
+          const largeurPilule = Math.min(ctx.measureText(morceau).width + 36, largeurCarte - 112);
+          ctx.fillStyle = "rgba(0, 0, 0, 0.44)";
+          dessinerRectangleArrondi(ctx, 56, curseurY, largeurPilule, 44, 14);
+          ctx.fill();
+
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText(morceau, 74, curseurY + 23, largeurCarte - 148);
+          curseurY += 54;
+        }
+      }
+
+      ctx.textAlign = "center";
+      ctx.font = "600 21px system-ui, sans-serif";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
+      ctx.fillText("Scannez le QR code pour enregistrer le contact", centreX, hauteurCarte - 28);
+
+      const nomFichier = "carte-wallet-" + (carte.libelleCarte || "contact").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".png";
+      const lien = document.createElement("a");
+      lien.download = nomFichier;
+      lien.href = toile.toDataURL("image/png");
+      document.body.appendChild(lien);
+      lien.click();
+      document.body.removeChild(lien);
+
+      basculerVueMobile("apercu");
+      afficherStatut("Image PNG téléchargée ! Ouvre Google Wallet > + Ajouter > Photo pour l'importer.");
+    }
+
+    function exporterFichierVcf() {
+      const carte = lireChampsVersCarteActive();
+      ecrireStockage();
+      mettreAJourApercu();
+      const contenu = genererContenuVCard(carte);
+      const blob = new Blob([contenu], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const nomFichier = "carte-contact-" + (carte.libelleCarte || "grd").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".vcf";
+      const lien = document.createElement("a");
+      lien.href = url;
+      lien.download = nomFichier;
+      document.body.appendChild(lien);
+      lien.click();
+      document.body.removeChild(lien);
+      URL.revokeObjectURL(url);
+      afficherStatut("Fichier carte contact (.vcf) téléchargé.");
+    }
+
+    function exporterSauvegardeJson() {
+      lireChampsVersCarteActive();
+      ecrireStockage();
+      const paquet = {
+        application: "Cartes de Visite Wallet - GRD Solutions Numériques",
+        version: 1,
+        dateSauvegarde: new Date().toISOString(),
+        donnees: etatApplication
+      };
+      const blob = new Blob([JSON.stringify(paquet, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const dateJour = new Date().toISOString().slice(0, 10);
+      const lien = document.createElement("a");
+      lien.href = url;
+      lien.download = "sauvegarde-cartes-wallet-" + dateJour + ".json";
+      document.body.appendChild(lien);
+      lien.click();
+      document.body.removeChild(lien);
+      URL.revokeObjectURL(url);
+      afficherStatut("Sauvegarde téléchargée ! Conserve ce fichier .json pour restaurer tes cartes sur un autre téléphone.");
+    }
+
+    function importerSauvegardeJson(fichier) {
+      if (!fichier) return;
+      const lecteur = new FileReader();
+      lecteur.onload = function (evenement) {
+        try {
+          const contenu = JSON.parse(evenement.target.result);
+          const source = contenu && contenu.donnees ? contenu.donnees : contenu;
+          if (!source || !Array.isArray(source.cartes) || source.cartes.length === 0) {
+            afficherStatut("Fichier de sauvegarde invalide ou vide.");
+            return;
+          }
+          etatApplication = {
+            cartes: source.cartes,
+            identifiantActif: source.identifiantActif || source.cartes[0].identifiant
+          };
+          ecrireStockage();
+          remplirFormulaire();
+          mettreAJourApercu();
+          afficherStatut(etatApplication.cartes.length + " carte(s) restaurée(s) avec succès !");
+        } catch (erreur) {
+          afficherStatut("Impossible de lire ce fichier de sauvegarde.");
         }
       };
+      lecteur.readAsText(fichier, "utf-8");
+    }
 
-      const configuration = correspondances[type];
-
-      if (configuration && listeObjet) {
-        listeObjet.value = configuration.objet;
-      }
-
-      if (configuration && zoneMessage) {
-        zoneMessage.value = configuration.message;
-      }
-
-      if (sectionContact) {
-        sectionContact.scrollIntoView({ behavior: 'smooth' });
-      }
-
-      if (champNom) {
-        setTimeout(function () {
-          champNom.focus({ preventScroll: true });
-        }, 450);
+    function decoderDonneesLienContact(jeton) {
+      if (!jeton) return null;
+      try {
+        const base64 = jeton.replace(/-/g, "+").replace(/_/g, "/");
+        const binaire = atob(base64);
+        const octets = new Uint8Array(binaire.length);
+        for (let i = 0; i < binaire.length; i++) {
+          octets[i] = binaire.charCodeAt(i);
+        }
+        const jsonStr = new TextDecoder().decode(octets);
+        return JSON.parse(jsonStr);
+      } catch (erreur) {
+        return null;
       }
     }
 
-    // Remet le formulaire à vierge (utilisé par les liens génériques « Contact »)
-    function reinitialiserFormulaire() {
-      const listeObjet = document.getElementById('contact-subject');
-      const zoneMessage = document.getElementById('contact-body');
+    function afficherFicheVisiteurDepuisHash() {
+      const h = window.location.hash || "";
+      const recherche = new URLSearchParams(window.location.search || "");
+      let donnees = null;
 
-      if (listeObjet) {
-        listeObjet.value = 'Demande générale de renseignement';
+      if (h.startsWith("#fiche=") && h.length > 8) {
+        donnees = decoderDonneesLienContact(h.slice(7));
+      } else if (recherche.get("contact") === "1" || h === "#fiche=1" || recherche.has("pre") || recherche.has("nom") || recherche.has("tel") || recherche.has("ent")) {
+        donnees = {
+          ent: recherche.get("ent") || "",
+          act: recherche.get("act") || "",
+          pre: recherche.get("pre") || "",
+          nom: recherche.get("nom") || "",
+          tel: recherche.get("tel") || "",
+          mel: recherche.get("mel") || "",
+          web: recherche.get("web") || "",
+          vil: recherche.get("vil") || "",
+          fb: recherche.get("fb") || "",
+          ig: recherche.get("ig") || "",
+          tt: recherche.get("tt") || "",
+          aut: recherche.get("aut") || "",
+          not: recherche.get("not") || ""
+        };
       }
 
-      if (zoneMessage) {
-        zoneMessage.value = '';
+      if (!donnees) return false;
+
+      fermerEcranAccueil();
+
+      const carteVisiteur = {
+        libelleCarte: "Contact",
+        entreprise: donnees.ent || "",
+        activite: donnees.act || "",
+        prenom: donnees.pre || "",
+        nom: donnees.nom || "",
+        telephone: donnees.tel || "",
+        email: donnees.mel || "",
+        siteWeb: donnees.web || "",
+        ville: donnees.vil || "",
+        facebook: donnees.fb || "",
+        instagram: donnees.ig || "",
+        tiktok: donnees.tt || "",
+        autresReseaux: donnees.aut || "",
+        note: donnees.not || "",
+        modeQr: "vcard",
+        couleur: "#1f6b2c"
+      };
+
+      const vcfContenu = genererContenuVCard(carteVisiteur);
+      const blob = new Blob([vcfContenu], { type: "text/vcard;charset=utf-8" });
+      const urlVcf = URL.createObjectURL(blob);
+      const nomFichier = ((carteVisiteur.prenom + "_" + carteVisiteur.nom).trim() || carteVisiteur.entreprise || "contact")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "_") + ".vcf";
+
+      const sectionSaisie = document.getElementById("sectionSaisie");
+      const sectionApercu = document.getElementById("sectionApercu");
+      const barreOnglets = document.querySelector(".barre-onglets-mobile");
+      const barreFlottante = document.querySelector(".barre-flottante-mobile");
+      if (sectionSaisie) sectionSaisie.style.display = "none";
+      if (barreOnglets) barreOnglets.style.display = "none";
+      if (barreFlottante) barreFlottante.style.display = "none";
+      if (sectionApercu) {
+        sectionApercu.classList.remove("masque-mobile");
+        sectionApercu.style.gridColumn = "1 / -1";
       }
+
+      const nomComplet = [carteVisiteur.prenom, carteVisiteur.nom].filter(Boolean).join(" ").trim() || carteVisiteur.entreprise || "Contact";
+      document.getElementById("apercuEntreprise").textContent = carteVisiteur.entreprise || "";
+      document.getElementById("apercuEntreprise").style.display = carteVisiteur.entreprise ? "inline-block" : "none";
+      document.getElementById("apercuNomComplet").textContent = nomComplet;
+      document.getElementById("apercuActivite").textContent = carteVisiteur.activite || "";
+      document.getElementById("apercuActivite").style.display = carteVisiteur.activite ? "block" : "none";
+
+      const blocTel = document.getElementById("apercuTelephone");
+      blocTel.textContent = carteVisiteur.telephone ? "Tél : " + carteVisiteur.telephone : "";
+      blocTel.style.display = carteVisiteur.telephone ? "block" : "none";
+
+      const blocEmail = document.getElementById("apercuEmail");
+      blocEmail.textContent = carteVisiteur.email ? "E-mail : " + carteVisiteur.email : "";
+      blocEmail.style.display = carteVisiteur.email ? "block" : "none";
+
+      const blocSite = document.getElementById("apercuSite");
+      blocSite.textContent = carteVisiteur.siteWeb ? "Site : " + carteVisiteur.siteWeb : "";
+      blocSite.style.display = carteVisiteur.siteWeb ? "block" : "none";
+
+      const reseaux = construireResumeReseaux(carteVisiteur);
+      const blocReseaux = document.getElementById("apercuReseaux");
+      blocReseaux.textContent = reseaux.length > 0 ? reseaux.join(" • ") : "";
+      blocReseaux.style.display = reseaux.length > 0 ? "block" : "none";
+
+      dessinerQrCodeDansConteneur(document.getElementById("zoneQrCode"), window.location.href, 220);
+
+      const zoneAction = document.createElement("div");
+      zoneAction.style.width = "100%";
+      zoneAction.style.maxWidth = "360px";
+      zoneAction.style.display = "flex";
+      zoneAction.style.flexDirection = "column";
+      zoneAction.style.gap = "10px";
+      zoneAction.style.marginTop = "6px";
+
+      const lienAjout = document.createElement("a");
+      lienAjout.href = urlVcf;
+      lienAjout.download = nomFichier;
+      lienAjout.className = "bouton bouton-principal";
+      lienAjout.style.textDecoration = "none";
+      lienAjout.textContent = "Ajouter directement à mes contacts (.vcf)";
+
+      const lienCreer = document.createElement("a");
+      lienCreer.href = window.location.origin + window.location.pathname;
+      lienCreer.className = "bouton bouton-secondaire";
+      lienCreer.style.textDecoration = "none";
+      lienCreer.textContent = "Créer gratuitement ma propre carte";
+
+      zoneAction.appendChild(lienAjout);
+      zoneAction.appendChild(lienCreer);
+
+      const apercu = document.getElementById("sectionApercu");
+      const carteVisuelle = document.getElementById("carteVisuelle");
+      if (apercu && carteVisuelle) {
+        carteVisuelle.insertAdjacentElement("afterend", zoneAction);
+      }
+
+      return true;
     }
+
+    function initialiserApplication() {
+      configurerLienExemples();
+      if (afficherFicheVisiteurDepuisHash()) {
+        return;
+      }
+      etatApplication = lireStockage();
+      remplirFormulaire();
+      mettreAJourApercu();
+      lierChampsFormulaire();
+
+      document.getElementById("boutonOuvrirApplication").addEventListener("click", fermerEcranAccueil);
+
+      document.getElementById("ongletMobileSaisie").addEventListener("click", () => basculerVueMobile("saisie"));
+      document.getElementById("ongletMobileApercu").addEventListener("click", () => basculerVueMobile("apercu"));
+
+      document.getElementById("boutonMobileBasculerVue").addEventListener("click", () => {
+        basculerVueMobile(vueMobileActive === "saisie" ? "apercu" : "saisie");
+      });
+
+      document.getElementById("boutonMobilePng").addEventListener("click", exporterCartePng);
+
+      document.getElementById("boutonNouvelleCarte").addEventListener("click", function () {
+        const numero = etatApplication.cartes.length + 1;
+        const nouvelle = creerCarteVierge("Carte " + numero, "#116466");
+        etatApplication.cartes.push(nouvelle);
+        etatApplication.identifiantActif = nouvelle.identifiant;
+        ecrireStockage();
+        remplirFormulaire();
+        mettreAJourApercu();
+        basculerVueMobile("saisie");
+        afficherStatut("Nouvelle carte vierge créée.");
+      });
+
+      document.getElementById("boutonSupprimerCarte").addEventListener("click", function () {
+        if (etatApplication.cartes.length <= 1) {
+          const vierge = creerCarteVierge("Carte 1", "#1f6b2c");
+          etatApplication.cartes = [vierge];
+          etatApplication.identifiantActif = vierge.identifiant;
+          ecrireStockage();
+          remplirFormulaire();
+          mettreAJourApercu();
+          afficherStatut("Carte remise à zéro.");
+          return;
+        }
+        etatApplication.cartes = etatApplication.cartes.filter(c => c.identifiant !== etatApplication.identifiantActif);
+        etatApplication.identifiantActif = etatApplication.cartes[0].identifiant;
+        ecrireStockage();
+        remplirFormulaire();
+        mettreAJourApercu();
+        afficherStatut("Carte supprimée.");
+      });
+
+      document.getElementById("boutonTelechargerPng").addEventListener("click", exporterCartePng);
+      document.getElementById("boutonTelechargerVcf").addEventListener("click", exporterFichierVcf);
+
+      document.getElementById("boutonExporterSauvegarde").addEventListener("click", exporterSauvegardeJson);
+      document.getElementById("boutonImporterSauvegarde").addEventListener("click", function () {
+        const champFichier = document.getElementById("champFichierSauvegarde");
+        champFichier.value = "";
+        champFichier.click();
+      });
+      document.getElementById("champFichierSauvegarde").addEventListener("change", function (evenement) {
+        const fichier = evenement.target.files && evenement.target.files[0];
+        importerSauvegardeJson(fichier);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", initialiserApplication);
   </script>
 </body>
 </html>
