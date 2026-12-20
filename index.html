@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#124420" />
+  <meta name="theme-color" content="#163c72" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -19,6 +19,7 @@
       --accent: #1e6b34;
       --accent-fonce: #124420;
       --bleu-grd: #163c72;
+      --bleu-grd-clair: #255ca8;
       --rayon: 16px;
     }
 
@@ -31,6 +32,8 @@
 
     html, body {
       min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
     }
 
     body {
@@ -44,7 +47,7 @@
       padding-bottom: calc(74px + env(safe-area-inset-bottom));
     }
 
-    /* [BLOC 1] Écran d'accueil centré et ajusté à l'écran */
+    /* Écran d'accueil centré et ajusté à l'écran */
     .ecran-accueil-grd {
       position: fixed;
       inset: 0;
@@ -132,7 +135,7 @@
     .accueil-texte h2 {
       font-size: 1.08rem;
       font-weight: 900;
-      color: var(--accent-fonce);
+      color: var(--bleu-grd);
     }
 
     .accueil-texte p {
@@ -141,9 +144,9 @@
 
     .badge-offert {
       display: inline-block;
-      background: #e6f4ea;
-      color: var(--accent-fonce);
-      border: 1px solid #b7dfc2;
+      background: #e8f0fb;
+      color: var(--bleu-grd);
+      border: 1px solid #c3d5ee;
       font-weight: 800;
       font-size: 0.8rem;
       padding: 4px 12px;
@@ -166,51 +169,116 @@
       text-decoration: none;
     }
 
+    /* Bandeau supérieur identité GRD Solutions Numériques (pleine largeur) */
     header {
-      background: var(--accent-fonce);
+      width: 100%;
+      background: linear-gradient(90deg, var(--bleu-grd) 0%, var(--bleu-grd-clair) 100%);
       color: #ffffff;
-      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
-      text-align: center;
+      padding: calc(9px + env(safe-area-inset-top)) 14px 9px;
       position: sticky;
       top: 0;
       z-index: 30;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 2px 10px rgba(22, 60, 114, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-texte {
+      min-width: 0;
+      text-align: left;
     }
 
     header h1 {
-      font-size: 1.02rem;
+      font-size: clamp(0.96rem, 3.8vw, 1.12rem);
       font-weight: 800;
+      line-height: 1.15;
     }
 
     header p {
-      font-size: 0.74rem;
-      opacity: 0.9;
-      margin-top: 1px;
+      font-size: clamp(0.7rem, 2.8vw, 0.78rem);
+      opacity: 0.94;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-logo-boite {
+      flex-shrink: 0;
+      background: #ffffff;
+      border-radius: 9px;
+      padding: 3px 7px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+    }
+
+    .header-logo-boite img {
+      max-height: 34px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .header-logo-secours {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      padding: 0 2px;
+    }
+
+    .header-logo-secours .marque {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--bleu-grd);
+      letter-spacing: 0.03em;
+    }
+
+    .header-logo-secours .sous {
+      font-size: 0.56rem;
+      font-weight: 800;
+      color: var(--bleu-grd);
     }
 
     @media (min-width: 820px) {
       body {
         padding-bottom: 0;
       }
+      header {
+        padding: 10px 22px;
+      }
+      .header-logo-boite {
+        height: 44px;
+        padding: 4px 10px;
+      }
+      .header-logo-boite img {
+        max-height: 36px;
+      }
     }
 
-    /* [BLOC 2] Conteneur principal */
+    /* Conteneur principal */
     .conteneur {
       flex: 1 0 auto;
       width: 100%;
-      max-width: 1020px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 10px 10px 14px;
+      padding: 8px 6px 12px;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 12px;
     }
 
     @media (min-width: 820px) {
       .conteneur {
-        grid-template-columns: 0.92fr 1.08fr;
+        grid-template-columns: 1.15fr 0.85fr;
         align-items: start;
         padding: 18px;
+        gap: 18px;
       }
     }
 
@@ -218,8 +286,15 @@
       background: var(--fond-bloc);
       border: 1px solid var(--bordure);
       border-radius: var(--rayon);
-      padding: 14px;
+      padding: 12px 10px;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      width: 100%;
+    }
+
+    @media (min-width: 820px) {
+      .panneau {
+        padding: 16px;
+      }
     }
 
     .masque-mobile {
@@ -238,8 +313,8 @@
     .panneau h2 {
       font-size: 0.98rem;
       font-weight: 800;
-      margin-bottom: 10px;
-      color: var(--accent-fonce);
+      margin-bottom: 8px;
+      color: var(--bleu-grd);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -273,8 +348,8 @@
     }
 
     .puce-carte.active {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--bleu-grd);
+      border-color: var(--bleu-grd);
       color: #ffffff;
     }
 
@@ -402,7 +477,7 @@
     .bloc-sauvegarde-titre {
       font-size: 0.84rem;
       font-weight: 800;
-      color: var(--accent-fonce);
+      color: var(--bleu-grd);
     }
 
     .bloc-sauvegarde-desc {
@@ -410,7 +485,7 @@
       color: var(--texte-secondaire);
     }
 
-    /* Aperçu carte QR adaptatif */
+    /* Aperçu carte QR élargi */
     .cadre-apercu {
       display: flex;
       flex-direction: column;
@@ -430,9 +505,9 @@
       background: #eef3f8;
       color: var(--bleu-grd);
       border: 1.5px solid #c6d6e8;
-      padding: 8px 13px;
+      padding: 7px 14px;
       border-radius: 10px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -440,57 +515,61 @@
 
     .carte-visuelle {
       width: 100%;
-      max-width: 400px;
-      border-radius: 22px;
-      padding: 16px 14px;
+      max-width: 480px;
+      border-radius: 24px;
+      padding: 18px 14px;
       color: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 9px;
+      gap: 11px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
       transition: background 0.2s;
     }
 
     .carte-entreprise {
       background: rgba(0, 0, 0, 0.36);
-      padding: 4px 14px;
+      padding: 5px 15px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: clamp(0.84rem, 3.4vw, 0.96rem);
       font-weight: 800;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
 
     .carte-identite {
       background: rgba(0, 0, 0, 0.45);
-      padding: 9px 12px;
-      border-radius: 15px;
+      padding: 10px 12px;
+      border-radius: 16px;
       width: 100%;
     }
 
     .carte-nom {
-      font-size: clamp(1.15rem, 4.5vw, 1.42rem);
+      font-size: clamp(1.18rem, 4.8vw, 1.5rem);
       font-weight: 900;
       line-height: 1.15;
+      overflow-wrap: anywhere;
     }
 
     .carte-activite {
-      font-size: 0.84rem;
-      opacity: 0.92;
+      font-size: clamp(0.8rem, 3.2vw, 0.9rem);
+      opacity: 0.93;
       margin-top: 3px;
       font-weight: 600;
+      overflow-wrap: anywhere;
     }
 
     .carte-qr-boite {
       background: #ffffff;
-      padding: 10px;
-      border-radius: 18px;
+      padding: 12px;
+      border-radius: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-      width: clamp(168px, 48vw, 224px);
-      height: clamp(168px, 48vw, 224px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+      width: clamp(220px, 72vw, 310px);
+      height: clamp(220px, 72vw, 310px);
     }
 
     .carte-qr-boite canvas {
@@ -503,25 +582,26 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 5px;
+      align-items: stretch;
+      gap: 6px;
       text-align: left;
     }
 
     .carte-badge-info {
       background: rgba(0, 0, 0, 0.44);
-      padding: 4px 10px;
+      padding: 6px 11px;
       border-radius: 10px;
-      font-size: 0.82rem;
+      font-size: clamp(0.76rem, 3vw, 0.86rem);
       font-weight: 700;
-      max-width: 100%;
-      word-break: break-word;
+      width: 100%;
+      overflow-wrap: anywhere;
     }
 
     .carte-mention-scan {
-      font-size: 0.76rem;
-      opacity: 0.9;
+      font-size: 0.8rem;
+      opacity: 0.92;
       font-weight: 600;
+      margin-top: 2px;
     }
 
     .message-statut {
@@ -534,6 +614,7 @@
       border-radius: 10px;
       text-align: center;
       width: 100%;
+      max-width: 480px;
       display: none;
     }
 
@@ -541,25 +622,7 @@
       display: block;
     }
 
-    .encart-aide {
-      background: #f5f9f6;
-      border: 1px solid #d4e3d8;
-      border-radius: 12px;
-      padding: 11px;
-      font-size: 0.82rem;
-      color: var(--texte-secondaire);
-      width: 100%;
-    }
-
-    .encart-aide ol {
-      margin-left: 18px;
-      margin-top: 5px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    /* [BLOC 3] Signature GRD pleine largeur en bas */
+    /* Signature GRD pleine largeur en bas */
     .conteneur-signature {
       flex-shrink: 0;
       width: 100%;
@@ -569,7 +632,7 @@
     .bloc-signature-grd {
       width: 100%;
       background: #ffffff;
-      border-top: 1px solid var(--bordure);
+      border-top: 2px solid #d4e0ef;
       padding: 16px 14px;
       display: flex;
       flex-direction: column;
@@ -612,14 +675,14 @@
     }
 
     .ligne-signature-descriptif {
-      max-width: 780px;
+      max-width: 920px;
       font-size: 0.88rem;
     }
 
     .ligne-signature-descriptif .titre-grd {
       font-weight: 800;
       font-size: 0.95rem;
-      color: var(--accent-fonce);
+      color: var(--bleu-grd);
       margin-bottom: 3px;
     }
 
@@ -629,12 +692,12 @@
 
     .ligne-signature-coordonnees {
       width: 100%;
-      max-width: 780px;
+      max-width: 920px;
       font-size: 0.84rem;
       font-weight: 700;
       color: var(--texte-principal);
-      background: #f4f8f5;
-      border: 1px solid #dde7e0;
+      background: #f4f8fc;
+      border: 1px solid #d4e0ef;
       border-radius: 12px;
       padding: 10px 12px;
       line-height: 1.55;
@@ -646,6 +709,7 @@
       left: 0;
       right: 0;
       bottom: 0;
+      width: 100%;
       background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(8px);
       border-top: 1px solid var(--bordure);
@@ -715,9 +779,23 @@
     </div>
   </div>
 
+  <!-- Bandeau supérieur pleine largeur -->
   <header>
-    <h1>Cartes de Visite &amp; Pass Wallet</h1>
-    <p>QR contact — Offert par GRD Solutions Numériques</p>
+    <div class="header-texte">
+      <h1>Cartes de Visite &amp; Pass Wallet</h1>
+      <p>QR contact — Offert par GRD Solutions Numériques</p>
+    </div>
+    <div class="header-logo-boite">
+      <img
+        src="Logo%20GRD%20Solutions%20Numeriques.jpg"
+        alt="GRD Solutions Numériques"
+        onerror="this.style.display='none'; document.getElementById('headerLogoSecours').style.display='flex';"
+      />
+      <div class="header-logo-secours" id="headerLogoSecours">
+        <span class="marque">GRD</span>
+        <span class="sous">Solutions Numériques</span>
+      </div>
+    </div>
   </header>
 
   <main class="conteneur">
@@ -744,19 +822,9 @@
           <div class="carte-badge-info" id="apercuReseaux" style="display: none;"></div>
         </div>
         <div class="carte-mention-scan">Scannez pour enregistrer le contact</div>
-        <div id="apercuLienEncode" style="font-size: 0.66rem; opacity: 0.78; word-break: break-all; max-width: 100%; background: rgba(0,0,0,0.28); padding: 4px 8px; border-radius: 8px;"></div>
       </div>
 
       <div class="message-statut" id="messageStatut"></div>
-
-      <div class="encart-aide">
-        <strong>Google Wallet (Android) :</strong>
-        <ol>
-          <li>Choisis ta carte (<em>Lumière &amp; Guérison</em>, <em>GRD Multiservices</em>, <em>GRD Solutions Numériques</em>…) ou appuie sur <strong>Éditer</strong>.</li>
-          <li>Appuie sur <strong>PNG Google Wallet</strong> pour enregistrer l'image.</li>
-          <li>Dans <strong>Google Wallet</strong> : <strong>+ Ajouter à Wallet</strong> &rarr; <strong>Photo</strong>.</li>
-        </ol>
-      </div>
     </section>
 
     <!-- Colonne Édition (masquée par défaut sur mobile jusqu'au clic sur Éditer) -->
@@ -938,7 +1006,6 @@
     const URL_PAGE_EXEMPLES_APPLICATIONS = "https://grd-solutions-numeriques.vercel.app/";
     const URL_APPLICATION_OFFERTE = "";
 
-    /* Générateur QR autonome (identique) */
     const GenerateurQrAutonome = (function () {
       const POLYNOME_EXP = new Array(512);
       const POLYNOME_LOG = new Array(256);
@@ -1169,7 +1236,7 @@
 
     const CLE_STOCKAGE = "cartes_wallet_grd_accueil_v1";
     let memoireSecours = null;
-    let vueMobileActive = "apercu"; // Ouverture directe sur la carte & QR
+    let vueMobileActive = "apercu";
 
     const COULEURS_DISPONIBLES = [
       { nom: "Vert Forêt", valeur: "#1f6b2c" },
@@ -1192,11 +1259,8 @@
       const lienExemples = document.getElementById("lienExemplesApplications");
       if (!lienExemples) return;
       const cible = (URL_PAGE_EXEMPLES_APPLICATIONS || "").trim();
-      if (cible) {
-        lienExemples.setAttribute("href", cible);
-      } else {
-        lienExemples.removeAttribute("href");
-      }
+      if (cible) lienExemples.setAttribute("href", cible);
+      else lienExemples.removeAttribute("href");
     }
 
     function fermerEcranAccueil() {
@@ -1446,9 +1510,7 @@
       const reseaux = construireResumeReseaux(carte);
       setBadge("apercuReseaux", "", reseaux.length > 0 ? reseaux.join(" • ") : "");
       const donneesQr = obtenirDonneesQr(carte);
-      dessinerQrCodeDansConteneur(document.getElementById("zoneQrCode"), donneesQr, 260);
-      const zoneLienEncode = document.getElementById("apercuLienEncode");
-      if (zoneLienEncode) zoneLienEncode.textContent = donneesQr;
+      dessinerQrCodeDansConteneur(document.getElementById("zoneQrCode"), donneesQr, 420);
     }
 
     function lierChampsFormulaire() {
@@ -1498,7 +1560,7 @@
       const carte = lireChampsVersCarteActive();
       ecrireStockage(); mettreAJourApercu();
       const toileQrHd = document.createElement("canvas");
-      try { GenerateurQrAutonome.dessinerSurCanvas(toileQrHd, obtenirDonneesQr(carte), 480); }
+      try { GenerateurQrAutonome.dessinerSurCanvas(toileQrHd, obtenirDonneesQr(carte), 560); }
       catch (e) { afficherStatut("Trop de caractères dans le QR code."); return; }
 
       const largeurCarte = 760, hauteurCarte = 1180;
@@ -1530,7 +1592,7 @@
       }
       curseurY += hauteurBlocNom + 34;
 
-      const tailleCadreQr = 440, margeQr = 24, xCadreQr = (largeurCarte - tailleCadreQr) / 2;
+      const tailleCadreQr = 460, margeQr = 24, xCadreQr = (largeurCarte - tailleCadreQr) / 2;
       ctx.fillStyle = "#ffffff";
       dessinerRectangleArrondi(ctx, xCadreQr, curseurY, tailleCadreQr, tailleCadreQr, 32); ctx.fill();
       ctx.drawImage(toileQrHd, xCadreQr + margeQr, curseurY + margeQr, tailleCadreQr - margeQr * 2, tailleCadreQr - margeQr * 2);
