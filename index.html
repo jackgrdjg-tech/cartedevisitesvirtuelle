@@ -29,15 +29,22 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      min-height: 100%;
+    }
+
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--fond-page);
       color: var(--texte-principal);
       line-height: 1.45;
-      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      padding-bottom: calc(74px + env(safe-area-inset-bottom));
     }
 
-    /* Écran d'accueil à l'ouverture de l'application */
+    /* [BLOC 1] Écran d'accueil centré et ajusté à l'écran */
     .ecran-accueil-grd {
       position: fixed;
       inset: 0;
@@ -46,7 +53,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
+      padding: calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
       overflow-y: auto;
     }
 
@@ -56,17 +63,20 @@
 
     .carte-accueil-grd {
       width: 100%;
-      max-width: 520px;
+      max-width: 440px;
+      max-height: calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      overflow-y: auto;
       background: #ffffff;
       border: 1px solid var(--bordure);
       border-radius: 22px;
-      padding: 24px 20px;
+      padding: 20px 18px;
       box-shadow: 0 16px 40px rgba(18, 68, 32, 0.14);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 16px;
+      gap: 12px;
+      margin: auto;
     }
 
     .accueil-logo-boite {
@@ -74,13 +84,14 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 6px;
     }
 
     .accueil-logo-boite img {
-      max-width: 310px;
-      width: 100%;
+      max-width: 240px;
+      max-height: 110px;
+      width: auto;
       height: auto;
+      object-fit: contain;
       display: block;
     }
 
@@ -88,11 +99,11 @@
       display: none;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
     }
 
     .accueil-logo-secours .marque-grd {
-      font-size: 2rem;
+      font-size: 1.85rem;
       font-weight: 900;
       color: var(--bleu-grd);
       letter-spacing: 0.04em;
@@ -100,13 +111,13 @@
     }
 
     .accueil-logo-secours .sous-marque-grd {
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 800;
       color: var(--bleu-grd);
     }
 
     .accueil-logo-secours .slogan-grd {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: #2f4858;
     }
@@ -114,13 +125,12 @@
     .accueil-texte {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      font-size: 0.95rem;
-      color: var(--texte-principal);
+      gap: 7px;
+      font-size: 0.9rem;
     }
 
     .accueil-texte h2 {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 900;
       color: var(--accent-fonce);
     }
@@ -131,13 +141,12 @@
 
     .badge-offert {
       display: inline-block;
-      align-self: center;
       background: #e6f4ea;
       color: var(--accent-fonce);
       border: 1px solid #b7dfc2;
       font-weight: 800;
-      font-size: 0.84rem;
-      padding: 5px 12px;
+      font-size: 0.8rem;
+      padding: 4px 12px;
       border-radius: 999px;
     }
 
@@ -145,8 +154,8 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 4px;
+      gap: 9px;
+      margin-top: 2px;
     }
 
     .bouton-exemples-grd {
@@ -160,7 +169,7 @@
     header {
       background: var(--accent-fonce);
       color: #ffffff;
-      padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
       text-align: center;
       position: sticky;
       top: 0;
@@ -169,65 +178,37 @@
     }
 
     header h1 {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 800;
     }
 
     header p {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       opacity: 0.9;
-      margin-top: 2px;
-    }
-
-    /* Barre d'onglets rapide mobile (Masquée sur grand écran) */
-    .barre-onglets-mobile {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding: 10px 12px 0;
-      max-width: 1020px;
-      margin: 0 auto;
-    }
-
-    .onglet-mobile {
-      border: 1.5px solid var(--bordure);
-      background: #ffffff;
-      color: var(--texte-principal);
-      border-radius: 12px;
-      padding: 10px 8px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .onglet-mobile.actif {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
+      margin-top: 1px;
     }
 
     @media (min-width: 820px) {
-      .barre-onglets-mobile {
-        display: none;
-      }
       body {
-        padding-bottom: 40px;
+        padding-bottom: 0;
       }
     }
 
+    /* [BLOC 2] Conteneur principal */
     .conteneur {
+      flex: 1 0 auto;
+      width: 100%;
       max-width: 1020px;
       margin: 0 auto;
-      padding: 12px;
+      padding: 10px 10px 14px;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 14px;
     }
 
     @media (min-width: 820px) {
       .conteneur {
-        grid-template-columns: 1.15fr 0.85fr;
+        grid-template-columns: 0.92fr 1.08fr;
         align-items: start;
         padding: 18px;
       }
@@ -237,45 +218,54 @@
       background: var(--fond-bloc);
       border: 1px solid var(--bordure);
       border-radius: var(--rayon);
-      padding: 15px;
+      padding: 14px;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
     }
 
-    @media (max-width: 819px) {
-      .panneau.masque-mobile {
-        display: none;
+    .masque-mobile {
+      display: none !important;
+    }
+
+    @media (min-width: 820px) {
+      .masque-mobile {
+        display: flex !important;
+      }
+      #sectionSaisie.masque-mobile {
+        display: block !important;
       }
     }
 
     .panneau h2 {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       color: var(--accent-fonce);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
+      width: 100%;
     }
 
     .barre-cartes {
       display: flex;
       flex-wrap: nowrap;
       overflow-x: auto;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 7px;
+      margin-bottom: 10px;
       padding-bottom: 4px;
       width: 100%;
+      scrollbar-width: thin;
     }
 
     .puce-carte {
       border: 1.5px solid var(--bordure);
       background: #f8faf9;
       color: var(--texte-principal);
-      padding: 8px 13px;
+      padding: 7px 12px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -291,7 +281,7 @@
     .grille-champs {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 11px;
+      gap: 10px;
     }
 
     @media (min-width: 540px) {
@@ -316,20 +306,13 @@
     .champ textarea,
     .champ select {
       width: 100%;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border: 1.5px solid var(--bordure);
       border-radius: 10px;
       font-size: 16px;
       font-family: inherit;
       background: #ffffff;
       color: var(--texte-principal);
-    }
-
-    .champ input:focus,
-    .champ textarea:focus,
-    .champ select:focus {
-      outline: none;
-      border-color: var(--accent);
     }
 
     .champ textarea {
@@ -345,8 +328,8 @@
     }
 
     .pastille-couleur {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 2px solid #ffffff;
       box-shadow: 0 0 0 1.5px var(--bordure);
@@ -361,14 +344,14 @@
     .bouton {
       border: none;
       border-radius: 12px;
-      padding: 13px 14px;
-      font-size: 0.94rem;
+      padding: 12px 14px;
+      font-size: 0.92rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       transition: transform 0.1s;
     }
 
@@ -398,7 +381,7 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .actions-secondaires {
@@ -408,8 +391,8 @@
     }
 
     .bloc-sauvegarde {
-      margin-top: 14px;
-      padding-top: 14px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px dashed var(--bordure);
       display: flex;
       flex-direction: column;
@@ -427,73 +410,93 @@
       color: var(--texte-secondaire);
     }
 
-    /* Aperçu carte */
+    /* Aperçu carte QR adaptatif */
     .cadre-apercu {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    .barre-apercu-actions {
+      width: 100%;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bouton-editer {
+      background: #eef3f8;
+      color: var(--bleu-grd);
+      border: 1.5px solid #c6d6e8;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .carte-visuelle {
       width: 100%;
-      max-width: 360px;
-      border-radius: 24px;
-      padding: 20px 16px;
+      max-width: 400px;
+      border-radius: 22px;
+      padding: 16px 14px;
       color: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 10px;
+      gap: 9px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
       transition: background 0.2s;
     }
 
     .carte-entreprise {
       background: rgba(0, 0, 0, 0.36);
-      padding: 5px 15px;
+      padding: 4px 14px;
       border-radius: 999px;
-      font-size: 0.94rem;
+      font-size: 0.88rem;
       font-weight: 800;
     }
 
     .carte-identite {
       background: rgba(0, 0, 0, 0.45);
-      padding: 10px 14px;
-      border-radius: 16px;
+      padding: 9px 12px;
+      border-radius: 15px;
       width: 100%;
     }
 
     .carte-nom {
-      font-size: 1.42rem;
+      font-size: clamp(1.15rem, 4.5vw, 1.42rem);
       font-weight: 900;
       line-height: 1.15;
     }
 
     .carte-activite {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       opacity: 0.92;
-      margin-top: 4px;
+      margin-top: 3px;
       font-weight: 600;
     }
 
     .carte-qr-boite {
       background: #ffffff;
-      padding: 12px;
-      border-radius: 20px;
+      padding: 10px;
+      border-radius: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-      min-width: 204px;
-      min-height: 204px;
+      width: clamp(168px, 48vw, 224px);
+      height: clamp(168px, 48vw, 224px);
     }
 
     .carte-qr-boite canvas {
       display: block;
-      width: 180px;
-      height: 180px;
+      width: 100% !important;
+      height: 100% !important;
     }
 
     .carte-pied {
@@ -501,33 +504,33 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 6px;
+      gap: 5px;
       text-align: left;
     }
 
     .carte-badge-info {
       background: rgba(0, 0, 0, 0.44);
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       font-weight: 700;
       max-width: 100%;
       word-break: break-word;
     }
 
     .carte-mention-scan {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       opacity: 0.9;
       font-weight: 600;
     }
 
     .message-statut {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--accent-fonce);
       background: #e6f4ea;
       border: 1px solid #b7dfc2;
-      padding: 9px 12px;
+      padding: 8px 12px;
       border-radius: 10px;
       text-align: center;
       width: 100%;
@@ -542,59 +545,41 @@
       background: #f5f9f6;
       border: 1px solid #d4e3d8;
       border-radius: 12px;
-      padding: 12px;
-      font-size: 0.84rem;
+      padding: 11px;
+      font-size: 0.82rem;
       color: var(--texte-secondaire);
       width: 100%;
     }
 
-    .encart-aide strong {
-      color: var(--texte-principal);
-    }
-
     .encart-aide ol {
       margin-left: 18px;
-      margin-top: 6px;
+      margin-top: 5px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
-    /* Bloc signature cadeau / promotion GRD Solutions Numériques (3 lignes empilées) */
+    /* [BLOC 3] Signature GRD pleine largeur en bas */
     .conteneur-signature {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 0 12px;
-    }
-
-    @media (min-width: 820px) {
-      .conteneur-signature {
-        padding: 0 18px;
-      }
+      flex-shrink: 0;
+      width: 100%;
+      margin-top: auto;
     }
 
     .bloc-signature-grd {
+      width: 100%;
       background: #ffffff;
-      border: 1px solid var(--bordure);
-      border-radius: var(--rayon);
-      padding: 18px 15px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      border-top: 1px solid var(--bordure);
+      padding: 16px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 12px;
-    }
-
-    .ligne-signature-logo {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      gap: 10px;
     }
 
     .ligne-signature-logo img {
-      max-width: 280px;
+      max-width: 240px;
       width: 100%;
       height: auto;
       display: block;
@@ -608,36 +593,34 @@
     }
 
     .logo-secours-texte .marque-grd {
-      font-size: 1.7rem;
+      font-size: 1.6rem;
       font-weight: 900;
       color: var(--bleu-grd);
-      letter-spacing: 0.04em;
       line-height: 1;
     }
 
     .logo-secours-texte .sous-marque-grd {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 800;
       color: var(--bleu-grd);
     }
 
     .logo-secours-texte .slogan-grd {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: #2f4858;
     }
 
     .ligne-signature-descriptif {
-      max-width: 720px;
-      font-size: 0.9rem;
-      color: var(--texte-principal);
+      max-width: 780px;
+      font-size: 0.88rem;
     }
 
     .ligne-signature-descriptif .titre-grd {
       font-weight: 800;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       color: var(--accent-fonce);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .ligne-signature-descriptif p {
@@ -646,15 +629,15 @@
 
     .ligne-signature-coordonnees {
       width: 100%;
-      max-width: 720px;
-      font-size: 0.86rem;
+      max-width: 780px;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--texte-principal);
       background: #f4f8f5;
       border: 1px solid #dde7e0;
       border-radius: 12px;
-      padding: 11px 14px;
-      line-height: 1.6;
+      padding: 10px 12px;
+      line-height: 1.55;
     }
 
     /* Barre d'action fixe en bas sur smartphone */
@@ -663,20 +646,20 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(8px);
       border-top: 1px solid var(--bordure);
-      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: 1.3fr 0.7fr;
       gap: 8px;
       z-index: 40;
       box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08);
     }
 
     .barre-flottante-mobile .bouton {
-      padding: 12px 10px;
-      font-size: 0.88rem;
+      padding: 11px 10px;
+      font-size: 0.86rem;
     }
 
     @media (min-width: 820px) {
@@ -687,7 +670,7 @@
   </style>
 </head>
 <body>
-  <!-- Écran d'accueil affiché à l'ouverture de l'application -->
+  <!-- Écran d'accueil -->
   <div class="ecran-accueil-grd" id="ecranAccueilGrd" role="dialog" aria-modal="true" aria-labelledby="titreAccueilGrd">
     <div class="carte-accueil-grd">
       <div class="accueil-logo-boite">
@@ -708,7 +691,7 @@
       <div class="accueil-texte">
         <h2 id="titreAccueilGrd">GRD Solutions Numériques</h2>
         <p>
-          <strong>GRD Solutions Numériques</strong> conçoit et développe des petites applications simples, autonomes et adaptées aux besoins concrets des professionnels, artisans, thérapeutes et associations.
+          <strong>GRD Solutions Numériques</strong> conçoit des applications simples, autonomes et adaptées aux professionnels, artisans, thérapeutes et associations.
         </p>
         <p>
           Cette application de création de cartes de visite QR code vous est <strong>offerte gratuitement</strong>.
@@ -734,21 +717,56 @@
 
   <header>
     <h1>Cartes de Visite &amp; Pass Wallet</h1>
-    <p>Crée ta carte QR contact — Offert par GRD Solutions Numériques</p>
+    <p>QR contact — Offert par GRD Solutions Numériques</p>
   </header>
 
-  <!-- Navigation rapide sur smartphone -->
-  <nav class="barre-onglets-mobile" aria-label="Navigation mobile">
-    <button type="button" class="onglet-mobile actif" id="ongletMobileSaisie">1. Saisir mes infos</button>
-    <button type="button" class="onglet-mobile" id="ongletMobileApercu">2. Voir carte &amp; QR</button>
-  </nav>
-
   <main class="conteneur">
-    <!-- Colonne Formulaire -->
-    <section class="panneau" id="sectionSaisie">
+    <!-- Colonne Aperçu / QR (visible par défaut sur mobile) -->
+    <section class="panneau cadre-apercu" id="sectionApercu">
+      <div class="barre-apercu-actions">
+        <h2 style="margin: 0;"><span>Carte &amp; QR code</span></h2>
+        <button type="button" class="bouton-editer" id="boutonEditerCarte">Éditer</button>
+      </div>
+
+      <div class="barre-cartes" id="listeCartesApercu"></div>
+
+      <div class="carte-visuelle" id="carteVisuelle" style="background: #1f6b2c;">
+        <div class="carte-entreprise" id="apercuEntreprise" style="display: none;"></div>
+        <div class="carte-identite">
+          <div class="carte-nom" id="apercuNomComplet">Prénom NOM</div>
+          <div class="carte-activite" id="apercuActivite" style="display: none;"></div>
+        </div>
+        <div class="carte-qr-boite" id="zoneQrCode"></div>
+        <div class="carte-pied">
+          <div class="carte-badge-info" id="apercuTelephone" style="display: none;"></div>
+          <div class="carte-badge-info" id="apercuEmail" style="display: none;"></div>
+          <div class="carte-badge-info" id="apercuSite" style="display: none;"></div>
+          <div class="carte-badge-info" id="apercuReseaux" style="display: none;"></div>
+        </div>
+        <div class="carte-mention-scan">Scannez pour enregistrer le contact</div>
+        <div id="apercuLienEncode" style="font-size: 0.66rem; opacity: 0.78; word-break: break-all; max-width: 100%; background: rgba(0,0,0,0.28); padding: 4px 8px; border-radius: 8px;"></div>
+      </div>
+
+      <div class="message-statut" id="messageStatut"></div>
+
+      <div class="encart-aide">
+        <strong>Google Wallet (Android) :</strong>
+        <ol>
+          <li>Choisis ta carte (<em>Lumière &amp; Guérison</em>, <em>GRD Multiservices</em>, <em>GRD Solutions Numériques</em>…) ou appuie sur <strong>Éditer</strong>.</li>
+          <li>Appuie sur <strong>PNG Google Wallet</strong> pour enregistrer l'image.</li>
+          <li>Dans <strong>Google Wallet</strong> : <strong>+ Ajouter à Wallet</strong> &rarr; <strong>Photo</strong>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Colonne Édition (masquée par défaut sur mobile jusqu'au clic sur Éditer) -->
+    <section class="panneau masque-mobile" id="sectionSaisie">
       <h2>
-        <span>1. Informations de la carte</span>
-        <button type="button" class="puce-carte active" id="boutonNouvelleCarte" style="padding: 7px 12px; font-size: 0.82rem;">+ Nouvelle carte</button>
+        <span>Édition de la carte</span>
+        <span style="display: flex; gap: 6px;">
+          <button type="button" class="puce-carte" id="boutonRetourQr">Voir QR</button>
+          <button type="button" class="puce-carte active" id="boutonNouvelleCarte">+ Nouvelle</button>
+        </span>
       </h2>
 
       <div class="barre-cartes" id="listeCartesSaisie"></div>
@@ -756,7 +774,7 @@
       <div class="grille-champs">
         <div class="champ">
           <label for="champLibelleCarte">Nom de l'onglet / fiche</label>
-          <input type="text" id="champLibelleCarte" placeholder="Ex : Carte principale" />
+          <input type="text" id="champLibelleCarte" placeholder="Ex : Lumière & Guérison" />
         </div>
 
         <div class="grille-champs deux-colonnes">
@@ -820,20 +838,20 @@
             <input type="text" id="champTiktok" placeholder="@moncompte ou lien" />
           </div>
           <div class="champ">
-            <label for="champAutresReseaux">Autres réseaux (LinkedIn, YouTube...)</label>
-            <input type="text" id="champAutresReseaux" placeholder="Lien ou identifiant" />
+            <label for="champAutresReseaux">Autres réseaux</label>
+            <input type="text" id="champAutresReseaux" placeholder="LinkedIn, YouTube..." />
           </div>
         </div>
 
         <div class="champ">
-          <label for="champNote">Description / Prestations (ajoutée dans la fiche contact)</label>
+          <label for="champNote">Description / Prestations</label>
           <textarea id="champNote" placeholder="Activités, spécialités, horaires..."></textarea>
         </div>
 
         <div class="champ">
           <label for="champModeQr">Contenu encodé dans le QR code</label>
           <select id="champModeQr">
-            <option value="vcard">Fiche Contact complète (ajout direct aux contacts)</option>
+            <option value="vcard">Fiche Contact complète</option>
             <option value="lien">Lien direct vers le site web uniquement</option>
           </select>
         </div>
@@ -850,18 +868,17 @@
         </button>
         <div class="actions-secondaires">
           <button type="button" class="bouton bouton-secondaire" id="boutonTelechargerVcf">
-            Télécharger contact (.vcf)
+            Télécharger (.vcf)
           </button>
           <button type="button" class="bouton bouton-danger" id="boutonSupprimerCarte">
             Réinitialiser / Supprimer
           </button>
         </div>
 
-        <!-- Sauvegarde / Restauration pour changement de téléphone -->
         <div class="bloc-sauvegarde">
-          <div class="bloc-sauvegarde-titre">Sauvegarde &amp; transfert (changement de téléphone)</div>
+          <div class="bloc-sauvegarde-titre">Sauvegarde &amp; transfert (.json)</div>
           <div class="bloc-sauvegarde-desc">
-            Tes cartes sont enregistrées dans ce navigateur. Exporte un fichier de sauvegarde pour les transférer sur un nouveau téléphone.
+            Exporte un fichier JSON pour transférer tes cartes vers un autre téléphone.
           </div>
           <div class="actions-secondaires">
             <button type="button" class="bouton bouton-secondaire" id="boutonExporterSauvegarde" style="font-size: 0.85rem; padding: 10px 8px;">
@@ -875,50 +892,11 @@
         </div>
       </div>
     </section>
-
-    <!-- Colonne Aperçu -->
-    <section class="panneau cadre-apercu masque-mobile" id="sectionApercu">
-      <h2 style="width: 100%;">
-        <span>2. Aperçu en direct &amp; QR code</span>
-      </h2>
-
-      <!-- Sélecteur de cartes directement disponible dans l'onglet Voir carte & QR -->
-      <div class="barre-cartes" id="listeCartesApercu"></div>
-
-      <div class="carte-visuelle" id="carteVisuelle" style="background: #1f6b2c;">
-        <div class="carte-entreprise" id="apercuEntreprise" style="display: none;"></div>
-        <div class="carte-identite">
-          <div class="carte-nom" id="apercuNomComplet">Prénom NOM</div>
-          <div class="carte-activite" id="apercuActivite" style="display: none;"></div>
-        </div>
-        <div class="carte-qr-boite" id="zoneQrCode"></div>
-        <div class="carte-pied">
-          <div class="carte-badge-info" id="apercuTelephone" style="display: none;"></div>
-          <div class="carte-badge-info" id="apercuEmail" style="display: none;"></div>
-          <div class="carte-badge-info" id="apercuSite" style="display: none;"></div>
-          <div class="carte-badge-info" id="apercuReseaux" style="display: none;"></div>
-        </div>
-        <div class="carte-mention-scan">Scannez pour enregistrer le contact</div>
-        <div id="apercuLienEncode" style="font-size: 0.68rem; opacity: 0.78; word-break: break-all; max-width: 100%; background: rgba(0,0,0,0.28); padding: 4px 8px; border-radius: 8px;"></div>
-      </div>
-
-      <div class="message-statut" id="messageStatut"></div>
-
-      <div class="encart-aide">
-        <strong>Utilisation rapide sur smartphone Android :</strong>
-        <ol>
-          <li>Choisis ta carte ci-dessus ou saisis tes coordonnées dans l'onglet <strong>1. Saisir mes infos</strong>.</li>
-          <li>Appuie sur <strong>« PNG Google Wallet »</strong> pour enregistrer l'image de ta carte dans ta galerie.</li>
-          <li>Ouvre <strong>Google Wallet</strong> &rarr; <strong>+ Ajouter à Wallet</strong> &rarr; <strong>Photo</strong> (ou <em>Tout le reste</em>) et sélectionne l'image.</li>
-        </ol>
-      </div>
-    </section>
   </main>
 
-  <!-- Signature cadeau en 3 lignes empilées -->
+  <!-- Signature GRD pleine largeur en bas -->
   <div class="conteneur-signature">
     <section class="bloc-signature-grd">
-      <!-- Ligne 1 : Logo -->
       <div class="ligne-signature-logo">
         <img
           src="Logo%20GRD%20Solutions%20Numeriques.jpg"
@@ -932,15 +910,13 @@
         </div>
       </div>
 
-      <!-- Ligne 2 : Descriptif -->
       <div class="ligne-signature-descriptif">
         <div class="titre-grd">GRD Solutions Numériques — Le numérique accessible à tous</div>
         <p>
-          Cette application vous est offerte. Besoin d'un outil sur mesure ? Je développe des applications web, outils métiers et solutions numériques adaptés à vos besoins concrets, simples et autonomes.
+          Cette application vous est offerte. Besoin d'un outil sur mesure ? Je développe des applications web, outils métiers et solutions numériques simples et autonomes.
         </p>
       </div>
 
-      <!-- Ligne 3 : Coordonnées -->
       <div class="ligne-signature-coordonnees">
         Jean-Jacques GRUNDIG — Tél : 06 86 90 77 68 — E-mail : grdjack@yahoo.fr<br />
         26160 Saint-Gervais-sur-Roubion
@@ -948,30 +924,21 @@
     </section>
   </div>
 
-  <!-- Barre d'action rapide en bas sur smartphone -->
+  <!-- Barre flottante mobile -->
   <div class="barre-flottante-mobile">
     <button type="button" class="bouton bouton-principal" id="boutonMobilePng">
       PNG Google Wallet
     </button>
     <button type="button" class="bouton bouton-secondaire" id="boutonMobileBasculerVue">
-      Voir QR code
+      Éditer
     </button>
   </div>
 
   <script>
-    /* =========================================================================
-       PARAMÈTRES DE LIENS GRD SOLUTIONS NUMÉRIQUES
-       - URL_PAGE_EXEMPLES_APPLICATIONS : adresse du site présentant
-         les applications et réalisations GRD.
-       - URL_APPLICATION_OFFERTE : adresse de cette application (détectée
-         automatiquement en ligne si laissé vide).
-       ========================================================================= */
     const URL_PAGE_EXEMPLES_APPLICATIONS = "https://grd-solutions-numeriques.vercel.app/";
     const URL_APPLICATION_OFFERTE = "";
 
-    /* =========================================================================
-       GÉNÉRATEUR DE QR CODE AUTONOME EN JAVASCRIPT PUR (100 % HORS-LIGNE)
-       ========================================================================= */
+    /* Générateur QR autonome (identique) */
     const GenerateurQrAutonome = (function () {
       const POLYNOME_EXP = new Array(512);
       const POLYNOME_LOG = new Array(256);
@@ -983,14 +950,11 @@
           valeur <<= 1;
           if (valeur & 256) valeur ^= 285;
         }
-        for (let i = 255; i < 512; i++) {
-          POLYNOME_EXP[i] = POLYNOME_EXP[i - 255];
-        }
+        for (let i = 255; i < 512; i++) POLYNOME_EXP[i] = POLYNOME_EXP[i - 255];
       })();
 
       function multiplierGalois(a, b) {
-        if (a === 0 || b === 0) return 0;
-        return POLYNOME_EXP[POLYNOME_LOG[a] + POLYNOME_LOG[b]];
+        return a === 0 || b === 0 ? 0 : POLYNOME_EXP[POLYNOME_LOG[a] + POLYNOME_LOG[b]];
       }
 
       function polynomeGenerateur(nombreCorrections) {
@@ -1015,9 +979,7 @@
           reste.shift();
           reste.push(0);
           if (facteur !== 0) {
-            for (let j = 0; j < nombreCorrections; j++) {
-              reste[j] ^= multiplierGalois(gen[j + 1], facteur);
-            }
+            for (let j = 0; j < nombreCorrections; j++) reste[j] ^= multiplierGalois(gen[j + 1], facteur);
           }
         }
         return reste;
@@ -1058,22 +1020,13 @@
         const octets = [];
         for (let i = 0; i < texte.length; i++) {
           let code = texte.charCodeAt(i);
-          if (code < 0x80) {
-            octets.push(code);
-          } else if (code < 0x800) {
-            octets.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
-          } else if (code >= 0xd800 && code <= 0xdbff && i + 1 < texte.length) {
+          if (code < 0x80) octets.push(code);
+          else if (code < 0x800) octets.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+          else if (code >= 0xd800 && code <= 0xdbff && i + 1 < texte.length) {
             const suivant = texte.charCodeAt(++i);
             const point = 0x10000 + (((code & 0x3ff) << 10) | (suivant & 0x3ff));
-            octets.push(
-              0xf0 | (point >> 18),
-              0x80 | ((point >> 12) & 0x3f),
-              0x80 | ((point >> 6) & 0x3f),
-              0x80 | (point & 0x3f)
-            );
-          } else {
-            octets.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
-          }
+            octets.push(0xf0 | (point >> 18), 0x80 | ((point >> 12) & 0x3f), 0x80 | ((point >> 6) & 0x3f), 0x80 | (point & 0x3f));
+          } else octets.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
         }
         return octets;
       }
@@ -1086,33 +1039,22 @@
           const nbBlocsTotal = info.blocs.length === 1 ? info.blocs[0] : info.blocs[0] + info.blocs[1];
           const capaciteOctets = info.total - nbBlocsTotal * info.ecParBloc;
           const enteteBits = v <= 9 ? 12 : 20;
-          const capaciteUtile = Math.floor((capaciteOctets * 8 - enteteBits) / 8);
-          if (octetsTexte.length <= capaciteUtile) {
+          if (octetsTexte.length <= Math.floor((capaciteOctets * 8 - enteteBits) / 8)) {
             versionChoisie = v;
             break;
           }
         }
-        if (versionChoisie === -1) {
-          throw new Error("Données trop longues pour un QR code standard.");
-        }
-
+        if (versionChoisie === -1) throw new Error("Données trop longues pour un QR code standard.");
         const info = TABLE_VERSIONS[versionChoisie];
         const nbBlocsTotal = info.blocs.length === 1 ? info.blocs[0] : info.blocs[0] + info.blocs[1];
         const capaciteOctets = info.total - nbBlocsTotal * info.ecParBloc;
-
         const bits = [];
-        const ajouterBits = (val, longueur) => {
-          for (let b = longueur - 1; b >= 0; b--) {
-            bits.push((val >> b) & 1);
-          }
-        };
-
+        const ajouterBits = (val, longueur) => { for (let b = longueur - 1; b >= 0; b--) bits.push((val >> b) & 1); };
         ajouterBits(4, 4);
         ajouterBits(octetsTexte.length, versionChoisie <= 9 ? 8 : 16);
         octetsTexte.forEach(o => ajouterBits(o, 8));
         ajouterBits(0, Math.min(4, capaciteOctets * 8 - bits.length));
         while (bits.length % 8 !== 0) bits.push(0);
-
         const octetsDonnees = [];
         for (let i = 0; i < bits.length; i += 8) {
           let val = 0;
@@ -1121,16 +1063,11 @@
         }
         const remplissage = [0xec, 0x11];
         let idxRempl = 0;
-        while (octetsDonnees.length < capaciteOctets) {
-          octetsDonnees.push(remplissage[idxRempl++ % 2]);
-        }
-
+        while (octetsDonnees.length < capaciteOctets) octetsDonnees.push(remplissage[idxRempl++ % 2]);
         const tailleBlocCourt = Math.floor(capaciteOctets / nbBlocsTotal);
         const nbBlocsLongs = capaciteOctets % nbBlocsTotal;
         const nbBlocsCourts = nbBlocsTotal - nbBlocsLongs;
-
-        const blocsDonnees = [];
-        const blocsEc = [];
+        const blocsDonnees = [], blocsEc = [];
         let curseur = 0;
         for (let b = 0; b < nbBlocsTotal; b++) {
           const taille = b < nbBlocsCourts ? tailleBlocCourt : tailleBlocCourt + 1;
@@ -1139,103 +1076,55 @@
           blocsDonnees.push(tranche);
           blocsEc.push(calculerCorrectionReedSolomon(tranche, info.ecParBloc));
         }
-
         const fluxFinal = [];
         const maxLenDonnees = tailleBlocCourt + (nbBlocsLongs > 0 ? 1 : 0);
-        for (let i = 0; i < maxLenDonnees; i++) {
-          for (let b = 0; b < nbBlocsTotal; b++) {
-            if (i < blocsDonnees[b].length) fluxFinal.push(blocsDonnees[b][i]);
-          }
-        }
-        for (let i = 0; i < info.ecParBloc; i++) {
-          for (let b = 0; b < nbBlocsTotal; b++) {
-            fluxFinal.push(blocsEc[b][i]);
-          }
-        }
+        for (let i = 0; i < maxLenDonnees; i++) for (let b = 0; b < nbBlocsTotal; b++) if (i < blocsDonnees[b].length) fluxFinal.push(blocsDonnees[b][i]);
+        for (let i = 0; i < info.ecParBloc; i++) for (let b = 0; b < nbBlocsTotal; b++) fluxFinal.push(blocsEc[b][i]);
 
         const taille = versionChoisie * 4 + 17;
         const matrice = Array.from({ length: taille }, () => new Array(taille).fill(null));
         const reserve = Array.from({ length: taille }, () => new Array(taille).fill(false));
-
         function placerMotifRecherche(cx, cy) {
-          for (let dy = -4; dy <= 4; dy++) {
-            for (let dx = -4; dx <= 4; dx++) {
-              const x = cx + dx;
-              const y = cy + dy;
-              if (x < 0 || y < 0 || x >= taille || y >= taille) continue;
-              const dist = Math.max(Math.abs(dx), Math.abs(dy));
-              matrice[y][x] = dist !== 2 && dist !== 4 ? 1 : 0;
-              reserve[y][x] = true;
-            }
+          for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+            const x = cx + dx, y = cy + dy;
+            if (x < 0 || y < 0 || x >= taille || y >= taille) continue;
+            const dist = Math.max(Math.abs(dx), Math.abs(dy));
+            matrice[y][x] = dist !== 2 && dist !== 4 ? 1 : 0;
+            reserve[y][x] = true;
           }
         }
-
         placerMotifRecherche(3, 3);
         placerMotifRecherche(taille - 4, 3);
         placerMotifRecherche(3, taille - 4);
-
-        const posAlign = info.align;
-        for (let i = 0; i < posAlign.length; i++) {
-          for (let j = 0; j < posAlign.length; j++) {
-            const cx = posAlign[i];
-            const cy = posAlign[j];
-            if (reserve[cy][cx]) continue;
-            for (let dy = -2; dy <= 2; dy++) {
-              for (let dx = -2; dx <= 2; dx++) {
-                const dist = Math.max(Math.abs(dx), Math.abs(dy));
-                matrice[cy + dy][cx + dx] = dist !== 1 ? 1 : 0;
-                reserve[cy + dy][cx + dx] = true;
-              }
-            }
+        for (let i = 0; i < info.align.length; i++) for (let j = 0; j < info.align.length; j++) {
+          const cx = info.align[i], cy = info.align[j];
+          if (reserve[cy][cx]) continue;
+          for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+            const dist = Math.max(Math.abs(dx), Math.abs(dy));
+            matrice[cy + dy][cx + dx] = dist !== 1 ? 1 : 0;
+            reserve[cy + dy][cx + dx] = true;
           }
         }
-
         for (let i = 8; i < taille - 8; i++) {
-          if (!reserve[6][i]) {
-            matrice[6][i] = i % 2 === 0 ? 1 : 0;
-            reserve[6][i] = true;
-          }
-          if (!reserve[i][6]) {
-            matrice[i][6] = i % 2 === 0 ? 1 : 0;
-            reserve[i][6] = true;
-          }
+          if (!reserve[6][i]) { matrice[6][i] = i % 2 === 0 ? 1 : 0; reserve[6][i] = true; }
+          if (!reserve[i][6]) { matrice[i][6] = i % 2 === 0 ? 1 : 0; reserve[i][6] = true; }
         }
-
-        for (let i = 0; i < 9; i++) {
-          if (i !== 6) {
-            reserve[8][i] = true;
-            reserve[i][8] = true;
-          }
-        }
-        for (let i = 0; i < 8; i++) {
-          reserve[8][taille - 1 - i] = true;
-          reserve[taille - 1 - i][8] = true;
-        }
-        matrice[taille - 8][8] = 1;
-        reserve[taille - 8][8] = true;
-
+        for (let i = 0; i < 9; i++) if (i !== 6) { reserve[8][i] = true; reserve[i][8] = true; }
+        for (let i = 0; i < 8; i++) { reserve[8][taille - 1 - i] = true; reserve[taille - 1 - i][8] = true; }
+        matrice[taille - 8][8] = 1; reserve[taille - 8][8] = true;
         if (versionChoisie >= 7) {
           let rem = versionChoisie;
           for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >> 11) * 0x1f25);
           const bitsVer = (versionChoisie << 12) | rem;
           for (let i = 0; i < 18; i++) {
             const bit = (bitsVer >> i) & 1;
-            const a = Math.floor(i / 3);
-            const b = taille - 11 + (i % 3);
-            matrice[a][b] = bit;
-            reserve[a][b] = true;
-            matrice[b][a] = bit;
-            reserve[b][a] = true;
+            const a = Math.floor(i / 3), b = taille - 11 + (i % 3);
+            matrice[a][b] = bit; reserve[a][b] = true; matrice[b][a] = bit; reserve[b][a] = true;
           }
         }
-
         const bitsFlux = [];
-        fluxFinal.forEach(o => {
-          for (let b = 7; b >= 0; b--) bitsFlux.push((o >> b) & 1);
-        });
-
-        let idxBit = 0;
-        let versLeHaut = true;
+        fluxFinal.forEach(o => { for (let b = 7; b >= 0; b--) bitsFlux.push((o >> b) & 1); });
+        let idxBit = 0, versLeHaut = true;
         for (let droite = taille - 1; droite >= 1; droite -= 2) {
           if (droite === 6) droite = 5;
           for (let pas = 0; pas < taille; pas++) {
@@ -1244,64 +1133,43 @@
               const x = droite - decal;
               if (!reserve[y][x]) {
                 const bit = idxBit < bitsFlux.length ? bitsFlux[idxBit++] : 0;
-                const masque = (x + y) % 2 === 0 ? 1 : 0;
-                matrice[y][x] = bit ^ masque;
+                matrice[y][x] = bit ^ ((x + y) % 2 === 0 ? 1 : 0);
               }
             }
           }
           versLeHaut = !versLeHaut;
         }
-
         const bitsFormat = 0x77c4;
         for (let i = 0; i < 15; i++) {
           const bit = (bitsFormat >> i) & 1;
-          if (i < 6) matrice[8][i] = bit;
-          else if (i < 8) matrice[8][i + 1] = bit;
-          else matrice[taille - 15 + i][8] = bit;
-
-          if (i < 8) matrice[8][taille - 1 - i] = bit;
-          else if (i < 9) matrice[7][8] = bit;
-          else matrice[14 - i][8] = bit;
+          if (i < 6) matrice[8][i] = bit; else if (i < 8) matrice[8][i + 1] = bit; else matrice[taille - 15 + i][8] = bit;
+          if (i < 8) matrice[8][taille - 1 - i] = bit; else if (i < 9) matrice[7][8] = bit; else matrice[14 - i][8] = bit;
         }
-
         return matrice;
       }
 
       function dessinerSurCanvas(canvas, texte, taillePixels) {
         const matrice = construireMatrice(texte);
         const nbModules = matrice.length;
-        const marge = 4;
-        const totalModules = nbModules + marge * 2;
-        canvas.width = taillePixels;
-        canvas.height = taillePixels;
+        const marge = 4, totalModules = nbModules + marge * 2;
+        canvas.width = taillePixels; canvas.height = taillePixels;
         const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, taillePixels, taillePixels);
-
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, taillePixels, taillePixels);
         const tailleCellule = taillePixels / totalModules;
         ctx.fillStyle = "#000000";
-        for (let y = 0; y < nbModules; y++) {
-          for (let x = 0; x < nbModules; x++) {
-            if (matrice[y][x] === 1) {
-              const px = Math.floor((x + marge) * tailleCellule);
-              const py = Math.floor((y + marge) * tailleCellule);
-              const pw = Math.ceil((x + marge + 1) * tailleCellule) - px;
-              const ph = Math.ceil((y + marge + 1) * tailleCellule) - py;
-              ctx.fillRect(px, py, pw, ph);
-            }
+        for (let y = 0; y < nbModules; y++) for (let x = 0; x < nbModules; x++) {
+          if (matrice[y][x] === 1) {
+            const px = Math.floor((x + marge) * tailleCellule), py = Math.floor((y + marge) * tailleCellule);
+            ctx.fillRect(px, py, Math.ceil((x + marge + 1) * tailleCellule) - px, Math.ceil((y + marge + 1) * tailleCellule) - py);
           }
         }
       }
-
       return { dessinerSurCanvas };
     })();
 
-    /* =========================================================================
-       LOGIQUE APPLICATIVE
-       ========================================================================= */
     const CLE_STOCKAGE = "cartes_wallet_grd_accueil_v1";
     let memoireSecours = null;
-    let vueMobileActive = "saisie";
+    let vueMobileActive = "apercu"; // Ouverture directe sur la carte & QR
 
     const COULEURS_DISPONIBLES = [
       { nom: "Vert Forêt", valeur: "#1f6b2c" },
@@ -1313,9 +1181,7 @@
     ];
 
     function obtenirLienApplication() {
-      if (URL_APPLICATION_OFFERTE && URL_APPLICATION_OFFERTE.trim()) {
-        return URL_APPLICATION_OFFERTE.trim();
-      }
+      if (URL_APPLICATION_OFFERTE && URL_APPLICATION_OFFERTE.trim()) return URL_APPLICATION_OFFERTE.trim();
       if (window.location && window.location.protocol && window.location.protocol.startsWith("http")) {
         return window.location.origin + window.location.pathname;
       }
@@ -1328,78 +1194,45 @@
       const cible = (URL_PAGE_EXEMPLES_APPLICATIONS || "").trim();
       if (cible) {
         lienExemples.setAttribute("href", cible);
-        lienExemples.setAttribute("target", "_blank");
-        lienExemples.setAttribute("rel", "noopener noreferrer");
       } else {
         lienExemples.removeAttribute("href");
-        lienExemples.addEventListener("click", function (evenement) {
-          evenement.preventDefault();
-          fermerEcranAccueil();
-          afficherStatut("L'adresse de la page d'exemples n'est pas encore renseignée.");
-        });
       }
     }
 
     function fermerEcranAccueil() {
       const ecran = document.getElementById("ecranAccueilGrd");
-      if (ecran) {
-        ecran.classList.add("cache");
-      }
+      if (ecran) ecran.classList.add("cache");
+      basculerVueMobile("apercu");
     }
 
     function creerCarteVierge(libelle, couleur) {
       return {
         identifiant: "carte_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
         libelleCarte: libelle || "Carte 1",
-        entreprise: "",
-        activite: "",
-        prenom: "",
-        nom: "",
-        telephone: "",
-        email: "",
-        siteWeb: "",
-        ville: "",
-        facebook: "",
-        instagram: "",
-        tiktok: "",
-        autresReseaux: "",
-        note: "",
-        modeQr: "vcard",
-        couleur: couleur || "#1f6b2c"
+        entreprise: "", activite: "", prenom: "", nom: "",
+        telephone: "", email: "", siteWeb: "", ville: "",
+        facebook: "", instagram: "", tiktok: "", autresReseaux: "",
+        note: "", modeQr: "vcard", couleur: couleur || "#1f6b2c"
       };
     }
 
-    let etatApplication = {
-      cartes: [],
-      identifiantActif: ""
-    };
+    let etatApplication = { cartes: [], identifiantActif: "" };
 
     function lireStockage() {
       try {
         const brut = localStorage.getItem(CLE_STOCKAGE);
         if (brut) {
           const donnees = JSON.parse(brut);
-          if (donnees && Array.isArray(donnees.cartes) && donnees.cartes.length > 0) {
-            return donnees;
-          }
+          if (donnees && Array.isArray(donnees.cartes) && donnees.cartes.length > 0) return donnees;
         }
-      } catch (erreur) {
-        if (memoireSecours) return memoireSecours;
-      }
+      } catch (e) { if (memoireSecours) return memoireSecours; }
       const premiere = creerCarteVierge("Carte 1", "#1f6b2c");
-      return {
-        cartes: [premiere],
-        identifiantActif: premiere.identifiant
-      };
+      return { cartes: [premiere], identifiantActif: premiere.identifiant };
     }
 
     function ecrireStockage() {
       memoireSecours = JSON.parse(JSON.stringify(etatApplication));
-      try {
-        localStorage.setItem(CLE_STOCKAGE, JSON.stringify(etatApplication));
-      } catch (erreur) {
-        // Repli mémoire actif
-      }
+      try { localStorage.setItem(CLE_STOCKAGE, JSON.stringify(etatApplication)); } catch (e) {}
     }
 
     function obtenirCarteActive() {
@@ -1428,18 +1261,12 @@
 
     function formaterTelephoneInternational(numeroBrut) {
       const propre = (numeroBrut || "").replace(/[^\d+]/g, "");
-      if (propre.startsWith("0") && propre.length === 10) {
-        return "+33" + propre.substring(1);
-      }
+      if (propre.startsWith("0") && propre.length === 10) return "+33" + propre.substring(1);
       return propre;
     }
 
     function echapperVCard(texte) {
-      return (texte || "")
-        .replace(/\\/g, "\\\\")
-        .replace(/;/g, "\\;")
-        .replace(/,/g, "\\,")
-        .replace(/\r?\n/g, "\\n");
+      return (texte || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
     }
 
     function construireResumeReseaux(carte) {
@@ -1452,37 +1279,22 @@
     }
 
     function genererContenuVCard(carte) {
-      const nom = (carte.nom || "").trim();
-      const prenom = (carte.prenom || "").trim();
+      const nom = (carte.nom || "").trim(), prenom = (carte.prenom || "").trim();
       const nomComplet = [prenom, nom].filter(Boolean).join(" ") || carte.entreprise || "Contact";
       const telIntl = formaterTelephoneInternational(carte.telephone);
-
-      const lignes = [
-        "BEGIN:VCARD",
-        "VERSION:3.0",
-        "N:" + echapperVCard(nom) + ";" + echapperVCard(prenom) + ";;;",
-        "FN:" + echapperVCard(nomComplet)
-      ];
-
+      const lignes = ["BEGIN:VCARD", "VERSION:3.0", "N:" + echapperVCard(nom) + ";" + echapperVCard(prenom) + ";;;", "FN:" + echapperVCard(nomComplet)];
       if (carte.entreprise) lignes.push("ORG:" + echapperVCard(carte.entreprise));
       if (carte.activite) lignes.push("TITLE:" + echapperVCard(carte.activite));
       if (telIntl) lignes.push("TEL;TYPE=CELL,VOICE:" + telIntl);
       if (carte.email) lignes.push("EMAIL;TYPE=INTERNET:" + echapperVCard(carte.email.trim()));
       if (carte.siteWeb) lignes.push("URL:" + echapperVCard(carte.siteWeb.trim()));
       if (carte.ville) lignes.push("ADR;TYPE=WORK:;;;" + echapperVCard(carte.ville.trim()) + ";;;France");
-
       const morceauNotes = [];
       if (carte.note && carte.note.trim()) morceauNotes.push(carte.note.trim());
       const reseaux = construireResumeReseaux(carte);
       if (reseaux.length > 0) morceauNotes.push(reseaux.join(" | "));
-
       const lienApp = obtenirLienApplication();
-      if (lienApp) {
-        morceauNotes.push("Vous pouvez accéder gratuitement à l'application pour créer votre carte : " + lienApp);
-      } else {
-        morceauNotes.push("Carte générée avec GRD Solutions Numériques (06 86 90 77 68)");
-      }
-
+      morceauNotes.push(lienApp ? "Créer votre carte : " + lienApp : "GRD Solutions Numériques (06 86 90 77 68)");
       lignes.push("NOTE:" + echapperVCard(morceauNotes.join(" — ")));
       lignes.push("END:VCARD");
       return lignes.join("\r\n");
@@ -1490,9 +1302,7 @@
 
     function construireUrlFicheCompacte(carte) {
       let baseLien = obtenirLienApplication();
-      if (!baseLien || !baseLien.startsWith("http")) {
-        baseLien = URL_PAGE_EXEMPLES_APPLICATIONS;
-      }
+      if (!baseLien || !baseLien.startsWith("http")) baseLien = URL_PAGE_EXEMPLES_APPLICATIONS;
       const propreBase = baseLien.split("#")[0].split("?")[0];
       const params = new URLSearchParams();
       params.set("contact", "1");
@@ -1508,9 +1318,7 @@
     }
 
     function obtenirDonneesQr(carte) {
-      if (carte.modeQr === "lien" && carte.siteWeb && carte.siteWeb.trim()) {
-        return carte.siteWeb.trim();
-      }
+      if (carte.modeQr === "lien" && carte.siteWeb && carte.siteWeb.trim()) return carte.siteWeb.trim();
       return construireUrlFicheCompacte(carte);
     }
 
@@ -1519,37 +1327,23 @@
       zone.textContent = texte;
       if (texte) {
         zone.classList.add("visible");
-        setTimeout(() => {
-          if (zone.textContent === texte) {
-            zone.textContent = "";
-            zone.classList.remove("visible");
-          }
-        }, 4500);
-      } else {
-        zone.classList.remove("visible");
-      }
+        setTimeout(() => { if (zone.textContent === texte) { zone.textContent = ""; zone.classList.remove("visible"); } }, 4500);
+      } else zone.classList.remove("visible");
     }
 
     function basculerVueMobile(cible) {
       vueMobileActive = cible;
       const sectionSaisie = document.getElementById("sectionSaisie");
       const sectionApercu = document.getElementById("sectionApercu");
-      const ongletSaisie = document.getElementById("ongletMobileSaisie");
-      const ongletApercu = document.getElementById("ongletMobileApercu");
       const boutonBasculer = document.getElementById("boutonMobileBasculerVue");
-
-      if (cible === "apercu") {
-        sectionSaisie.classList.add("masque-mobile");
-        sectionApercu.classList.remove("masque-mobile");
-        ongletSaisie.classList.remove("actif");
-        ongletApercu.classList.add("actif");
-        boutonBasculer.textContent = "Modifier infos";
-      } else {
+      if (cible === "edition") {
         sectionApercu.classList.add("masque-mobile");
         sectionSaisie.classList.remove("masque-mobile");
-        ongletApercu.classList.remove("actif");
-        ongletSaisie.classList.add("actif");
-        boutonBasculer.textContent = "Voir QR code";
+        boutonBasculer.textContent = "Voir QR";
+      } else {
+        sectionSaisie.classList.add("masque-mobile");
+        sectionApercu.classList.remove("masque-mobile");
+        boutonBasculer.textContent = "Éditer";
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1625,80 +1419,52 @@
       try {
         GenerateurQrAutonome.dessinerSurCanvas(toile, texteQr, taille);
         elementCible.appendChild(toile);
-      } catch (erreur) {
-        elementCible.textContent = "Trop d'infos pour un QR code : réduis un peu les champs ou choisis Lien site web.";
+      } catch (e) {
+        elementCible.textContent = "Trop d'infos pour un QR code.";
       }
     }
 
     function mettreAJourApercu() {
       const carte = obtenirCarteActive();
-      const carteVisuelle = document.getElementById("carteVisuelle");
-      carteVisuelle.style.background = carte.couleur || "#1f6b2c";
-
+      document.getElementById("carteVisuelle").style.background = carte.couleur || "#1f6b2c";
       const blocEntreprise = document.getElementById("apercuEntreprise");
       blocEntreprise.textContent = carte.entreprise || "";
       blocEntreprise.style.display = carte.entreprise ? "inline-block" : "none";
-
       const nomComplet = [carte.prenom, carte.nom].filter(Boolean).join(" ").trim() || carte.entreprise || "Prénom NOM";
       document.getElementById("apercuNomComplet").textContent = nomComplet;
-
       const blocActivite = document.getElementById("apercuActivite");
       blocActivite.textContent = carte.activite || "";
       blocActivite.style.display = carte.activite ? "block" : "none";
-
-      const blocTel = document.getElementById("apercuTelephone");
-      blocTel.textContent = carte.telephone ? "Tél : " + carte.telephone : "";
-      blocTel.style.display = carte.telephone ? "block" : "none";
-
-      const blocEmail = document.getElementById("apercuEmail");
-      blocEmail.textContent = carte.email ? "E-mail : " + carte.email : "";
-      blocEmail.style.display = carte.email ? "block" : "none";
-
-      const blocSite = document.getElementById("apercuSite");
-      blocSite.textContent = carte.siteWeb ? "Site : " + carte.siteWeb : "";
-      blocSite.style.display = carte.siteWeb ? "block" : "none";
-
+      const setBadge = (id, prefix, val) => {
+        const el = document.getElementById(id);
+        el.textContent = val ? prefix + val : "";
+        el.style.display = val ? "block" : "none";
+      };
+      setBadge("apercuTelephone", "Tél : ", carte.telephone);
+      setBadge("apercuEmail", "E-mail : ", carte.email);
+      setBadge("apercuSite", "Site : ", carte.siteWeb);
       const reseaux = construireResumeReseaux(carte);
-      const blocReseaux = document.getElementById("apercuReseaux");
-      blocReseaux.textContent = reseaux.length > 0 ? reseaux.join(" • ") : "";
-      blocReseaux.style.display = reseaux.length > 0 ? "block" : "none";
-
+      setBadge("apercuReseaux", "", reseaux.length > 0 ? reseaux.join(" • ") : "");
       const donneesQr = obtenirDonneesQr(carte);
-      dessinerQrCodeDansConteneur(document.getElementById("zoneQrCode"), donneesQr, 220);
+      dessinerQrCodeDansConteneur(document.getElementById("zoneQrCode"), donneesQr, 260);
       const zoneLienEncode = document.getElementById("apercuLienEncode");
-      if (zoneLienEncode) {
-        zoneLienEncode.textContent = donneesQr;
-      }
+      if (zoneLienEncode) zoneLienEncode.textContent = donneesQr;
     }
 
     function lierChampsFormulaire() {
       const champs = [
-        ["champLibelleCarte", "libelleCarte"],
-        ["champEntreprise", "entreprise"],
-        ["champActivite", "activite"],
-        ["champPrenom", "prenom"],
-        ["champNom", "nom"],
-        ["champTelephone", "telephone"],
-        ["champEmail", "email"],
-        ["champSiteWeb", "siteWeb"],
-        ["champVille", "ville"],
-        ["champFacebook", "facebook"],
-        ["champInstagram", "instagram"],
-        ["champTiktok", "tiktok"],
-        ["champAutresReseaux", "autresReseaux"],
-        ["champNote", "note"],
-        ["champModeQr", "modeQr"]
+        ["champLibelleCarte", "libelleCarte"], ["champEntreprise", "entreprise"], ["champActivite", "activite"],
+        ["champPrenom", "prenom"], ["champNom", "nom"], ["champTelephone", "telephone"], ["champEmail", "email"],
+        ["champSiteWeb", "siteWeb"], ["champVille", "ville"], ["champFacebook", "facebook"], ["champInstagram", "instagram"],
+        ["champTiktok", "tiktok"], ["champAutresReseaux", "autresReseaux"], ["champNote", "note"], ["champModeQr", "modeQr"]
       ];
-
       champs.forEach(([idChamp, clePropriete]) => {
         const element = document.getElementById(idChamp);
         const gestionnaire = () => {
           const carte = obtenirCarteActive();
           carte[clePropriete] = element.value;
           ecrireStockage();
-          if (clePropriete === "libelleCarte" || clePropriete === "entreprise") {
-            rendreBarreCartes();
-          }
+          if (clePropriete === "libelleCarte" || clePropriete === "entreprise") rendreBarreCartes();
           mettreAJourApercu();
         };
         element.addEventListener("input", gestionnaire);
@@ -1709,29 +1475,20 @@
     function dessinerRectangleArrondi(ctx, x, y, largeur, hauteur, rayon) {
       ctx.beginPath();
       ctx.moveTo(x + rayon, y);
-      ctx.lineTo(x + largeur - rayon, y);
-      ctx.quadraticCurveTo(x + largeur, y, x + largeur, y + rayon);
-      ctx.lineTo(x + largeur, y + hauteur - rayon);
-      ctx.quadraticCurveTo(x + largeur, y + hauteur, x + largeur - rayon, y + hauteur);
-      ctx.lineTo(x + rayon, y + hauteur);
-      ctx.quadraticCurveTo(x, y + hauteur, x, y + hauteur - rayon);
-      ctx.lineTo(x, y + rayon);
-      ctx.quadraticCurveTo(x, y, x + rayon, y);
+      ctx.lineTo(x + largeur - rayon, y); ctx.quadraticCurveTo(x + largeur, y, x + largeur, y + rayon);
+      ctx.lineTo(x + largeur, y + hauteur - rayon); ctx.quadraticCurveTo(x + largeur, y + hauteur, x + largeur - rayon, y + hauteur);
+      ctx.lineTo(x + rayon, y + hauteur); ctx.quadraticCurveTo(x, y + hauteur, x, y + hauteur - rayon);
+      ctx.lineTo(x, y + rayon); ctx.quadraticCurveTo(x, y, x + rayon, y);
       ctx.closePath();
     }
 
     function decouperTexteLignes(ctx, texte, largeurMax) {
-      const mots = (texte || "").split(/\s+/);
-      const lignes = [];
+      const mots = (texte || "").split(/\s+/), lignes = [];
       let ligneCourante = "";
       mots.forEach(mot => {
         const test = ligneCourante ? ligneCourante + " " + mot : mot;
-        if (ctx.measureText(test).width <= largeurMax) {
-          ligneCourante = test;
-        } else {
-          if (ligneCourante) lignes.push(ligneCourante);
-          ligneCourante = mot;
-        }
+        if (ctx.measureText(test).width <= largeurMax) ligneCourante = test;
+        else { if (ligneCourante) lignes.push(ligneCourante); ligneCourante = mot; }
       });
       if (ligneCourante) lignes.push(ligneCourante);
       return lignes;
@@ -1739,80 +1496,44 @@
 
     async function exporterCartePng() {
       const carte = lireChampsVersCarteActive();
-      ecrireStockage();
-      mettreAJourApercu();
-      const donneesQr = obtenirDonneesQr(carte);
-
+      ecrireStockage(); mettreAJourApercu();
       const toileQrHd = document.createElement("canvas");
-      try {
-        GenerateurQrAutonome.dessinerSurCanvas(toileQrHd, donneesQr, 480);
-      } catch (erreur) {
-        afficherStatut("Trop de caractères dans le QR code : allège un peu les champs.");
-        return;
-      }
+      try { GenerateurQrAutonome.dessinerSurCanvas(toileQrHd, obtenirDonneesQr(carte), 480); }
+      catch (e) { afficherStatut("Trop de caractères dans le QR code."); return; }
 
-      const largeurCarte = 760;
-      const hauteurCarte = 1180;
+      const largeurCarte = 760, hauteurCarte = 1180;
       const toile = document.createElement("canvas");
-      toile.width = largeurCarte;
-      toile.height = hauteurCarte;
+      toile.width = largeurCarte; toile.height = hauteurCarte;
       const ctx = toile.getContext("2d");
-
-      ctx.fillStyle = carte.couleur || "#1f6b2c";
-      ctx.fillRect(0, 0, largeurCarte, hauteurCarte);
-
-      let curseurY = 56;
-      const centreX = largeurCarte / 2;
+      ctx.fillStyle = carte.couleur || "#1f6b2c"; ctx.fillRect(0, 0, largeurCarte, hauteurCarte);
+      let curseurY = 56; const centreX = largeurCarte / 2;
 
       if (carte.entreprise) {
         ctx.font = "800 30px system-ui, sans-serif";
         const largeurTexte = Math.min(ctx.measureText(carte.entreprise).width + 54, largeurCarte - 80);
-        ctx.fillStyle = "rgba(0, 0, 0, 0.38)";
-        dessinerRectangleArrondi(ctx, (largeurCarte - largeurTexte) / 2, curseurY, largeurTexte, 52, 26);
-        ctx.fill();
-
-        ctx.fillStyle = "#ffffff";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
+        ctx.fillStyle = "rgba(0,0,0,0.38)";
+        dessinerRectangleArrondi(ctx, (largeurCarte - largeurTexte) / 2, curseurY, largeurTexte, 52, 26); ctx.fill();
+        ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText(carte.entreprise, centreX, curseurY + 27, largeurCarte - 110);
         curseurY += 72;
       }
 
       const nomComplet = [carte.prenom, carte.nom].filter(Boolean).join(" ").trim() || carte.entreprise || "Contact";
       const hauteurBlocNom = carte.activite ? 126 : 86;
-      ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
-      dessinerRectangleArrondi(ctx, 56, curseurY, largeurCarte - 112, hauteurBlocNom, 24);
-      ctx.fill();
-
-      ctx.fillStyle = "#ffffff";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.font = "900 44px system-ui, sans-serif";
-      ctx.fillText(nomComplet, centreX, curseurY + 44, largeurCarte - 140);
-
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
+      dessinerRectangleArrondi(ctx, 56, curseurY, largeurCarte - 112, hauteurBlocNom, 24); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = "900 44px system-ui, sans-serif"; ctx.fillText(nomComplet, centreX, curseurY + 44, largeurCarte - 140);
       if (carte.activite) {
-        ctx.font = "600 25px system-ui, sans-serif";
-        ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+        ctx.font = "600 25px system-ui, sans-serif"; ctx.fillStyle = "rgba(255,255,255,0.92)";
         ctx.fillText(carte.activite, centreX, curseurY + 91, largeurCarte - 140);
       }
-
       curseurY += hauteurBlocNom + 34;
 
-      const tailleCadreQr = 440;
-      const margeQr = 24;
-      const xCadreQr = (largeurCarte - tailleCadreQr) / 2;
+      const tailleCadreQr = 440, margeQr = 24, xCadreQr = (largeurCarte - tailleCadreQr) / 2;
       ctx.fillStyle = "#ffffff";
-      dessinerRectangleArrondi(ctx, xCadreQr, curseurY, tailleCadreQr, tailleCadreQr, 32);
-      ctx.fill();
-
-      ctx.drawImage(
-        toileQrHd,
-        xCadreQr + margeQr,
-        curseurY + margeQr,
-        tailleCadreQr - margeQr * 2,
-        tailleCadreQr - margeQr * 2
-      );
-
+      dessinerRectangleArrondi(ctx, xCadreQr, curseurY, tailleCadreQr, tailleCadreQr, 32); ctx.fill();
+      ctx.drawImage(toileQrHd, xCadreQr + margeQr, curseurY + margeQr, tailleCadreQr - margeQr * 2, tailleCadreQr - margeQr * 2);
       curseurY += tailleCadreQr + 34;
 
       const infos = [];
@@ -1821,81 +1542,49 @@
       if (carte.siteWeb) infos.push("Site : " + carte.siteWeb);
       const reseaux = construireResumeReseaux(carte);
       if (reseaux.length > 0) infos.push(reseaux.join(" • "));
-
-      ctx.textAlign = "left";
-      ctx.textBaseline = "middle";
-      ctx.font = "700 25px system-ui, sans-serif";
-
+      ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.font = "700 25px system-ui, sans-serif";
       for (const ligne of infos) {
-        const lignesDecoupees = decouperTexteLignes(ctx, ligne, largeurCarte - 144);
-        for (const morceau of lignesDecoupees) {
+        for (const morceau of decouperTexteLignes(ctx, ligne, largeurCarte - 144)) {
           if (curseurY + 46 > hauteurCarte - 55) break;
           const largeurPilule = Math.min(ctx.measureText(morceau).width + 36, largeurCarte - 112);
-          ctx.fillStyle = "rgba(0, 0, 0, 0.44)";
-          dessinerRectangleArrondi(ctx, 56, curseurY, largeurPilule, 44, 14);
-          ctx.fill();
-
-          ctx.fillStyle = "#ffffff";
-          ctx.fillText(morceau, 74, curseurY + 23, largeurCarte - 148);
+          ctx.fillStyle = "rgba(0,0,0,0.44)";
+          dessinerRectangleArrondi(ctx, 56, curseurY, largeurPilule, 44, 14); ctx.fill();
+          ctx.fillStyle = "#ffffff"; ctx.fillText(morceau, 74, curseurY + 23, largeurCarte - 148);
           curseurY += 54;
         }
       }
 
-      ctx.textAlign = "center";
-      ctx.font = "600 21px system-ui, sans-serif";
-      ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
-      ctx.fillText("Scannez le QR code pour enregistrer le contact", centreX, hauteurCarte - 28);
-
-      const nomFichier = "carte-wallet-" + (carte.libelleCarte || "contact").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".png";
       const lien = document.createElement("a");
-      lien.download = nomFichier;
+      lien.download = "carte-wallet-" + (carte.libelleCarte || "contact").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".png";
       lien.href = toile.toDataURL("image/png");
-      document.body.appendChild(lien);
-      lien.click();
-      document.body.removeChild(lien);
-
+      document.body.appendChild(lien); lien.click(); document.body.removeChild(lien);
       basculerVueMobile("apercu");
-      afficherStatut("Image PNG téléchargée ! Ouvre Google Wallet > + Ajouter > Photo pour l'importer.");
+      afficherStatut("Image PNG téléchargée pour Google Wallet.");
     }
 
     function exporterFichierVcf() {
       const carte = lireChampsVersCarteActive();
-      ecrireStockage();
-      mettreAJourApercu();
-      const contenu = genererContenuVCard(carte);
-      const blob = new Blob([contenu], { type: "text/vcard;charset=utf-8" });
+      ecrireStockage(); mettreAJourApercu();
+      const blob = new Blob([genererContenuVCard(carte)], { type: "text/vcard;charset=utf-8" });
       const url = URL.createObjectURL(blob);
-      const nomFichier = "carte-contact-" + (carte.libelleCarte || "grd").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".vcf";
       const lien = document.createElement("a");
       lien.href = url;
-      lien.download = nomFichier;
-      document.body.appendChild(lien);
-      lien.click();
-      document.body.removeChild(lien);
+      lien.download = "carte-contact-" + (carte.libelleCarte || "grd").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".vcf";
+      document.body.appendChild(lien); lien.click(); document.body.removeChild(lien);
       URL.revokeObjectURL(url);
-      afficherStatut("Fichier carte contact (.vcf) téléchargé.");
+      afficherStatut("Fichier .vcf téléchargé.");
     }
 
     function exporterSauvegardeJson() {
-      lireChampsVersCarteActive();
-      ecrireStockage();
-      const paquet = {
-        application: "Cartes de Visite Wallet - GRD Solutions Numériques",
-        version: 1,
-        dateSauvegarde: new Date().toISOString(),
-        donnees: etatApplication
-      };
+      lireChampsVersCarteActive(); ecrireStockage();
+      const paquet = { application: "Cartes de Visite Wallet - GRD Solutions Numériques", version: 1, dateSauvegarde: new Date().toISOString(), donnees: etatApplication };
       const blob = new Blob([JSON.stringify(paquet, null, 2)], { type: "application/json;charset=utf-8" });
       const url = URL.createObjectURL(blob);
-      const dateJour = new Date().toISOString().slice(0, 10);
       const lien = document.createElement("a");
-      lien.href = url;
-      lien.download = "sauvegarde-cartes-wallet-" + dateJour + ".json";
-      document.body.appendChild(lien);
-      lien.click();
-      document.body.removeChild(lien);
+      lien.href = url; lien.download = "sauvegarde-cartes-wallet-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(lien); lien.click(); document.body.removeChild(lien);
       URL.revokeObjectURL(url);
-      afficherStatut("Sauvegarde téléchargée ! Conserve ce fichier .json pour restaurer tes cartes sur un autre téléphone.");
+      afficherStatut("Sauvegarde .json téléchargée.");
     }
 
     function importerSauvegardeJson(fichier) {
@@ -1905,231 +1594,60 @@
         try {
           const contenu = JSON.parse(evenement.target.result);
           const source = contenu && contenu.donnees ? contenu.donnees : contenu;
-          if (!source || !Array.isArray(source.cartes) || source.cartes.length === 0) {
-            afficherStatut("Fichier de sauvegarde invalide ou vide.");
-            return;
-          }
-          etatApplication = {
-            cartes: source.cartes,
-            identifiantActif: source.identifiantActif || source.cartes[0].identifiant
-          };
-          ecrireStockage();
-          remplirFormulaire();
-          mettreAJourApercu();
-          afficherStatut(etatApplication.cartes.length + " carte(s) restaurée(s) avec succès !");
-        } catch (erreur) {
-          afficherStatut("Impossible de lire ce fichier de sauvegarde.");
-        }
+          if (!source || !Array.isArray(source.cartes) || source.cartes.length === 0) { afficherStatut("Fichier invalide."); return; }
+          etatApplication = { cartes: source.cartes, identifiantActif: source.identifiantActif || source.cartes[0].identifiant };
+          ecrireStockage(); remplirFormulaire(); mettreAJourApercu();
+          afficherStatut(etatApplication.cartes.length + " carte(s) restaurée(s).");
+        } catch (e) { afficherStatut("Lecture impossible."); }
       };
       lecteur.readAsText(fichier, "utf-8");
     }
 
-    function decoderDonneesLienContact(jeton) {
-      if (!jeton) return null;
-      try {
-        const base64 = jeton.replace(/-/g, "+").replace(/_/g, "/");
-        const binaire = atob(base64);
-        const octets = new Uint8Array(binaire.length);
-        for (let i = 0; i < binaire.length; i++) {
-          octets[i] = binaire.charCodeAt(i);
-        }
-        const jsonStr = new TextDecoder().decode(octets);
-        return JSON.parse(jsonStr);
-      } catch (erreur) {
-        return null;
-      }
-    }
-
-    function afficherFicheVisiteurDepuisHash() {
-      const h = window.location.hash || "";
-      const recherche = new URLSearchParams(window.location.search || "");
-      let donnees = null;
-
-      if (h.startsWith("#fiche=") && h.length > 8) {
-        donnees = decoderDonneesLienContact(h.slice(7));
-      } else if (recherche.get("contact") === "1" || h === "#fiche=1" || recherche.has("pre") || recherche.has("nom") || recherche.has("tel") || recherche.has("ent")) {
-        donnees = {
-          ent: recherche.get("ent") || "",
-          act: recherche.get("act") || "",
-          pre: recherche.get("pre") || "",
-          nom: recherche.get("nom") || "",
-          tel: recherche.get("tel") || "",
-          mel: recherche.get("mel") || "",
-          web: recherche.get("web") || "",
-          vil: recherche.get("vil") || "",
-          fb: recherche.get("fb") || "",
-          ig: recherche.get("ig") || "",
-          tt: recherche.get("tt") || "",
-          aut: recherche.get("aut") || "",
-          not: recherche.get("not") || ""
-        };
-      }
-
-      if (!donnees) return false;
-
-      fermerEcranAccueil();
-
-      const carteVisiteur = {
-        libelleCarte: "Contact",
-        entreprise: donnees.ent || "",
-        activite: donnees.act || "",
-        prenom: donnees.pre || "",
-        nom: donnees.nom || "",
-        telephone: donnees.tel || "",
-        email: donnees.mel || "",
-        siteWeb: donnees.web || "",
-        ville: donnees.vil || "",
-        facebook: donnees.fb || "",
-        instagram: donnees.ig || "",
-        tiktok: donnees.tt || "",
-        autresReseaux: donnees.aut || "",
-        note: donnees.not || "",
-        modeQr: "vcard",
-        couleur: "#1f6b2c"
-      };
-
-      const vcfContenu = genererContenuVCard(carteVisiteur);
-      const blob = new Blob([vcfContenu], { type: "text/vcard;charset=utf-8" });
-      const urlVcf = URL.createObjectURL(blob);
-      const nomFichier = ((carteVisiteur.prenom + "_" + carteVisiteur.nom).trim() || carteVisiteur.entreprise || "contact")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "_") + ".vcf";
-
-      const sectionSaisie = document.getElementById("sectionSaisie");
-      const sectionApercu = document.getElementById("sectionApercu");
-      const barreOnglets = document.querySelector(".barre-onglets-mobile");
-      const barreFlottante = document.querySelector(".barre-flottante-mobile");
-      if (sectionSaisie) sectionSaisie.style.display = "none";
-      if (barreOnglets) barreOnglets.style.display = "none";
-      if (barreFlottante) barreFlottante.style.display = "none";
-      if (sectionApercu) {
-        sectionApercu.classList.remove("masque-mobile");
-        sectionApercu.style.gridColumn = "1 / -1";
-      }
-
-      const nomComplet = [carteVisiteur.prenom, carteVisiteur.nom].filter(Boolean).join(" ").trim() || carteVisiteur.entreprise || "Contact";
-      document.getElementById("apercuEntreprise").textContent = carteVisiteur.entreprise || "";
-      document.getElementById("apercuEntreprise").style.display = carteVisiteur.entreprise ? "inline-block" : "none";
-      document.getElementById("apercuNomComplet").textContent = nomComplet;
-      document.getElementById("apercuActivite").textContent = carteVisiteur.activite || "";
-      document.getElementById("apercuActivite").style.display = carteVisiteur.activite ? "block" : "none";
-
-      const blocTel = document.getElementById("apercuTelephone");
-      blocTel.textContent = carteVisiteur.telephone ? "Tél : " + carteVisiteur.telephone : "";
-      blocTel.style.display = carteVisiteur.telephone ? "block" : "none";
-
-      const blocEmail = document.getElementById("apercuEmail");
-      blocEmail.textContent = carteVisiteur.email ? "E-mail : " + carteVisiteur.email : "";
-      blocEmail.style.display = carteVisiteur.email ? "block" : "none";
-
-      const blocSite = document.getElementById("apercuSite");
-      blocSite.textContent = carteVisiteur.siteWeb ? "Site : " + carteVisiteur.siteWeb : "";
-      blocSite.style.display = carteVisiteur.siteWeb ? "block" : "none";
-
-      const reseaux = construireResumeReseaux(carteVisiteur);
-      const blocReseaux = document.getElementById("apercuReseaux");
-      blocReseaux.textContent = reseaux.length > 0 ? reseaux.join(" • ") : "";
-      blocReseaux.style.display = reseaux.length > 0 ? "block" : "none";
-
-      dessinerQrCodeDansConteneur(document.getElementById("zoneQrCode"), window.location.href, 220);
-
-      const zoneAction = document.createElement("div");
-      zoneAction.style.width = "100%";
-      zoneAction.style.maxWidth = "360px";
-      zoneAction.style.display = "flex";
-      zoneAction.style.flexDirection = "column";
-      zoneAction.style.gap = "10px";
-      zoneAction.style.marginTop = "6px";
-
-      const lienAjout = document.createElement("a");
-      lienAjout.href = urlVcf;
-      lienAjout.download = nomFichier;
-      lienAjout.className = "bouton bouton-principal";
-      lienAjout.style.textDecoration = "none";
-      lienAjout.textContent = "Ajouter directement à mes contacts (.vcf)";
-
-      const lienCreer = document.createElement("a");
-      lienCreer.href = window.location.origin + window.location.pathname;
-      lienCreer.className = "bouton bouton-secondaire";
-      lienCreer.style.textDecoration = "none";
-      lienCreer.textContent = "Créer gratuitement ma propre carte";
-
-      zoneAction.appendChild(lienAjout);
-      zoneAction.appendChild(lienCreer);
-
-      const apercu = document.getElementById("sectionApercu");
-      const carteVisuelle = document.getElementById("carteVisuelle");
-      if (apercu && carteVisuelle) {
-        carteVisuelle.insertAdjacentElement("afterend", zoneAction);
-      }
-
-      return true;
-    }
-
     function initialiserApplication() {
       configurerLienExemples();
-      if (afficherFicheVisiteurDepuisHash()) {
-        return;
-      }
       etatApplication = lireStockage();
       remplirFormulaire();
       mettreAJourApercu();
       lierChampsFormulaire();
+      basculerVueMobile("apercu");
 
       document.getElementById("boutonOuvrirApplication").addEventListener("click", fermerEcranAccueil);
-
-      document.getElementById("ongletMobileSaisie").addEventListener("click", () => basculerVueMobile("saisie"));
-      document.getElementById("ongletMobileApercu").addEventListener("click", () => basculerVueMobile("apercu"));
-
+      document.getElementById("boutonEditerCarte").addEventListener("click", () => basculerVueMobile("edition"));
+      document.getElementById("boutonRetourQr").addEventListener("click", () => basculerVueMobile("apercu"));
       document.getElementById("boutonMobileBasculerVue").addEventListener("click", () => {
-        basculerVueMobile(vueMobileActive === "saisie" ? "apercu" : "saisie");
+        basculerVueMobile(vueMobileActive === "edition" ? "apercu" : "edition");
       });
-
       document.getElementById("boutonMobilePng").addEventListener("click", exporterCartePng);
+      document.getElementById("boutonTelechargerPng").addEventListener("click", exporterCartePng);
+      document.getElementById("boutonTelechargerVcf").addEventListener("click", exporterFichierVcf);
 
       document.getElementById("boutonNouvelleCarte").addEventListener("click", function () {
-        const numero = etatApplication.cartes.length + 1;
-        const nouvelle = creerCarteVierge("Carte " + numero, "#116466");
+        const nouvelle = creerCarteVierge("Carte " + (etatApplication.cartes.length + 1), "#116466");
         etatApplication.cartes.push(nouvelle);
         etatApplication.identifiantActif = nouvelle.identifiant;
-        ecrireStockage();
-        remplirFormulaire();
-        mettreAJourApercu();
-        basculerVueMobile("saisie");
-        afficherStatut("Nouvelle carte vierge créée.");
+        ecrireStockage(); remplirFormulaire(); mettreAJourApercu();
+        afficherStatut("Nouvelle carte créée.");
       });
 
       document.getElementById("boutonSupprimerCarte").addEventListener("click", function () {
         if (etatApplication.cartes.length <= 1) {
           const vierge = creerCarteVierge("Carte 1", "#1f6b2c");
-          etatApplication.cartes = [vierge];
-          etatApplication.identifiantActif = vierge.identifiant;
-          ecrireStockage();
-          remplirFormulaire();
-          mettreAJourApercu();
-          afficherStatut("Carte remise à zéro.");
-          return;
+          etatApplication.cartes = [vierge]; etatApplication.identifiantActif = vierge.identifiant;
+        } else {
+          etatApplication.cartes = etatApplication.cartes.filter(c => c.identifiant !== etatApplication.identifiantActif);
+          etatApplication.identifiantActif = etatApplication.cartes[0].identifiant;
         }
-        etatApplication.cartes = etatApplication.cartes.filter(c => c.identifiant !== etatApplication.identifiantActif);
-        etatApplication.identifiantActif = etatApplication.cartes[0].identifiant;
-        ecrireStockage();
-        remplirFormulaire();
-        mettreAJourApercu();
-        afficherStatut("Carte supprimée.");
+        ecrireStockage(); remplirFormulaire(); mettreAJourApercu();
+        afficherStatut("Carte mise à jour.");
       });
-
-      document.getElementById("boutonTelechargerPng").addEventListener("click", exporterCartePng);
-      document.getElementById("boutonTelechargerVcf").addEventListener("click", exporterFichierVcf);
 
       document.getElementById("boutonExporterSauvegarde").addEventListener("click", exporterSauvegardeJson);
       document.getElementById("boutonImporterSauvegarde").addEventListener("click", function () {
-        const champFichier = document.getElementById("champFichierSauvegarde");
-        champFichier.value = "";
-        champFichier.click();
+        const champ = document.getElementById("champFichierSauvegarde");
+        champ.value = ""; champ.click();
       });
-      document.getElementById("champFichierSauvegarde").addEventListener("change", function (evenement) {
-        const fichier = evenement.target.files && evenement.target.files[0];
-        importerSauvegardeJson(fichier);
+      document.getElementById("champFichierSauvegarde").addEventListener("change", function (ev) {
+        if (ev.target.files && ev.target.files[0]) importerSauvegardeJson(ev.target.files[0]);
       });
     }
 
