@@ -804,7 +804,7 @@
           class="bouton bouton-exemples-grd"
           id="lienExemplesApplications"
         >
-          Découvrir les applications &amp; réalisations GRD
+          Découvrir les applications &amp; réalisations GRD Solutions Numériques
         </a>
       </div>
     </div>
@@ -1365,8 +1365,11 @@
     }
 
     function echapperVCard(texte) {
-      return (texte || "").replace(/\/g, "\\").replace(/;/g, "\;").replace(/,/g, "\,").replace(/?
-/g, "\n");
+      return (texte || "")
+        .replace(/\\/g, "\\\\")
+        .replace(/;/g, "\\;")
+        .replace(/,/g, "\\,")
+        .replace(/\r?\n/g, "\\n");
     }
 
     function construireResumeReseaux(carte) {
