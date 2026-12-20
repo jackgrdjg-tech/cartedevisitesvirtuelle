@@ -33,7 +33,7 @@
     html, body {
       min-height: 100%;
       width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     body {
@@ -66,7 +66,7 @@
 
     .carte-accueil-grd {
       width: 100%;
-      max-width: 440px;
+      max-width: min(440px, 100%);
       max-height: calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
       overflow-y: auto;
       background: #ffffff;
@@ -261,7 +261,7 @@
       }
     }
 
-    /* Conteneur principal */
+    /* Conteneur principal (minmax(0, 1fr) empêche tout débordement dû au canvas/texte) */
     .conteneur {
       flex: 1 0 auto;
       width: 100%;
@@ -269,13 +269,14 @@
       margin: 0 auto;
       padding: 8px 6px 12px;
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 12px;
+      overflow-x: clip;
     }
 
     @media (min-width: 820px) {
       .conteneur {
-        grid-template-columns: 1.15fr 0.85fr;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
         align-items: start;
         padding: 18px;
         gap: 18px;
@@ -289,6 +290,9 @@
       padding: 12px 10px;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
     }
 
     @media (min-width: 820px) {
@@ -331,6 +335,7 @@
       margin-bottom: 10px;
       padding-bottom: 4px;
       width: 100%;
+      max-width: 100%;
       scrollbar-width: thin;
     }
 
@@ -355,13 +360,13 @@
 
     .grille-champs {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 10px;
     }
 
     @media (min-width: 540px) {
       .grille-champs.deux-colonnes {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       }
     }
 
@@ -369,6 +374,7 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      min-width: 0;
     }
 
     .champ label {
@@ -381,6 +387,7 @@
     .champ textarea,
     .champ select {
       width: 100%;
+      max-width: 100%;
       padding: 10px 12px;
       border: 1.5px solid var(--bordure);
       border-radius: 10px;
@@ -461,7 +468,7 @@
 
     .actions-secondaires {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 8px;
     }
 
@@ -485,7 +492,7 @@
       color: var(--texte-secondaire);
     }
 
-    /* Aperçu carte QR élargi */
+    /* Aperçu carte QR adaptatif sans débordement */
     .cadre-apercu {
       display: flex;
       flex-direction: column;
@@ -515,7 +522,8 @@
 
     .carte-visuelle {
       width: 100%;
-      max-width: 480px;
+      max-width: min(480px, 100%);
+      min-width: 0;
       border-radius: 24px;
       padding: 18px 14px;
       color: #ffffff;
@@ -526,6 +534,7 @@
       gap: 11px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
       transition: background 0.2s;
+      overflow: hidden;
     }
 
     .carte-entreprise {
@@ -543,33 +552,38 @@
       padding: 10px 12px;
       border-radius: 16px;
       width: 100%;
+      min-width: 0;
     }
 
     .carte-nom {
-      font-size: clamp(1.18rem, 4.8vw, 1.5rem);
+      font-size: clamp(1.15rem, 4.6vw, 1.48rem);
       font-weight: 900;
       line-height: 1.15;
       overflow-wrap: anywhere;
+      white-space: normal;
     }
 
     .carte-activite {
       font-size: clamp(0.8rem, 3.2vw, 0.9rem);
       opacity: 0.93;
-      margin-top: 3px;
+      margin-top: 4px;
       font-weight: 600;
       overflow-wrap: anywhere;
+      white-space: normal;
     }
 
     .carte-qr-boite {
       background: #ffffff;
-      padding: 12px;
+      padding: 10px;
       border-radius: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
-      width: clamp(220px, 72vw, 310px);
-      height: clamp(220px, 72vw, 310px);
+      width: min(72vw, 290px);
+      height: min(72vw, 290px);
+      max-width: 100%;
+      flex-shrink: 0;
     }
 
     .carte-qr-boite canvas {
@@ -580,6 +594,7 @@
 
     .carte-pied {
       width: 100%;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: stretch;
@@ -595,6 +610,7 @@
       font-weight: 700;
       width: 100%;
       overflow-wrap: anywhere;
+      white-space: normal;
     }
 
     .carte-mention-scan {
@@ -614,7 +630,7 @@
       border-radius: 10px;
       text-align: center;
       width: 100%;
-      max-width: 480px;
+      max-width: min(480px, 100%);
       display: none;
     }
 
@@ -715,7 +731,7 @@
       border-top: 1px solid var(--bordure);
       padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
       display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
       gap: 8px;
       z-index: 40;
       box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08);
