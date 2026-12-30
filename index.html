@@ -759,6 +759,75 @@
         display: none;
       }
     }
+
+    .bloc-config-sheet {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #f4f8fc;
+      border: 1px solid #c9d9ed;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .bloc-config-sheet-entete {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge-etat-base {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #e6f4ea;
+      color: #124420;
+      border: 1px solid #b7dfc2;
+    }
+    .badge-etat-base.perso {
+      background: #e8f0fb;
+      color: #163c72;
+      border-color: #c3d5ee;
+    }
+    .procedure-sheet {
+      font-size: 0.8rem;
+      color: var(--texte-secondaire);
+      background: #ffffff;
+      border: 1px solid var(--bordure);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .procedure-sheet ol {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ligne-url-script {
+      display: flex;
+      gap: 8px;
+      flex-direction: column;
+    }
+    .ligne-url-script input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid var(--bordure);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #ffffff;
+    }
+    .actions-config-sheet {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+    }
+
   </style>
 </head>
 <body>
@@ -789,9 +858,44 @@
         </p>
       </div>
 
+      <div class="bloc-config-sheet" id="blocConfigAccueil" style="width: 100%; text-align: left; margin-top: 4px;">
+        <div class="bloc-config-sheet-entete">
+          <span class="bloc-sauvegarde-titre">Étape indispensable : Ma base Google Sheet</span>
+          <span class="badge-etat-base" id="badgeEtatBaseAccueil">Non configurée</span>
+        </div>
+        <div class="bloc-sauvegarde-desc">
+          Pour que vos cartes soient enregistrées dans <strong>votre propre Google Sheet</strong> et que vos QR codes fonctionnent, collez ci-dessous l'URL de votre déploiement Apps Script (finissant par <code>/exec</code>).
+        </div>
+        <div class="ligne-url-script">
+          <input
+            type="url"
+            id="champUrlAppsScriptAccueil"
+            inputmode="url"
+            placeholder="https://script.google.com/macros/s/.../exec"
+          />
+        </div>
+        <div class="actions-config-sheet">
+          <button type="button" class="bouton bouton-bleu" id="boutonEnregistrerUrlAccueil" style="font-size: 0.82rem; padding: 10px 8px;">
+            Valider &amp; Ouvrir
+          </button>
+          <button type="button" class="bouton bouton-secondaire" id="boutonCopierCodeAccueil" style="font-size: 0.82rem; padding: 10px 8px;">
+            Copier le script
+          </button>
+        </div>
+        <div class="procedure-sheet">
+          <strong>Procédure rapide (1 fois) :</strong>
+          <ol>
+            <li>Créez un Google Sheet vierge (l'onglet <strong>Cartes</strong> sera créé automatiquement).</li>
+            <li>Allez dans <strong>Extensions &gt; Apps Script</strong>, effacez le contenu, collez le script copié et enregistrez.</li>
+            <li>Cliquez sur <strong>Déployer &gt; Nouveau déploiement &gt; Application Web</strong>. Exécuter en tant que : <em>Moi</em>. Qui a accès : <em>Tout le monde</em>.</li>
+            <li>Copiez l'URL fournie (<code>.../exec</code>), collez-la ci-dessus puis cliquez sur <strong>Valider &amp; Ouvrir</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
       <div class="accueil-actions">
-        <button type="button" class="bouton bouton-principal" id="boutonOuvrirApplication">
-          Ouvrir l'application de cartes
+        <button type="button" class="bouton bouton-secondaire" id="boutonOuvrirApplication" onclick="if(typeof fermerEcranAccueil==='function'){fermerEcranAccueil();}else{var e=document.getElementById('ecranAccueilGrd');if(e)e.classList.add('cache');}">
+          Accéder à l'application (sans base en ligne)
         </button>
         <a
           href="https://grd-solutions-numeriques.vercel.app/"
@@ -981,6 +1085,44 @@
           </button>
         </div>
 
+        <div class="bloc-config-sheet" id="blocConfigSheet">
+          <div class="bloc-config-sheet-entete">
+            <span class="bloc-sauvegarde-titre">Ma base Google Sheet (QR code)</span>
+            <span class="badge-etat-base" id="badgeEtatBase">Base par défaut</span>
+          </div>
+          <div class="bloc-sauvegarde-desc">
+            Pour que vos cartes soient stockées sur <strong>votre propre Google Sheet</strong> (et que vos QR codes pointent vers votre fiche), collez l'URL de votre déploiement Apps Script (se terminant par <code>/exec</code>).
+          </div>
+          <div class="ligne-url-script">
+            <input
+              type="url"
+              id="champUrlAppsScript"
+              inputmode="url"
+              placeholder="https://script.google.com/macros/s/.../exec"
+            />
+          </div>
+          <div class="actions-config-sheet">
+            <button type="button" class="bouton bouton-bleu" id="boutonEnregistrerUrlScript" style="font-size: 0.82rem; padding: 10px 8px;">
+              Valider l'URL
+            </button>
+            <button type="button" class="bouton bouton-secondaire" id="boutonReinitialiserUrlScript" style="font-size: 0.82rem; padding: 10px 8px;">
+              Réinitialiser
+            </button>
+          </div>
+          <button type="button" class="bouton bouton-secondaire" id="boutonCopierCodeAppsScript" style="font-size: 0.84rem; padding: 10px 10px;">
+            Copier le code Apps Script
+          </button>
+          <div class="procedure-sheet">
+            <strong>Procédure rapide (1 fois) :</strong>
+            <ol>
+              <li>Créez un Google Sheet vierge (l'onglet <strong>Cartes</strong> sera créé automatiquement).</li>
+              <li>Allez dans <strong>Extensions &gt; Apps Script</strong>, effacez le contenu et collez le code copié ci-dessus, puis enregistrez.</li>
+              <li>Cliquez sur <strong>Déployer &gt; Nouveau déploiement &gt; Application Web</strong>. Exécuter en tant que : <em>Moi</em>. Qui a accès : <em>Tout le monde</em>.</li>
+              <li>Copiez l'URL fournie (<code>.../exec</code>) et collez-la dans le champ ci-dessus, puis cliquez sur <strong>Valider l'URL</strong>.</li>
+            </ol>
+          </div>
+        </div>
+
         <div class="bloc-sauvegarde">
           <div class="bloc-sauvegarde-titre">Sauvegarde et restauration</div>
           <div class="bloc-sauvegarde-desc">
@@ -1041,7 +1183,29 @@
   <script>
     const URL_PAGE_EXEMPLES_APPLICATIONS = "https://grd-solutions-numeriques.vercel.app/";
     const URL_APPLICATION_OFFERTE = "";
-    const URL_APPS_SCRIPT_GRD_PASS_PRO = "https://script.google.com/macros/s/AKfycbxyxj4Nu5nwAxZs8L7VdYxM0oT6-UULHjJqnD6i4R4cIRJcTWtBVy4v9BY9hEM_3RXSRQ/exec";
+    const CLE_URL_APPS_SCRIPT = "grd_pass_pro_url_script_v1";
+
+    function obtenirUrlAppsScript() {
+      try {
+        const perso = (localStorage.getItem(CLE_URL_APPS_SCRIPT) || "").trim();
+        if (perso && /^https:\/\/script\.google\.com\/macros\/s\//i.test(perso)) {
+          return perso;
+        }
+      } catch (e) {}
+      return "";
+    }
+
+    function enregistrerUrlAppsScript(url) {
+      const propre = (url || "").trim();
+      try {
+        if (propre) localStorage.setItem(CLE_URL_APPS_SCRIPT, propre);
+        else localStorage.removeItem(CLE_URL_APPS_SCRIPT);
+      } catch (e) {}
+    }
+
+    function estUrlBasePersonnalisee() {
+      return !!obtenirUrlAppsScript();
+    }
 
     const GenerateurQrAutonome = (function () {
       const POLYNOME_EXP = new Array(512);
@@ -1404,7 +1568,7 @@
     }
 
     function construireUrlPassPro(carte) {
-      const base = (URL_APPS_SCRIPT_GRD_PASS_PRO || "").trim();
+      const base = (obtenirUrlAppsScript() || "").trim();
       const idNettoye = (carte.identifiantPass || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
       if (!idNettoye) return base;
       const separateur = base.indexOf("?") === -1 ? "?" : "&";
@@ -1629,6 +1793,10 @@
       ecrireStockage();
       mettreAJourApercu();
 
+      if (!obtenirUrlAppsScript()) {
+        afficherStatut("Configurez d'abord l'URL /exec de votre Google Sheet dans « Ma base Google Sheet ».");
+        return;
+      }
       const idPropre = (carte.identifiantPass || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
       if (!idPropre) {
         afficherStatut("Renseigne d'abord l'identifiant GRD Pass Pro (?id=...).");
@@ -1657,7 +1825,7 @@
       };
 
       try {
-        await fetch(URL_APPS_SCRIPT_GRD_PASS_PRO, {
+        await fetch(obtenirUrlAppsScript(), {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -1720,6 +1888,10 @@
 
     async function resynchroniserAvecBase() {
       const carteActive = lireChampsVersCarteActive();
+      if (!obtenirUrlAppsScript()) {
+        afficherStatut("Configurez d'abord l'URL /exec de votre Google Sheet dans « Ma base Google Sheet ».");
+        return;
+      }
       const idPropre = (carteActive.identifiantPass || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
 
       if (!idPropre && etatApplication.cartes.length > 0) {
@@ -1731,10 +1903,10 @@
 
       afficherStatut("Resynchronisation en cours...");
       try {
-        const separateur = URL_APPS_SCRIPT_GRD_PASS_PRO.indexOf("?") === -1 ? "?" : "&";
+        const separateur = obtenirUrlAppsScript().indexOf("?") === -1 ? "?" : "&";
         const urlLecture = idPropre
-          ? URL_APPS_SCRIPT_GRD_PASS_PRO + separateur + "action=lire&id=" + encodeURIComponent(idPropre)
-          : URL_APPS_SCRIPT_GRD_PASS_PRO + separateur + "action=lire";
+          ? obtenirUrlAppsScript() + separateur + "action=lire&id=" + encodeURIComponent(idPropre)
+          : obtenirUrlAppsScript() + separateur + "action=lire";
 
         const reponse = await fetch(urlLecture);
         if (!reponse.ok) throw new Error("HTTP " + reponse.status);
@@ -1927,8 +2099,138 @@
       lecteur.readAsText(fichier, "utf-8");
     }
 
+
+const CODE_APPS_SCRIPT_MODELE = (function () {
+      const b64 = "LyoqCiAqIEdSRCBQYXNzIFBybyDigJQgV2ViIEFwcCBHb29nbGUgQXBwcyBTY3JpcHQgKGxpw6kgYXUgY2xhc3NldXIgYWN0aWYpCiAqLwpjb25zdCBOT01fT05HTEVUX0NBUlRFUyA9ICJDYXJ0ZXMiOwpjb25zdCBFTlRFVEVTX0NBUlRFUyA9IFsKICAiaWQiLCAiZW50cmVwcmlzZSIsICJhY3Rpdml0ZSIsICJwcmVub20iLCAibm9tIiwgInRlbGVwaG9uZSIsCiAgImVtYWlsIiwgInNpdGVfd2ViIiwgInZpbGxlIiwgImZhY2Vib29rIiwgImluc3RhZ3JhbSIsICJ0aWt0b2siLAogICJsb2dvX3VybCIsICJjb3VsZXVyIiwgIm5vdGUiCl07CgpmdW5jdGlvbiBkb0dldChldmVuZW1lbnQpIHsKICB2YXIgcGFyYW1zID0gKGV2ZW5lbWVudCAmJiBldmVuZW1lbnQucGFyYW1ldGVyKSB8fCB7fTsKICB2YXIgYWN0aW9uID0gU3RyaW5nKHBhcmFtcy5hY3Rpb24gfHwgIiIpLnRyaW0oKS50b0xvd2VyQ2FzZSgpOwogIHZhciBpZFJlY2hlcmNoZSA9IFN0cmluZyhwYXJhbXMuaWQgfHwgIiIpLnRyaW0oKTsKCiAgaWYgKGFjdGlvbiA9PT0gImxpcmUiKSB7CiAgICB2YXIgdG91dGVzID0gbGlzdGVyVG91dGVzTGVzQ2FydGVzKCk7CiAgICBpZiAoIWlkUmVjaGVyY2hlKSB7CiAgICAgIHJldHVybiBqc29uUmVzcG9uc2UoewogICAgICAgIG9rOiB0b3V0ZXMubGVuZ3RoID4gMCwKICAgICAgICBjYXJ0ZXM6IHRvdXRlcywKICAgICAgICBjYXJ0ZTogdG91dGVzWzBdIHx8IG51bGwsCiAgICAgICAgZXJyb3I6IHRvdXRlcy5sZW5ndGggPiAwID8gIiIgOiAiQXVjdW5lIGNhcnRlIGRhbnMgbCdvbmdsZXQgQ2FydGVzLiIKICAgICAgfSk7CiAgICB9CiAgICB2YXIgY2FydGVMdWUgPSB0cm91dmVyQ2FydGVQYXJJZChpZFJlY2hlcmNoZSk7CiAgICByZXR1cm4ganNvblJlc3BvbnNlKHsKICAgICAgb2s6ICEhY2FydGVMdWUuZXhpc3RlLAogICAgICBpZDogaWRSZWNoZXJjaGUsCiAgICAgIGNhcnRlOiBjYXJ0ZUx1ZS5leGlzdGUgPyBjYXJ0ZUx1ZSA6IG51bGwsCiAgICAgIGNhcnRlczogY2FydGVMdWUuZXhpc3RlID8gW2NhcnRlTHVlXSA6IFtdLAogICAgICBlcnJvcjogY2FydGVMdWUuZXhpc3RlID8gIiIgOiAoY2FydGVMdWUuZXJyZXVyIHx8ICJDYXJ0ZSBpbnRyb3V2YWJsZS4iKQogICAgfSk7CiAgfQoKICB2YXIgY2FydGUgPSB0cm91dmVyQ2FydGVQYXJJZChpZFJlY2hlcmNoZSk7CiAgdmFyIGh0bWwgPSBjb25zdHJ1aXJlSHRtbENhcnRlKGNhcnRlKTsKCiAgcmV0dXJuIEh0bWxTZXJ2aWNlLmNyZWF0ZUh0bWxPdXRwdXQoaHRtbCkKICAgIC5zZXRUaXRsZShjYXJ0ZS5lbnRyZXByaXNlIHx8IChjYXJ0ZS5wcmVub20gKyAiICIgKyBjYXJ0ZS5ub20pLnRyaW0oKSB8fCAiR1JEIFBhc3MgUHJvIikKICAgIC5hZGRNZXRhVGFnKCJ2aWV3cG9ydCIsICJ3aWR0aD1kZXZpY2Utd2lkdGgsIGluaXRpYWwtc2NhbGU9MSwgdmlld3BvcnQtZml0PWNvdmVyIikKICAgIC5zZXRYRnJhbWVPcHRpb25zTW9kZShIdG1sU2VydmljZS5YRnJhbWVPcHRpb25zTW9kZS5BTExPV0FMTCk7Cn0KCmZ1bmN0aW9uIGRvUG9zdChldmVuZW1lbnQpIHsKICB0cnkgewogICAgdmFyIHRleHRlQnJ1dCA9IChldmVuZW1lbnQgJiYgZXZlbmVtZW50LnBvc3REYXRhICYmIGV2ZW5lbWVudC5wb3N0RGF0YS5jb250ZW50cykgfHwgInt9IjsKICAgIHZhciBwYXlsb2FkID0gSlNPTi5wYXJzZSh0ZXh0ZUJydXQpOwogICAgdmFyIGNhcnRlID0gcGF5bG9hZC5jYXJ0ZSB8fCBwYXlsb2FkOwogICAgdmFyIGlkQ2FydGUgPSBjYXJ0ZSAmJiBjYXJ0ZS5pZCA/IFN0cmluZyhjYXJ0ZS5pZCkudHJpbSgpIDogIiI7CgogICAgaWYgKCFpZENhcnRlKSB7CiAgICAgIHJldHVybiBqc29uUmVzcG9uc2UoeyBvazogZmFsc2UsIGVycm9yOiAiSWRlbnRpZmlhbnQgJ2lkJyBtYW5xdWFudC4iIH0pOwogICAgfQoKICAgIHZhciBjbGFzc2V1ciA9IFNwcmVhZHNoZWV0QXBwLmdldEFjdGl2ZVNwcmVhZHNoZWV0KCk7CiAgICBpZiAoIWNsYXNzZXVyKSB7CiAgICAgIHJldHVybiBqc29uUmVzcG9uc2UoeyBvazogZmFsc2UsIGVycm9yOiAiQXVjdW4gY2xhc3NldXIgbGnDqSBhdSBzY3JpcHQuIiB9KTsKICAgIH0KCiAgICB2YXIgZmV1aWxsZSA9IG9idGVuaXJPdUNyZWVyRmV1aWxsZUNhcnRlcyhjbGFzc2V1cik7CgogICAgdmFyIGxpZ25lVmFsZXVycyA9IFsKICAgICAgaWRDYXJ0ZSwKICAgICAgU3RyaW5nKGNhcnRlLmVudHJlcHJpc2UgfHwgIiIpLnRyaW0oKSwKICAgICAgU3RyaW5nKGNhcnRlLmFjdGl2aXRlIHx8ICIiKS50cmltKCksCiAgICAgIFN0cmluZyhjYXJ0ZS5wcmVub20gfHwgIiIpLnRyaW0oKSwKICAgICAgU3RyaW5nKGNhcnRlLm5vbSB8fCAiIikudHJpbSgpLAogICAgICBTdHJpbmcoY2FydGUudGVsZXBob25lIHx8ICIiKS50cmltKCksCiAgICAgIFN0cmluZyhjYXJ0ZS5lbWFpbCB8fCAiIikudHJpbSgpLAogICAgICBTdHJpbmcoY2FydGUuc2l0ZV93ZWIgfHwgIiIpLnRyaW0oKSwKICAgICAgU3RyaW5nKGNhcnRlLnZpbGxlIHx8ICIiKS50cmltKCksCiAgICAgIFN0cmluZyhjYXJ0ZS5mYWNlYm9vayB8fCAiIikudHJpbSgpLAogICAgICBTdHJpbmcoY2FydGUuaW5zdGFncmFtIHx8ICIiKS50cmltKCksCiAgICAgIFN0cmluZyhjYXJ0ZS50aWt0b2sgfHwgIiIpLnRyaW0oKSwKICAgICAgU3RyaW5nKGNhcnRlLmxvZ29fdXJsIHx8ICIiKS50cmltKCksCiAgICAgIFN0cmluZyhjYXJ0ZS5jb3VsZXVyIHx8ICIjMTYzYzcyIikudHJpbSgpLAogICAgICBTdHJpbmcoY2FydGUubm90ZSB8fCAiIikudHJpbSgpCiAgICBdOwoKICAgIHZhciBkZXJuaWVyZUxpZ25lID0gZmV1aWxsZS5nZXRMYXN0Um93KCk7CiAgICB2YXIgbGlnbmVDaWJsZSA9IC0xOwoKICAgIGlmIChkZXJuaWVyZUxpZ25lID49IDIpIHsKICAgICAgdmFyIGlkcyA9IGZldWlsbGUuZ2V0UmFuZ2UoMiwgMSwgZGVybmllcmVMaWduZSAtIDEsIDEpLmdldFZhbHVlcygpOwogICAgICBmb3IgKHZhciBpID0gMDsgaSA8IGlkcy5sZW5ndGg7IGkrKykgewogICAgICAgIGlmIChTdHJpbmcoaWRzW2ldWzBdKS50cmltKCkgPT09IGlkQ2FydGUpIHsKICAgICAgICAgIGxpZ25lQ2libGUgPSBpICsgMjsKICAgICAgICAgIGJyZWFrOwogICAgICAgIH0KICAgICAgfQogICAgfQoKICAgIGlmIChsaWduZUNpYmxlICE9PSAtMSkgewogICAgICBmZXVpbGxlLmdldFJhbmdlKGxpZ25lQ2libGUsIDEsIDEsIGxpZ25lVmFsZXVycy5sZW5ndGgpLnNldFZhbHVlcyhbbGlnbmVWYWxldXJzXSk7CiAgICB9IGVsc2UgewogICAgICBmZXVpbGxlLmFwcGVuZFJvdyhsaWduZVZhbGV1cnMpOwogICAgICBsaWduZUNpYmxlID0gZmV1aWxsZS5nZXRMYXN0Um93KCk7CiAgICB9CgogICAgcmV0dXJuIGpzb25SZXNwb25zZSh7IG9rOiB0cnVlLCByb3c6IGxpZ25lQ2libGUsIGlkOiBpZENhcnRlIH0pOwogIH0gY2F0Y2ggKGVycikgewogICAgcmV0dXJuIGpzb25SZXNwb25zZSh7IG9rOiBmYWxzZSwgZXJyb3I6IGVyciAmJiBlcnIubWVzc2FnZSA/IGVyci5tZXNzYWdlIDogU3RyaW5nKGVycikgfSk7CiAgfQp9CgpmdW5jdGlvbiBvYnRlbmlyT3VDcmVlckZldWlsbGVDYXJ0ZXMoY2xhc3NldXIpIHsKICB2YXIgZmV1aWxsZSA9IGNsYXNzZXVyLmdldFNoZWV0QnlOYW1lKE5PTV9PTkdMRVRfQ0FSVEVTKTsKICBpZiAoIWZldWlsbGUpIHsKICAgIGZldWlsbGUgPSBjbGFzc2V1ci5pbnNlcnRTaGVldChOT01fT05HTEVUX0NBUlRFUyk7CiAgfQogIGlmIChmZXVpbGxlLmdldExhc3RSb3coKSA9PT0gMCkgewogICAgZmV1aWxsZS5hcHBlbmRSb3coRU5URVRFU19DQVJURVMpOwogIH0gZWxzZSB7CiAgICB2YXIgcHJlbWllcmVMaWduZSA9IGZldWlsbGUuZ2V0UmFuZ2UoMSwgMSwgMSwgRU5URVRFU19DQVJURVMubGVuZ3RoKS5nZXRWYWx1ZXMoKVswXTsKICAgIHZhciBlc3RWaWRlID0gcHJlbWllcmVMaWduZS5ldmVyeShmdW5jdGlvbiAodikgeyByZXR1cm4gU3RyaW5nKHYgfHwgIiIpLnRyaW0oKSA9PT0gIiI7IH0pOwogICAgaWYgKGVzdFZpZGUpIHsKICAgICAgZmV1aWxsZS5nZXRSYW5nZSgxLCAxLCAxLCBFTlRFVEVTX0NBUlRFUy5sZW5ndGgpLnNldFZhbHVlcyhbRU5URVRFU19DQVJURVNdKTsKICAgIH0KICB9CiAgcmV0dXJuIGZldWlsbGU7Cn0KCmZ1bmN0aW9uIGpzb25SZXNwb25zZShvYmopIHsKICByZXR1cm4gQ29udGVudFNlcnZpY2UKICAgIC5jcmVhdGVUZXh0T3V0cHV0KEpTT04uc3RyaW5naWZ5KG9iaikpCiAgICAuc2V0TWltZVR5cGUoQ29udGVudFNlcnZpY2UuTWltZVR5cGUuSlNPTik7Cn0KCmZ1bmN0aW9uIGxpc3RlclRvdXRlc0xlc0NhcnRlcygpIHsKICB2YXIgY2xhc3NldXI7CiAgdHJ5IHsKICAgIGNsYXNzZXVyID0gU3ByZWFkc2hlZXRBcHAuZ2V0QWN0aXZlU3ByZWFkc2hlZXQoKTsKICAgIGlmICghY2xhc3NldXIpIHJldHVybiBbXTsKICB9IGNhdGNoIChlKSB7CiAgICByZXR1cm4gW107CiAgfQoKICB2YXIgZmV1aWxsZSA9IG9idGVuaXJPdUNyZWVyRmV1aWxsZUNhcnRlcyhjbGFzc2V1cik7CiAgdmFyIGRvbm5lZXMgPSBmZXVpbGxlLmdldERhdGFSYW5nZSgpLmdldFZhbHVlcygpOwogIGlmIChkb25uZWVzLmxlbmd0aCA8IDIpIHJldHVybiBbXTsKCiAgdmFyIGVudGV0ZXMgPSBkb25uZWVzWzBdLm1hcChmdW5jdGlvbiAoaCkgewogICAgcmV0dXJuIFN0cmluZyhoKS50cmltKCkudG9Mb3dlckNhc2UoKTsKICB9KTsKCiAgdmFyIGNhcnRlcyA9IFtdOwogIGZvciAodmFyIGkgPSAxOyBpIDwgZG9ubmVlcy5sZW5ndGg7IGkrKykgewogICAgdmFyIGxpZ25lID0gZG9ubmVlc1tpXTsKICAgIHZhciBjYXJ0ZSA9IHsgZXhpc3RlOiB0cnVlLCBlcnJldXI6ICIiIH07CiAgICB2YXIgYUNvbnRlbnUgPSBmYWxzZTsKICAgIGZvciAodmFyIGogPSAwOyBqIDwgZW50ZXRlcy5sZW5ndGg7IGorKykgewogICAgICB2YXIgY2xlID0gZW50ZXRlc1tqXTsKICAgICAgaWYgKGNsZSkgewogICAgICAgIHZhciB2YWwgPSBTdHJpbmcobGlnbmVbal0gfHwgIiIpLnRyaW0oKTsKICAgICAgICBjYXJ0ZVtjbGVdID0gdmFsOwogICAgICAgIGlmICh2YWwpIGFDb250ZW51ID0gdHJ1ZTsKICAgICAgfQogICAgfQogICAgaWYgKGFDb250ZW51KSB7CiAgICAgIGlmICghY2FydGUuY291bGV1cikgY2FydGUuY291bGV1ciA9ICIjMTYzYzcyIjsKICAgICAgY2FydGVzLnB1c2goY2FydGUpOwogICAgfQogIH0KICByZXR1cm4gY2FydGVzOwp9CgpmdW5jdGlvbiB0cm91dmVyQ2FydGVQYXJJZChpZFJlY2hlcmNoZSkgewogIHZhciB0b3V0ZXMgPSBsaXN0ZXJUb3V0ZXNMZXNDYXJ0ZXMoKTsKICBpZiAodG91dGVzLmxlbmd0aCA9PT0gMCkgewogICAgcmV0dXJuIGNyZWVyQ2FydGVFcnJldXIoIk9uZ2xldCAnQ2FydGVzJyBwcsOqdC4gRW5yZWdpc3RyZXogdW5lIGNhcnRlIGRlcHVpcyBsJ2FwcGxpIG91IHJlbXBsaXNzZXogbGEgbGlnbmUgMi4iKTsKICB9CgogIGlmICghaWRSZWNoZXJjaGUpIHsKICAgIHJldHVybiB0b3V0ZXNbMF07CiAgfQoKICB2YXIgY2libGUgPSBpZFJlY2hlcmNoZS50b0xvd2VyQ2FzZSgpOwogIGZvciAodmFyIGkgPSAwOyBpIDwgdG91dGVzLmxlbmd0aDsgaSsrKSB7CiAgICBpZiAoU3RyaW5nKHRvdXRlc1tpXS5pZCB8fCAiIikudHJpbSgpLnRvTG93ZXJDYXNlKCkgPT09IGNpYmxlKSB7CiAgICAgIHJldHVybiB0b3V0ZXNbaV07CiAgICB9CiAgfQoKICByZXR1cm4gY3JlZXJDYXJ0ZUVycmV1cigiQ2FydGUgaW50cm91dmFibGUgcG91ciBsJ2lkZW50aWZpYW50IDogIiArIGlkUmVjaGVyY2hlKTsKfQoKZnVuY3Rpb24gY3JlZXJDYXJ0ZUVycmV1cihtZXNzYWdlKSB7CiAgcmV0dXJuIHsKICAgIGV4aXN0ZTogZmFsc2UsCiAgICBlcnJldXI6IG1lc3NhZ2UsCiAgICBpZDogIiIsCiAgICBlbnRyZXByaXNlOiAiQ2FydGUgaW50cm91dmFibGUiLAogICAgYWN0aXZpdGU6ICIiLAogICAgcHJlbm9tOiAiIiwKICAgIG5vbTogIiIsCiAgICB0ZWxlcGhvbmU6ICIiLAogICAgZW1haWw6ICIiLAogICAgc2l0ZV93ZWI6ICIiLAogICAgdmlsbGU6ICIiLAogICAgZmFjZWJvb2s6ICIiLAogICAgaW5zdGFncmFtOiAiIiwKICAgIHRpa3RvazogIiIsCiAgICBsb2dvX3VybDogIiIsCiAgICBjb3VsZXVyOiAiIzI2MzIzOCIsCiAgICBub3RlOiAiIgogIH07Cn0KCmZ1bmN0aW9uIGVjaGFwcGVySHRtbCh0ZXh0ZSkgewogIHJldHVybiBTdHJpbmcodGV4dGUgfHwgIiIpCiAgICAucmVwbGFjZSgvJi9nLCAiJmFtcDsiKQogICAgLnJlcGxhY2UoLzwvZywgIiZsdDsiKQogICAgLnJlcGxhY2UoLz4vZywgIiZndDsiKQogICAgLnJlcGxhY2UoLyIvZywgIiZxdW90OyIpOwp9CgpmdW5jdGlvbiBub3JtYWxpc2VyVXJsSHR0cCh1cmwpIHsKICB2YXIgcHJvcHJlID0gU3RyaW5nKHVybCB8fCAiIikudHJpbSgpOwogIGlmICghcHJvcHJlKSByZXR1cm4gIiI7CiAgaWYgKCEvXmh0dHBzPzpcL1wvL2kudGVzdChwcm9wcmUpKSBwcm9wcmUgPSAiaHR0cHM6Ly8iICsgcHJvcHJlOwogIHJldHVybiAvXmh0dHBzPzpcL1wvL2kudGVzdChwcm9wcmUpID8gcHJvcHJlIDogIiI7Cn0KCmZ1bmN0aW9uIGpzb25Qb3VyU2NyaXB0KG9iaikgewogIHJldHVybiBKU09OLnN0cmluZ2lmeShvYmopCiAgICAucmVwbGFjZSgvPC9nLCAiXFx1MDAzYyIpCiAgICAucmVwbGFjZSgvPi9nLCAiXFx1MDAzZSIpCiAgICAucmVwbGFjZSgvJi9nLCAiXFx1MDAyNiIpOwp9CgpmdW5jdGlvbiBjb25zdHJ1aXJlSHRtbENhcnRlKGNhcnRlKSB7CiAgdmFyIGNvdWxldXIgPSBlY2hhcHBlckh0bWwoY2FydGUuY291bGV1ciB8fCAiIzE2M2M3MiIpOwogIHZhciBub21Db21wbGV0ID0gKGNhcnRlLnByZW5vbSArICIgIiArIGNhcnRlLm5vbSkudHJpbSgpOwogIHZhciB0aXRyZSA9IGVjaGFwcGVySHRtbChjYXJ0ZS5lbnRyZXByaXNlIHx8IG5vbUNvbXBsZXQgfHwgIkdSRCBQYXNzIFBybyIpOwogIHZhciB0ZWxQcm9wcmUgPSBTdHJpbmcoY2FydGUudGVsZXBob25lIHx8ICIiKS5yZXBsYWNlKC9bXlxkK10vZywgIiIpOwogIHZhciBlbWFpbFByb3ByZSA9IFN0cmluZyhjYXJ0ZS5lbWFpbCB8fCAiIikudHJpbSgpOwogIHZhciBsaWVuU2l0ZSA9IG5vcm1hbGlzZXJVcmxIdHRwKGNhcnRlLnNpdGVfd2ViKTsKICB2YXIgbGllbkZhY2Vib29rID0gbm9ybWFsaXNlclVybEh0dHAoY2FydGUuZmFjZWJvb2spOwogIHZhciBsaWVuSW5zdGEgPSBjYXJ0ZS5pbnN0YWdyYW0KICAgID8gKGNhcnRlLmluc3RhZ3JhbS5pbmRleE9mKCJodHRwIikgPT09IDAgPyBub3JtYWxpc2VyVXJsSHR0cChjYXJ0ZS5pbnN0YWdyYW0pIDogImh0dHBzOi8vaW5zdGFncmFtLmNvbS8iICsgY2FydGUuaW5zdGFncmFtLnJlcGxhY2UoL15ALywgIiIpKQogICAgOiAiIjsKICB2YXIgbGllblRpa3RvayA9IGNhcnRlLnRpa3RvawogICAgPyAoY2FydGUudGlrdG9rLmluZGV4T2YoImh0dHAiKSA9PT0gMCA/IG5vcm1hbGlzZXJVcmxIdHRwKGNhcnRlLnRpa3RvaykgOiAiaHR0cHM6Ly93d3cudGlrdG9rLmNvbS9AIiArIGNhcnRlLnRpa3Rvay5yZXBsYWNlKC9eQC8sICIiKSkKICAgIDogIiI7CiAgdmFyIGxpZW5Mb2dvID0gbm9ybWFsaXNlclVybEh0dHAoY2FydGUubG9nb191cmwpOwoKICByZXR1cm4gWwogICAgIjwhRE9DVFlQRSBodG1sPjxodG1sIGxhbmc9J2ZyJz48aGVhZD48bWV0YSBjaGFyc2V0PSdVVEYtOCcgLz48YmFzZSB0YXJnZXQ9J190b3AnIC8+IiwKICAgICI8c3R5bGU+IiwKICAgICI6cm9vdHstLWM6IiArIGNvdWxldXIgKyAiO30iLAogICAgIip7Ym94LXNpemluZzpib3JkZXItYm94O21hcmdpbjowO3BhZGRpbmc6MDt9IiwKICAgICJib2R5e2ZvbnQtZmFtaWx5OnN5c3RlbS11aSwtYXBwbGUtc3lzdGVtLHNhbnMtc2VyaWY7YmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoMTU1ZGVnLHZhcigtLWMpIDAlLCMwZjE3MmEgMTAwJSk7bWluLWhlaWdodDoxMDBkdmg7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyO3BhZGRpbmc6MjBweCAxNHB4O30iLAogICAgIi5jYXJ0ZXt3aWR0aDoxMDAlO21heC13aWR0aDo0MjBweDtiYWNrZ3JvdW5kOiNmZmY7Ym9yZGVyLXJhZGl1czoyNnB4O292ZXJmbG93OmhpZGRlbjtib3gtc2hhZG93OjAgMjRweCA2MHB4IHJnYmEoMCwwLDAsLjM1KTt9IiwKICAgICIuZW50ZXRle2JhY2tncm91bmQ6dmFyKC0tYyk7Y29sb3I6I2ZmZjtwYWRkaW5nOjI4cHggMjBweCAyNHB4O3RleHQtYWxpZ246Y2VudGVyO2Rpc3BsYXk6ZmxleDtmbGV4LWRpcmVjdGlvbjpjb2x1bW47YWxpZ24taXRlbXM6Y2VudGVyO2dhcDoxMHB4O30iLAogICAgIi5sb2dve3dpZHRoOjEwNHB4O2hlaWdodDoxMDRweDtib3JkZXItcmFkaXVzOjIycHg7YmFja2dyb3VuZDojZmZmO3BhZGRpbmc6OHB4O2Rpc3BsYXk6ZmxleDthbGlnbi1pdGVtczpjZW50ZXI7anVzdGlmeS1jb250ZW50OmNlbnRlcjt9IiwKICAgICIubG9nbyBpbWd7bWF4LXdpZHRoOjEwMCU7bWF4LWhlaWdodDoxMDAlO29iamVjdC1maXQ6Y29udGFpbjtib3JkZXItcmFkaXVzOjE0cHg7fSIsCiAgICAiLmNvcnBze3BhZGRpbmc6MjBweCAxOHB4IDI0cHg7ZGlzcGxheTpmbGV4O2ZsZXgtZGlyZWN0aW9uOmNvbHVtbjtnYXA6MTJweDt9IiwKICAgICIuYnRue2Rpc3BsYXk6ZmxleDthbGlnbi1pdGVtczpjZW50ZXI7anVzdGlmeS1jb250ZW50OmNlbnRlcjtwYWRkaW5nOjEycHggMTRweDtib3JkZXItcmFkaXVzOjE0cHg7dGV4dC1kZWNvcmF0aW9uOm5vbmU7Zm9udC13ZWlnaHQ6ODAwO2JvcmRlcjpub25lO2N1cnNvcjpwb2ludGVyO2ZvbnQtc2l6ZTouOTJyZW07fSIsCiAgICAiLmJ0bi1we2JhY2tncm91bmQ6dmFyKC0tYyk7Y29sb3I6I2ZmZjt3aWR0aDoxMDAlO30iLAogICAgIi5idG4tc3tiYWNrZ3JvdW5kOiNlZWYzZjA7Y29sb3I6IzFiMjgyMDtib3JkZXI6MXB4IHNvbGlkICNkNWUwZDk7d2lkdGg6MTAwJTt9IiwKICAgICIuZ3JpbGxle2Rpc3BsYXk6Z3JpZDtncmlkLXRlbXBsYXRlLWNvbHVtbnM6MWZyIDFmcjtnYXA6MTBweDt9IiwKICAgICIubm90ZXtmb250LXNpemU6Ljg4cmVtO2NvbG9yOiM0MjUwNDg7dGV4dC1hbGlnbjpjZW50ZXI7YmFja2dyb3VuZDojZjVmOGY2O2JvcmRlci1yYWRpdXM6MTJweDtwYWRkaW5nOjEwcHggMTJweDt9IiwKICAgICIuaW5mby1tYWlse2ZvbnQtc2l6ZTouODJyZW07Y29sb3I6IzMzNDE1NTt0ZXh0LWFsaWduOmNlbnRlcjtiYWNrZ3JvdW5kOiNmMWY1Zjk7Ym9yZGVyLXJhZGl1czoxMHB4O3BhZGRpbmc6OHB4IDEwcHg7d29yZC1icmVhazpicmVhay13b3JkO2Rpc3BsYXk6bm9uZTt9IiwKICAgICIuaW5mby1tYWlsLnZpc2libGV7ZGlzcGxheTpibG9jazt9IiwKICAgICIuZXJye3RleHQtYWxpZ246Y2VudGVyO2NvbG9yOiNhNjFkMjQ7YmFja2dyb3VuZDojZmRlY2VjO3BhZGRpbmc6MTRweDtib3JkZXItcmFkaXVzOjEycHg7Zm9udC13ZWlnaHQ6NzAwO30iLAogICAgIi5waWVke3RleHQtYWxpZ246Y2VudGVyO2ZvbnQtc2l6ZTouNzVyZW07Y29sb3I6IzdjOGI4MTtwYWRkaW5nLXRvcDo2cHg7fSIsCiAgICAiPC9zdHlsZT48L2hlYWQ+PGJvZHk+PG1haW4gY2xhc3M9J2NhcnRlJz48aGVhZGVyIGNsYXNzPSdlbnRldGUnPiIsCiAgICBsaWVuTG9nbyA/ICI8ZGl2IGNsYXNzPSdsb2dvJz48aW1nIHNyYz0nIiArIGVjaGFwcGVySHRtbChsaWVuTG9nbykgKyAiJyBhbHQ9J0xvZ28nIC8+PC9kaXY+IiA6ICIiLAogICAgIjxkaXYgc3R5bGU9J2ZvbnQtc2l6ZToxLjMycmVtO2ZvbnQtd2VpZ2h0OjkwMCc+IiArIHRpdHJlICsgIjwvZGl2PiIsCiAgICBjYXJ0ZS5hY3Rpdml0ZSA/ICI8ZGl2IHN0eWxlPSdmb250LXNpemU6LjlyZW07b3BhY2l0eTouOTI7Zm9udC13ZWlnaHQ6NjAwJz4iICsgZWNoYXBwZXJIdG1sKGNhcnRlLmFjdGl2aXRlKSArICI8L2Rpdj4iIDogIiIsCiAgICAiPC9oZWFkZXI+PHNlY3Rpb24gY2xhc3M9J2NvcnBzJz4iLAogICAgIWNhcnRlLmV4aXN0ZQogICAgICA/ICI8ZGl2IGNsYXNzPSdlcnInPiIgKyBlY2hhcHBlckh0bWwoY2FydGUuZXJyZXVyKSArICI8L2Rpdj4iCiAgICAgIDogWwogICAgICAgICAgKG5vbUNvbXBsZXQgfHwgY2FydGUudmlsbGUpID8gIjxkaXYgc3R5bGU9J3RleHQtYWxpZ246Y2VudGVyO3BhZGRpbmctYm90dG9tOjEwcHg7Ym9yZGVyLWJvdHRvbToxcHggc29saWQgI2U2ZWNlOCc+IiArCiAgICAgICAgICAgIChub21Db21wbGV0ID8gIjxkaXYgc3R5bGU9J2ZvbnQtc2l6ZToxLjEycmVtO2ZvbnQtd2VpZ2h0OjgwMCc+IiArIGVjaGFwcGVySHRtbChub21Db21wbGV0KSArICI8L2Rpdj4iIDogIiIpICsKICAgICAgICAgICAgKGNhcnRlLnZpbGxlID8gIjxkaXYgc3R5bGU9J2ZvbnQtc2l6ZTouODVyZW07Y29sb3I6IzU0NjQ1YTttYXJnaW4tdG9wOjJweCc+IiArIGVjaGFwcGVySHRtbChjYXJ0ZS52aWxsZSkgKyAiPC9kaXY+IiA6ICIiKSArCiAgICAgICAgICAgICI8L2Rpdj4iIDogIiIsCiAgICAgICAgICBjYXJ0ZS5ub3RlID8gIjxwIGNsYXNzPSdub3RlJz4iICsgZWNoYXBwZXJIdG1sKGNhcnRlLm5vdGUpICsgIjwvcD4iIDogIiIsCiAgICAgICAgICAiPGRpdiBjbGFzcz0nZ3JpbGxlJz4iICsKICAgICAgICAgICAgKHRlbFByb3ByZSA/ICI8YSBjbGFzcz0nYnRuIGJ0bi1zJyBocmVmPSd0ZWw6IiArIGVjaGFwcGVySHRtbCh0ZWxQcm9wcmUpICsgIic+8J+TniBBcHBlbGVyPC9hPiIgOiAiIikgKwogICAgICAgICAgICAoZW1haWxQcm9wcmUgPyAiPGJ1dHRvbiB0eXBlPSdidXR0b24nIGNsYXNzPSdidG4gYnRuLXMnIGlkPSdidG5FbWFpbCc+4pyJ77iPIEUtbWFpbDwvYnV0dG9uPiIgOiAiIikgKwogICAgICAgICAgICAiPC9kaXY+IiwKICAgICAgICAgIGVtYWlsUHJvcHJlID8gIjxkaXYgY2xhc3M9J2luZm8tbWFpbCcgaWQ9J2luZm9NYWlsJz48L2Rpdj4iIDogIiIsCiAgICAgICAgICAiPGJ1dHRvbiB0eXBlPSdidXR0b24nIGNsYXNzPSdidG4gYnRuLXAnIGlkPSdidG5WY2YnPuKelSBBam91dGVyIGF1eCBjb250YWN0cyAoLnZjZik8L2J1dHRvbj4iLAogICAgICAgICAgIjxkaXYgc3R5bGU9J2Rpc3BsYXk6ZmxleDtmbGV4LWRpcmVjdGlvbjpjb2x1bW47Z2FwOjhweCc+IiwKICAgICAgICAgICAgbGllblNpdGUgPyAiPGEgY2xhc3M9J2J0biBidG4tcycgaHJlZj0nIiArIGVjaGFwcGVySHRtbChsaWVuU2l0ZSkgKyAiJyB0YXJnZXQ9J19ibGFuaycgcmVsPSdub29wZW5lcic+8J+MkCBWaXNpdGVyIGxlIHNpdGUgd2ViPC9hPiIgOiAiIiwKICAgICAgICAgICAgbGllbkZhY2Vib29rID8gIjxhIGNsYXNzPSdidG4gYnRuLXMnIGhyZWY9JyIgKyBlY2hhcHBlckh0bWwobGllbkZhY2Vib29rKSArICInIHRhcmdldD0nX2JsYW5rJyByZWw9J25vb3BlbmVyJz5GYWNlYm9vazwvYT4iIDogIiIsCiAgICAgICAgICAgIGxpZW5JbnN0YSA/ICI8YSBjbGFzcz0nYnRuIGJ0bi1zJyBocmVmPSciICsgZWNoYXBwZXJIdG1sKGxpZW5JbnN0YSkgKyAiJyB0YXJnZXQ9J19ibGFuaycgcmVsPSdub29wZW5lcic+SW5zdGFncmFtPC9hPiIgOiAiIiwKICAgICAgICAgICAgbGllblRpa3RvayA/ICI8YSBjbGFzcz0nYnRuIGJ0bi1zJyBocmVmPSciICsgZWNoYXBwZXJIdG1sKGxpZW5UaWt0b2spICsgIicgdGFyZ2V0PSdfYmxhbmsnIHJlbD0nbm9vcGVuZXInPlRpa1RvazwvYT4iIDogIiIsCiAgICAgICAgICAiPC9kaXY+IgogICAgICAgIF0uam9pbigiIiksCiAgICAiPGRpdiBjbGFzcz0ncGllZCc+R1JEIFBhc3MgUHJvIOKAlCBHUkQgU29sdXRpb25zIE51bcOpcmlxdWVzPC9kaXY+IiwKICAgICI8L3NlY3Rpb24+PC9tYWluPjxzY3JpcHQ+IiwKICAgICJjb25zdCBEPSIgKyBqc29uUG91clNjcmlwdChjYXJ0ZSkgKyAiOyIsCiAgICAidmFyIGJ0bk1haWw9ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2J0bkVtYWlsJyk7IiwKICAgICJ2YXIgaW5mb01haWw9ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2luZm9NYWlsJyk7IiwKICAgICJpZihidG5NYWlsJiZELmVtYWlsKXsiLAogICAgIiAgYnRuTWFpbC5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsZnVuY3Rpb24oKXsiLAogICAgIiAgICB2YXIgbWFpbD1TdHJpbmcoRC5lbWFpbHx8JycpLnRyaW0oKTsiLAogICAgIiAgICBpZihuYXZpZ2F0b3IuY2xpcGJvYXJkJiZuYXZpZ2F0b3IuY2xpcGJvYXJkLndyaXRlVGV4dCl7bmF2aWdhdG9yLmNsaXBib2FyZC53cml0ZVRleHQobWFpbCkuY2F0Y2goZnVuY3Rpb24oKXt9KTt9IiwKICAgICIgICAgaWYoaW5mb01haWwpe2luZm9NYWlsLnRleHRDb250ZW50PSdBZHJlc3NlIGNvcGnDqWUgOiAnK21haWw7aW5mb01haWwuY2xhc3NMaXN0LmFkZCgndmlzaWJsZScpO30iLAogICAgIiAgICB2YXIgbGllbj1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCdhJyk7bGllbi5ocmVmPSdtYWlsdG86JytlbmNvZGVVUklDb21wb25lbnQobWFpbCk7bGllbi50YXJnZXQ9J19ibGFuayc7bGllbi5yZWw9J25vb3BlbmVyJzsiLAogICAgIiAgICBkb2N1bWVudC5ib2R5LmFwcGVuZENoaWxkKGxpZW4pO2xpZW4uY2xpY2soKTtsaWVuLnJlbW92ZSgpOyIsCiAgICAiICAgIHNldFRpbWVvdXQoZnVuY3Rpb24oKXt3aW5kb3cubG9jYXRpb24uaHJlZj0nbWFpbHRvOicrZW5jb2RlVVJJQ29tcG9uZW50KG1haWwpO30sMjUwKTsiLAogICAgIiAgfSk7IiwKICAgICJ9IiwKICAgICJkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnYnRuVmNmJyk/LmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJyxmdW5jdGlvbigpeyIsCiAgICAiY29uc3QgZXNjPXM9PihzfHwnJykucmVwbGFjZSgvXFwvZywnXFxcXCcpLnJlcGxhY2UoLzsvZywnXFw7JykucmVwbGFjZSgvLC9nLCdcXCwnKS5yZXBsYWNlKC9ccj9cbi9nLCdcXFxcbicpOyIsCiAgICAibGV0IHRlbD0oRC50ZWxlcGhvbmV8fCcnKS5yZXBsYWNlKC9bXlxkK10vZywnJyk7aWYodGVsLnN0YXJ0c1dpdGgoJzAnKSYmdGVsLmxlbmd0aD09PTEwKXRlbD0nKzMzJyt0ZWwuc2xpY2UoMSk7IiwKICAgICJjb25zdCBmbj1bRC5wcmVub20sRC5ub21dLmZpbHRlcihCb29sZWFuKS5qb2luKCcgJyl8fEQuZW50cmVwcmlzZXx8J0NvbnRhY3QnOyIsCiAgICAiY29uc3QgbD1bJ0JFR0lOOlZDQVJEJywnVkVSU0lPTjozLjAnLCdOOicrZXNjKEQubm9tKSsnOycrZXNjKEQucHJlbm9tKSsnOzs7JywnRk46Jytlc2MoZm4pXTsiLAogICAgImlmKEQuZW50cmVwcmlzZSlsLnB1c2goJ09SRzonK2VzYyhELmVudHJlcHJpc2UpKTtpZihELmFjdGl2aXRlKWwucHVzaCgnVElUTEU6Jytlc2MoRC5hY3Rpdml0ZSkpOyIsCiAgICAiaWYodGVsKWwucHVzaCgnVEVMO1RZUEU9Q0VMTCxWT0lDRTonK3RlbCk7aWYoRC5lbWFpbClsLnB1c2goJ0VNQUlMO1RZUEU9SU5URVJORVQ6Jytlc2MoRC5lbWFpbCkpOyIsCiAgICAiaWYoRC5zaXRlX3dlYilsLnB1c2goJ1VSTDonK2VzYyhELnNpdGVfd2ViKSk7aWYoRC52aWxsZSlsLnB1c2goJ0FEUjtUWVBFPVdPUks6Ozs7Jytlc2MoRC52aWxsZSkrJzs7O0ZyYW5jZScpOyIsCiAgICAiaWYoRC5ub3RlKWwucHVzaCgnTk9URTonK2VzYyhELm5vdGUpKTtsLnB1c2goJ0VORDpWQ0FSRCcpOyIsCiAgICAiY29uc3QgYj1uZXcgQmxvYihbbC5qb2luKCdcXHJcXG4nKV0se3R5cGU6J3RleHQvdmNhcmQ7Y2hhcnNldD11dGYtOCd9KTtjb25zdCB1PVVSTC5jcmVhdGVPYmplY3RVUkwoYik7IiwKICAgICJjb25zdCBhPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2EnKTthLmhyZWY9dTthLmRvd25sb2FkPShELmlkfHwnY29udGFjdCcpKycudmNmJztkb2N1bWVudC5ib2R5LmFwcGVuZENoaWxkKGEpO2EuY2xpY2soKTthLnJlbW92ZSgpO1VSTC5yZXZva2VPYmplY3RVUkwodSk7IiwKICAgICJ9KTs8L3NjcmlwdD48L2JvZHk+PC9odG1sPiIKICBdLmpvaW4oIiIpOwp9";
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder("utf-8").decode(bytes);
+    })();
+
+    function mettreAJourInterfaceConfigSheet() {
+      const urlActuelle = obtenirUrlAppsScript();
+      const configuree = !!urlActuelle;
+      const champUrl = document.getElementById("champUrlAppsScript");
+      const champAccueil = document.getElementById("champUrlAppsScriptAccueil");
+      const badge = document.getElementById("badgeEtatBase");
+      const badgeAccueil = document.getElementById("badgeEtatBaseAccueil");
+
+      if (champUrl) champUrl.value = urlActuelle;
+      if (champAccueil) champAccueil.value = urlActuelle;
+
+      if (badge) {
+        badge.textContent = configuree ? "Connectée" : "Non configurée";
+        badge.classList.toggle("perso", configuree);
+      }
+      if (badgeAccueil) {
+        badgeAccueil.textContent = configuree ? "Connectée" : "Non configurée";
+        badgeAccueil.classList.toggle("perso", configuree);
+      }
+    }
+
+    function initialiserConfigSheet() {
+      mettreAJourInterfaceConfigSheet();
+
+      const btnValider = document.getElementById("boutonEnregistrerUrlScript");
+      const btnReinit = document.getElementById("boutonReinitialiserUrlScript");
+      const btnCopier = document.getElementById("boutonCopierCodeAppsScript");
+      const champUrl = document.getElementById("champUrlAppsScript");
+
+      if (btnValider && champUrl) {
+        btnValider.addEventListener("click", () => {
+          const saisie = (champUrl.value || "").trim();
+          if (!saisie) {
+            afficherStatut("Collez d'abord l'URL /exec de votre déploiement Apps Script.");
+            return;
+          }
+          if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec(\?.*)?$/i.test(saisie)) {
+            afficherStatut("L'URL doit commencer par https://script.google.com/macros/s/ et finir par /exec.");
+            return;
+          }
+          enregistrerUrlAppsScript(saisie);
+          mettreAJourInterfaceConfigSheet();
+          mettreAJourApercu();
+          afficherStatut("Base Google Sheet personnelle enregistrée. Le QR code utilise maintenant votre URL.");
+        });
+      }
+
+      if (btnReinit) {
+        btnReinit.addEventListener("click", () => {
+          enregistrerUrlAppsScript("");
+          mettreAJourInterfaceConfigSheet();
+          mettreAJourApercu();
+          afficherStatut("Retour sur la base par défaut.");
+        });
+      }
+
+      if (btnCopier) {
+        btnCopier.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(CODE_APPS_SCRIPT_MODELE);
+            afficherStatut("Code Apps Script copié ! Collez-le dans Extensions > Apps Script de votre Google Sheet.");
+          } catch (e) {
+            const zone = document.createElement("textarea");
+            zone.value = CODE_APPS_SCRIPT_MODELE;
+            zone.style.position = "fixed";
+            zone.style.opacity = "0";
+            document.body.appendChild(zone);
+            zone.select();
+            document.execCommand("copy");
+            zone.remove();
+            afficherStatut("Code Apps Script copié ! Collez-le dans Extensions > Apps Script de votre Google Sheet.");
+          }
+        });
+      }
+
+      const btnValiderAccueil = document.getElementById("boutonEnregistrerUrlAccueil");
+      const btnCopierAccueil = document.getElementById("boutonCopierCodeAccueil");
+      const champUrlAccueil = document.getElementById("champUrlAppsScriptAccueil");
+
+      if (btnValiderAccueil && champUrlAccueil) {
+        btnValiderAccueil.addEventListener("click", () => {
+          const saisie = (champUrlAccueil.value || "").trim();
+          if (!saisie) {
+            alert("Collez d'abord l'URL /exec de votre déploiement Apps Script.");
+            return;
+          }
+          if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec(\?.*)?$/i.test(saisie)) {
+            alert("L'URL doit commencer par https://script.google.com/macros/s/ et finir par /exec.");
+            return;
+          }
+          enregistrerUrlAppsScript(saisie);
+          mettreAJourInterfaceConfigSheet();
+          mettreAJourApercu();
+          fermerEcranAccueil();
+          afficherStatut("Base Google Sheet enregistrée et connectée.");
+        });
+      }
+
+      if (btnCopierAccueil) {
+        btnCopierAccueil.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(CODE_APPS_SCRIPT_MODELE);
+            btnCopierAccueil.textContent = "Script copié !";
+            setTimeout(() => { btnCopierAccueil.textContent = "Copier le script"; }, 2500);
+          } catch (e) {
+            const zone = document.createElement("textarea");
+            zone.value = CODE_APPS_SCRIPT_MODELE;
+            zone.style.position = "fixed";
+            zone.style.opacity = "0";
+            document.body.appendChild(zone);
+            zone.select();
+            document.execCommand("copy");
+            zone.remove();
+            btnCopierAccueil.textContent = "Script copié !";
+            setTimeout(() => { btnCopierAccueil.textContent = "Copier le script"; }, 2500);
+          }
+        });
+      }
+    }
+
     function initialiserApplication() {
       configurerLienExemples();
+      initialiserConfigSheet();
       etatApplication = lireStockage();
       remplirFormulaire();
       mettreAJourApercu();
