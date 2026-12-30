@@ -1,4 +1,3 @@
-<!-- index.html -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Cartes de Visite Wallet — GRD Solutions Numériques</title>
+  <title>GRD Pass Pro — Cartes de Visite Wallet</title>
   <style>
     :root {
       --fond-page: #eef2ef;
@@ -47,7 +46,6 @@
       padding-bottom: calc(74px + env(safe-area-inset-bottom));
     }
 
-    /* Écran d'accueil centré et ajusté à l'écran */
     .ecran-accueil-grd {
       position: fixed;
       inset: 0;
@@ -169,7 +167,6 @@
       text-decoration: none;
     }
 
-    /* Bandeau supérieur identité GRD Solutions Numériques (pleine largeur) */
     header {
       width: 100%;
       background: linear-gradient(90deg, var(--bleu-grd) 0%, var(--bleu-grd-clair) 100%);
@@ -261,7 +258,6 @@
       }
     }
 
-    /* Conteneur principal (minmax(0, 1fr) empêche tout débordement dû au canvas/texte) */
     .conteneur {
       flex: 1 0 auto;
       width: 100%;
@@ -295,7 +291,6 @@
       overflow: hidden;
     }
 
-    /* Sur mobile : la vue Aperçu / QR tient entière dans la hauteur visible sans scroller */
     @media (max-width: 819px) {
       #sectionApercu {
         min-height: calc(100dvh - 58px - 66px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
@@ -465,6 +460,12 @@
       width: 100%;
     }
 
+    .bouton-bleu {
+      background: var(--bleu-grd);
+      color: #ffffff;
+      width: 100%;
+    }
+
     .bouton-danger {
       background: #fdecec;
       color: #a61d24;
@@ -504,7 +505,6 @@
       color: var(--texte-secondaire);
     }
 
-    /* Aperçu carte QR adaptatif sans débordement et calé sur la hauteur d'écran */
     .cadre-apercu {
       display: flex;
       flex-direction: column;
@@ -585,7 +585,6 @@
       line-height: 1.25;
     }
 
-    /* QR dimensionné à la fois sur la largeur (vw) ET la hauteur visible (dvh) */
     .carte-qr-boite {
       background: #ffffff;
       padding: 8px;
@@ -653,7 +652,6 @@
       display: block;
     }
 
-    /* Signature GRD pleine largeur en bas */
     .conteneur-signature {
       flex-shrink: 0;
       width: 100%;
@@ -734,7 +732,6 @@
       line-height: 1.55;
     }
 
-    /* Barre d'action fixe en bas sur smartphone */
     .barre-flottante-mobile {
       position: fixed;
       left: 0;
@@ -765,7 +762,6 @@
   </style>
 </head>
 <body>
-  <!-- Écran d'accueil -->
   <div class="ecran-accueil-grd" id="ecranAccueilGrd" role="dialog" aria-modal="true" aria-labelledby="titreAccueilGrd">
     <div class="carte-accueil-grd">
       <div class="accueil-logo-boite">
@@ -781,7 +777,7 @@
         </div>
       </div>
 
-      <span class="badge-offert">Application offerte</span>
+      <span class="badge-offert">GRD Pass Pro — Offert</span>
 
       <div class="accueil-texte">
         <h2 id="titreAccueilGrd">GRD Solutions Numériques</h2>
@@ -789,7 +785,7 @@
           <strong>GRD Solutions Numériques</strong> conçoit des applications simples, autonomes et adaptées aux professionnels, artisans, thérapeutes et associations.
         </p>
         <p>
-          Cette application de création de cartes de visite QR code vous est <strong>offerte gratuitement</strong>.
+          Ce générateur de QR code relié à <strong>GRD Pass Pro</strong> vous est <strong>offert gratuitement</strong>.
         </p>
       </div>
 
@@ -810,11 +806,10 @@
     </div>
   </div>
 
-  <!-- Bandeau supérieur pleine largeur -->
   <header>
     <div class="header-texte">
-      <h1>Cartes de Visite &amp; Pass Wallet</h1>
-      <p>QR contact — Offert par GRD Solutions Numériques</p>
+      <h1>GRD Pass Pro — Wallet</h1>
+      <p>QR relié à Google Apps Script — GRD Solutions Numériques</p>
     </div>
     <div class="header-logo-boite">
       <img
@@ -830,7 +825,6 @@
   </header>
 
   <main class="conteneur">
-    <!-- Colonne Aperçu / QR (visible par défaut sur mobile, centrée en plein écran) -->
     <section class="panneau cadre-apercu" id="sectionApercu">
       <div class="barre-apercu-actions">
         <h2 style="margin: 0;"><span>Carte &amp; QR code</span></h2>
@@ -839,26 +833,26 @@
 
       <div class="barre-cartes" id="listeCartesApercu"></div>
 
-      <div class="carte-visuelle" id="carteVisuelle" style="background: #1f6b2c;">
+      <div class="carte-visuelle" id="carteVisuelle" style="background: #163c72;">
         <div class="carte-entreprise" id="apercuEntreprise" style="display: none;"></div>
         <div class="carte-identite">
-          <div class="carte-nom" id="apercuNomComplet">Prénom NOM</div>
+          <div class="carte-nom" id="apercuNomComplet">Nouvelle carte</div>
           <div class="carte-activite" id="apercuActivite" style="display: none;"></div>
         </div>
         <div class="carte-qr-boite" id="zoneQrCode"></div>
         <div class="carte-pied">
+          <div class="carte-badge-info" id="apercuPassUrl" style="display: none;"></div>
           <div class="carte-badge-info" id="apercuTelephone" style="display: none;"></div>
           <div class="carte-badge-info" id="apercuEmail" style="display: none;"></div>
           <div class="carte-badge-info" id="apercuSite" style="display: none;"></div>
           <div class="carte-badge-info" id="apercuReseaux" style="display: none;"></div>
         </div>
-        <div class="carte-mention-scan">Scannez pour enregistrer le contact</div>
+        <div class="carte-mention-scan" id="mentionScan">Scannez pour ouvrir GRD Pass Pro</div>
       </div>
 
       <div class="message-statut" id="messageStatut"></div>
     </section>
 
-    <!-- Colonne Édition (masquée par défaut sur mobile jusqu'au clic sur Éditer) -->
     <section class="panneau masque-mobile" id="sectionSaisie">
       <h2>
         <span>Édition de la carte</span>
@@ -871,9 +865,15 @@
       <div class="barre-cartes" id="listeCartesSaisie"></div>
 
       <div class="grille-champs">
-        <div class="champ">
-          <label for="champLibelleCarte">Nom de l'onglet / fiche</label>
-          <input type="text" id="champLibelleCarte" placeholder="Ex : Lumière & Guérison" />
+        <div class="grille-champs deux-colonnes">
+          <div class="champ">
+            <label for="champLibelleCarte">Nom de l'onglet / fiche</label>
+            <input type="text" id="champLibelleCarte" placeholder="Ex : GRD Solutions Numériques" />
+          </div>
+          <div class="champ">
+            <label for="champIdentifiantPass">Identifiant GRD Pass Pro (?id=...)</label>
+            <input type="text" id="champIdentifiantPass" placeholder="Ex : grd-num" />
+          </div>
         </div>
 
         <div class="grille-champs deux-colonnes">
@@ -883,7 +883,7 @@
           </div>
           <div class="champ">
             <label for="champActivite">Fonction / Activité</label>
-            <input type="text" id="champActivite" placeholder="Ex : Artisan, Consultant..." />
+            <input type="text" id="champActivite" placeholder="Ex : Sites web, outils métiers, formations" />
           </div>
         </div>
 
@@ -950,8 +950,9 @@
         <div class="champ">
           <label for="champModeQr">Contenu encodé dans le QR code</label>
           <select id="champModeQr">
-            <option value="vcard">Fiche Contact complète</option>
+            <option value="pass">Page GRD Pass Pro (Apps Script + Sheet, modifiable sans changer le QR)</option>
             <option value="lien">Lien direct vers le site web uniquement</option>
+            <option value="vcard">Fiche Contact complète (URL locale)</option>
           </select>
         </div>
 
@@ -962,8 +963,14 @@
       </div>
 
       <div class="actions-principales">
+        <button type="button" class="bouton bouton-bleu" id="boutonEnregistrerSheet">
+          Enregistrer dans la base de données
+        </button>
+        <button type="button" class="bouton bouton-secondaire" id="boutonResynchroniserBase">
+          Resynchroniser avec la base de données
+        </button>
         <button type="button" class="bouton bouton-principal" id="boutonTelechargerPng">
-          Télécharger l'image PNG pour Google Wallet
+          Télécharger le QR code
         </button>
         <div class="actions-secondaires">
           <button type="button" class="bouton bouton-secondaire" id="boutonTelechargerVcf">
@@ -975,16 +982,16 @@
         </div>
 
         <div class="bloc-sauvegarde">
-          <div class="bloc-sauvegarde-titre">Sauvegarde &amp; transfert (.json)</div>
+          <div class="bloc-sauvegarde-titre">Sauvegarde et restauration</div>
           <div class="bloc-sauvegarde-desc">
-            Exporte un fichier JSON pour transférer tes cartes vers un autre téléphone.
+            Exporte un fichier de sauvegarde pour restaurer ou transférer vos cartes.
           </div>
           <div class="actions-secondaires">
             <button type="button" class="bouton bouton-secondaire" id="boutonExporterSauvegarde" style="font-size: 0.85rem; padding: 10px 8px;">
-              Sauvegarder (.json)
+              Sauvegarder
             </button>
             <button type="button" class="bouton bouton-secondaire" id="boutonImporterSauvegarde" style="font-size: 0.85rem; padding: 10px 8px;">
-              Restaurer (.json)
+              Restaurer
             </button>
           </div>
           <input type="file" id="champFichierSauvegarde" accept=".json,application/json" style="display: none;" />
@@ -993,7 +1000,6 @@
     </section>
   </main>
 
-  <!-- Signature GRD pleine largeur en bas -->
   <div class="conteneur-signature">
     <section class="bloc-signature-grd">
       <div class="ligne-signature-logo">
@@ -1018,15 +1024,14 @@
 
       <div class="ligne-signature-coordonnees">
         Jean-Jacques GRUNDIG — Tél : 06 86 90 77 68 — E-mail : grdjack@yahoo.fr<br />
-        26160 Saint-Gervais-sur-Roubion
+        1 impasse des Oliviers, 26160 Saint-Gervais-sur-Roubion
       </div>
     </section>
   </div>
 
-  <!-- Barre flottante mobile -->
   <div class="barre-flottante-mobile">
     <button type="button" class="bouton bouton-principal" id="boutonMobilePng">
-      PNG Google Wallet
+      Télécharger QR
     </button>
     <button type="button" class="bouton bouton-secondaire" id="boutonMobileBasculerVue">
       Éditer
@@ -1036,6 +1041,7 @@
   <script>
     const URL_PAGE_EXEMPLES_APPLICATIONS = "https://grd-solutions-numeriques.vercel.app/";
     const URL_APPLICATION_OFFERTE = "";
+    const URL_APPS_SCRIPT_GRD_PASS_PRO = "https://script.google.com/macros/s/AKfycbxyxj4Nu5nwAxZs8L7VdYxM0oT6-UULHjJqnD6i4R4cIRJcTWtBVy4v9BY9hEM_3RXSRQ/exec";
 
     const GenerateurQrAutonome = (function () {
       const POLYNOME_EXP = new Array(512);
@@ -1081,6 +1087,18 @@
           }
         }
         return reste;
+      }
+
+      // Calcul exact des 15 bits de format BCH(15,5) pour un niveau EC (L=1, M=0, Q=3, H=2) et un masque (0..7)
+      function calculerBitsFormat(indicateurEc, numeroMasque) {
+        const donnees = (indicateurEc << 3) | numeroMasque;
+        let reste = donnees << 10;
+        for (let i = 14; i >= 10; i--) {
+          if ((reste >> i) & 1) {
+            reste ^= 0x537 << (i - 10);
+          }
+        }
+        return ((donnees << 10) | reste) ^ 0x5412;
       }
 
       const TABLE_VERSIONS = [
@@ -1231,13 +1249,15 @@
               const x = droite - decal;
               if (!reserve[y][x]) {
                 const bit = idxBit < bitsFlux.length ? bitsFlux[idxBit++] : 0;
+                // Masque 0 : (x + y) % 2 === 0
                 matrice[y][x] = bit ^ ((x + y) % 2 === 0 ? 1 : 0);
               }
             }
           }
           versLeHaut = !versLeHaut;
         }
-        const bitsFormat = 0x77c4;
+        // Niveau EC = L (01b = 1), Masque = 0 (000b) -> BCH(15,5) exact
+        const bitsFormat = calculerBitsFormat(1, 0);
         for (let i = 0; i < 15; i++) {
           const bit = (bitsFormat >> i) & 1;
           if (i < 6) matrice[8][i] = bit; else if (i < 8) matrice[8][i + 1] = bit; else matrice[taille - 15 + i][8] = bit;
@@ -1265,13 +1285,13 @@
       return { dessinerSurCanvas };
     })();
 
-    const CLE_STOCKAGE = "cartes_wallet_grd_accueil_v1";
+    const CLE_STOCKAGE = "grd_pass_pro_wallet_v4";
     let memoireSecours = null;
     let vueMobileActive = "apercu";
 
     const COULEURS_DISPONIBLES = [
+      { nom: "Bleu GRD", valeur: "#163c72" },
       { nom: "Vert Forêt", valeur: "#1f6b2c" },
-      { nom: "Bleu Nuit", valeur: "#173f6b" },
       { nom: "Prune", valeur: "#542663" },
       { nom: "Terre Cuite", valeur: "#8a3c1d" },
       { nom: "Ardoise", valeur: "#263238" },
@@ -1300,18 +1320,19 @@
       basculerVueMobile("apercu");
       const sectionApercu = document.getElementById("sectionApercu");
       if (sectionApercu && typeof sectionApercu.scrollIntoView === "function") {
-        sectionApercu.scrollIntoView({ block: "start", behavior: "instant" });
+        sectionApercu.scrollIntoView({ block: "start", behavior: "auto" });
       }
     }
 
-    function creerCarteVierge(libelle, couleur) {
+    function creerCarteVierge(libelle, couleur, identifiantPass) {
       return {
         identifiant: "carte_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
         libelleCarte: libelle || "Carte 1",
+        identifiantPass: identifiantPass || "",
         entreprise: "", activite: "", prenom: "", nom: "",
         telephone: "", email: "", siteWeb: "", ville: "",
         facebook: "", instagram: "", tiktok: "", autresReseaux: "",
-        note: "", modeQr: "vcard", couleur: couleur || "#1f6b2c"
+        note: "", modeQr: "pass", couleur: couleur || "#163c72"
       };
     }
 
@@ -1325,7 +1346,7 @@
           if (donnees && Array.isArray(donnees.cartes) && donnees.cartes.length > 0) return donnees;
         }
       } catch (e) { if (memoireSecours) return memoireSecours; }
-      const premiere = creerCarteVierge("Carte 1", "#1f6b2c");
+      const premiere = creerCarteVierge("Carte 1", "#163c72", "");
       return { cartes: [premiere], identifiantActif: premiere.identifiant };
     }
 
@@ -1341,6 +1362,7 @@
     function lireChampsVersCarteActive() {
       const carte = obtenirCarteActive();
       carte.libelleCarte = document.getElementById("champLibelleCarte").value;
+      carte.identifiantPass = document.getElementById("champIdentifiantPass").value;
       carte.entreprise = document.getElementById("champEntreprise").value;
       carte.activite = document.getElementById("champActivite").value;
       carte.prenom = document.getElementById("champPrenom").value;
@@ -1381,6 +1403,14 @@
       return elements;
     }
 
+    function construireUrlPassPro(carte) {
+      const base = (URL_APPS_SCRIPT_GRD_PASS_PRO || "").trim();
+      const idNettoye = (carte.identifiantPass || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
+      if (!idNettoye) return base;
+      const separateur = base.indexOf("?") === -1 ? "?" : "&";
+      return base + separateur + "id=" + encodeURIComponent(idNettoye);
+    }
+
     function genererContenuVCard(carte) {
       const nom = (carte.nom || "").trim(), prenom = (carte.prenom || "").trim();
       const nomComplet = [prenom, nom].filter(Boolean).join(" ") || carte.entreprise || "Contact";
@@ -1396,8 +1426,7 @@
       if (carte.note && carte.note.trim()) morceauNotes.push(carte.note.trim());
       const reseaux = construireResumeReseaux(carte);
       if (reseaux.length > 0) morceauNotes.push(reseaux.join(" | "));
-      const lienApp = obtenirLienApplication();
-      morceauNotes.push(lienApp ? "Créer votre carte : " + lienApp : "GRD Solutions Numériques (06 86 90 77 68)");
+      morceauNotes.push("GRD Pass Pro : " + construireUrlPassPro(carte));
       lignes.push("NOTE:" + echapperVCard(morceauNotes.join(" — ")));
       lignes.push("END:VCARD");
       return lignes.join("\r\n");
@@ -1422,7 +1451,8 @@
 
     function obtenirDonneesQr(carte) {
       if (carte.modeQr === "lien" && carte.siteWeb && carte.siteWeb.trim()) return carte.siteWeb.trim();
-      return construireUrlFicheCompacte(carte);
+      if (carte.modeQr === "vcard") return construireUrlFicheCompacte(carte);
+      return construireUrlPassPro(carte);
     }
 
     function afficherStatut(texte) {
@@ -1448,7 +1478,7 @@
         sectionApercu.classList.remove("masque-mobile");
         boutonBasculer.textContent = "Éditer";
       }
-      window.scrollTo({ top: 0, behavior: "instant" });
+      window.scrollTo({ top: 0, behavior: "auto" });
     }
 
     function remplirConteneurPucesCartes(idConteneur) {
@@ -1499,6 +1529,7 @@
       const carte = obtenirCarteActive();
       rendreBarreCartes();
       document.getElementById("champLibelleCarte").value = carte.libelleCarte || "";
+      document.getElementById("champIdentifiantPass").value = carte.identifiantPass || "";
       document.getElementById("champEntreprise").value = carte.entreprise || "";
       document.getElementById("champActivite").value = carte.activite || "";
       document.getElementById("champPrenom").value = carte.prenom || "";
@@ -1512,8 +1543,8 @@
       document.getElementById("champTiktok").value = carte.tiktok || "";
       document.getElementById("champAutresReseaux").value = carte.autresReseaux || "";
       document.getElementById("champNote").value = carte.note || "";
-      document.getElementById("champModeQr").value = carte.modeQr || "vcard";
-      rendrePaletteCouleurs(carte.couleur || "#1f6b2c");
+      document.getElementById("champModeQr").value = carte.modeQr || "pass";
+      rendrePaletteCouleurs(carte.couleur || "#163c72");
     }
 
     function dessinerQrCodeDansConteneur(elementCible, texteQr, taille) {
@@ -1529,11 +1560,11 @@
 
     function mettreAJourApercu() {
       const carte = obtenirCarteActive();
-      document.getElementById("carteVisuelle").style.background = carte.couleur || "#1f6b2c";
+      document.getElementById("carteVisuelle").style.background = carte.couleur || "#163c72";
       const blocEntreprise = document.getElementById("apercuEntreprise");
       blocEntreprise.textContent = carte.entreprise || "";
       blocEntreprise.style.display = carte.entreprise ? "inline-block" : "none";
-      const nomComplet = [carte.prenom, carte.nom].filter(Boolean).join(" ").trim() || carte.entreprise || "Prénom NOM";
+      const nomComplet = [carte.prenom, carte.nom].filter(Boolean).join(" ").trim() || carte.entreprise || "Nouvelle carte";
       document.getElementById("apercuNomComplet").textContent = nomComplet;
       const blocActivite = document.getElementById("apercuActivite");
       blocActivite.textContent = carte.activite || "";
@@ -1543,18 +1574,26 @@
         el.textContent = val ? prefix + val : "";
         el.style.display = val ? "block" : "none";
       };
+      const modeActuel = carte.modeQr || "pass";
+      const urlPass = construireUrlPassPro(carte);
+      setBadge("apercuPassUrl", "GRD Pass Pro : ", modeActuel === "pass" ? urlPass : "");
       setBadge("apercuTelephone", "Tél : ", carte.telephone);
       setBadge("apercuEmail", "E-mail : ", carte.email);
       setBadge("apercuSite", "Site : ", carte.siteWeb);
       const reseaux = construireResumeReseaux(carte);
       setBadge("apercuReseaux", "", reseaux.length > 0 ? reseaux.join(" • ") : "");
+      const mentionScan = document.getElementById("mentionScan");
+      mentionScan.textContent = modeActuel === "pass"
+        ? "Scannez pour ouvrir GRD Pass Pro"
+        : (modeActuel === "lien" ? "Scannez pour ouvrir le site web" : "Scannez pour enregistrer le contact");
       const donneesQr = obtenirDonneesQr(carte);
       dessinerQrCodeDansConteneur(document.getElementById("zoneQrCode"), donneesQr, 420);
     }
 
     function lierChampsFormulaire() {
       const champs = [
-        ["champLibelleCarte", "libelleCarte"], ["champEntreprise", "entreprise"], ["champActivite", "activite"],
+        ["champLibelleCarte", "libelleCarte"], ["champIdentifiantPass", "identifiantPass"],
+        ["champEntreprise", "entreprise"], ["champActivite", "activite"],
         ["champPrenom", "prenom"], ["champNom", "nom"], ["champTelephone", "telephone"], ["champEmail", "email"],
         ["champSiteWeb", "siteWeb"], ["champVille", "ville"], ["champFacebook", "facebook"], ["champInstagram", "instagram"],
         ["champTiktok", "tiktok"], ["champAutresReseaux", "autresReseaux"], ["champNote", "note"], ["champModeQr", "modeQr"]
@@ -1568,9 +1607,175 @@
           if (clePropriete === "libelleCarte" || clePropriete === "entreprise") rendreBarreCartes();
           mettreAJourApercu();
         };
-        element.addEventListener("input", gestionnaire);
-        element.addEventListener("change", gestionnaire);
+        const gestionnaireComplet = () => {
+          const carte = obtenirCarteActive();
+          if (clePropriete === "identifiantPass") {
+            carte.identifiantManuel = element.value.trim().length > 0;
+          }
+          gestionnaire();
+          if (["entreprise", "prenom", "nom", "libelleCarte"].includes(clePropriete)) {
+            synchroniserIdentifiantAutoSiBesoin(carte);
+            ecrireStockage();
+            mettreAJourApercu();
+          }
+        };
+        element.addEventListener("input", gestionnaireComplet);
+        element.addEventListener("change", gestionnaireComplet);
       });
+    }
+
+    async function enregistrerDansGoogleSheet() {
+      const carte = lireChampsVersCarteActive();
+      ecrireStockage();
+      mettreAJourApercu();
+
+      const idPropre = (carte.identifiantPass || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
+      if (!idPropre) {
+        afficherStatut("Renseigne d'abord l'identifiant GRD Pass Pro (?id=...).");
+        return;
+      }
+
+      const payload = {
+        carte: {
+          id: idPropre,
+          entreprise: (carte.entreprise || "").trim(),
+          activite: (carte.activite || "").trim(),
+          prenom: (carte.prenom || "").trim(),
+          nom: (carte.nom || "").trim(),
+          telephone: (carte.telephone || "").trim(),
+          email: (carte.email || "").trim(),
+          site_web: (carte.siteWeb || "").trim(),
+          ville: (carte.ville || "").trim(),
+          facebook: (carte.facebook || "").trim(),
+          instagram: (carte.instagram || "").trim(),
+          tiktok: (carte.tiktok || "").trim(),
+          autres_reseaux: (carte.autresReseaux || "").trim(),
+          logo_url: "",
+          couleur: (carte.couleur || "#163c72").trim(),
+          note: (carte.note || "").trim()
+        }
+      };
+
+      try {
+        await fetch(URL_APPS_SCRIPT_GRD_PASS_PRO, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        afficherStatut("Envoi effectué vers la base de données (id : " + idPropre + ").");
+      } catch (e) {
+        afficherStatut("Échec de l'envoi vers la base de données.");
+      }
+    }
+
+
+    function genererIdentifiantPassDepuisCarte(carte) {
+      const baseSource = (carte.entreprise || "")
+        || [carte.prenom, carte.nom].filter(Boolean).join(" ")
+        || (carte.libelleCarte || "");
+      const sansAccents = baseSource
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 32);
+      return sansAccents || "carte-grd";
+    }
+
+    function synchroniserIdentifiantAutoSiBesoin(carte) {
+      if (carte.identifiantManuel) return;
+      const autoId = genererIdentifiantPassDepuisCarte(carte);
+      carte.identifiantPass = autoId;
+      const champId = document.getElementById("champIdentifiantPass");
+      if (champId && document.activeElement !== champId) {
+        champId.value = autoId;
+      }
+    }
+
+    function appliquerDonneesCarte(carte, d, idFallback) {
+      if (d.id || idFallback) {
+        carte.identifiantPass = String(d.id || idFallback).trim();
+        carte.identifiantManuel = true;
+      }
+      carte.entreprise = d.entreprise || "";
+      carte.activite = d.activite || "";
+      carte.prenom = d.prenom || "";
+      carte.nom = d.nom || "";
+      carte.telephone = d.telephone || "";
+      carte.email = d.email || "";
+      carte.siteWeb = d.site_web || "";
+      carte.ville = d.ville || "";
+      carte.facebook = d.facebook || "";
+      carte.instagram = d.instagram || "";
+      carte.tiktok = d.tiktok || "";
+      carte.autresReseaux = d.autres_reseaux || carte.autresReseaux || "";
+      carte.couleur = d.couleur || carte.couleur || "#163c72";
+      carte.note = d.note || "";
+      if (!carte.libelleCarte || /^Carte \d+$/.test(carte.libelleCarte)) {
+        carte.libelleCarte = carte.entreprise || carte.identifiantPass || carte.libelleCarte;
+      }
+    }
+
+    async function resynchroniserAvecBase() {
+      const carteActive = lireChampsVersCarteActive();
+      const idPropre = (carteActive.identifiantPass || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
+
+      if (!idPropre && etatApplication.cartes.length > 0) {
+        const ok = window.confirm(
+          "Attention : cette synchronisation va effacer et remplacer toutes les cartes locales par celles de la base de données. Continuer ?"
+        );
+        if (!ok) return;
+      }
+
+      afficherStatut("Resynchronisation en cours...");
+      try {
+        const separateur = URL_APPS_SCRIPT_GRD_PASS_PRO.indexOf("?") === -1 ? "?" : "&";
+        const urlLecture = idPropre
+          ? URL_APPS_SCRIPT_GRD_PASS_PRO + separateur + "action=lire&id=" + encodeURIComponent(idPropre)
+          : URL_APPS_SCRIPT_GRD_PASS_PRO + separateur + "action=lire";
+
+        const reponse = await fetch(urlLecture);
+        if (!reponse.ok) throw new Error("HTTP " + reponse.status);
+        const resultat = await reponse.json();
+
+        if (!resultat || !resultat.ok) {
+          afficherStatut(resultat && resultat.error ? resultat.error : "Aucune carte trouvée dans la base de données.");
+          return;
+        }
+
+        const listeRecue = Array.isArray(resultat.cartes) && resultat.cartes.length > 0
+          ? resultat.cartes
+          : (resultat.carte ? [resultat.carte] : []);
+
+        if (listeRecue.length === 0) {
+          afficherStatut("Aucune carte trouvée dans la base de données.");
+          return;
+        }
+
+        if (!idPropre && Array.isArray(resultat.cartes) && resultat.cartes.length > 0) {
+          const cartesRemplacees = [];
+          for (const d of listeRecue) {
+            const idDist = String(d.id || "").trim();
+            const nouvelle = creerCarteVierge(d.entreprise || idDist || "Carte", d.couleur || "#163c72", idDist);
+            appliquerDonneesCarte(nouvelle, d, idDist);
+            cartesRemplacees.push(nouvelle);
+          }
+          etatApplication.cartes = cartesRemplacees;
+          etatApplication.identifiantActif = cartesRemplacees[0].identifiant;
+        } else {
+          const d = listeRecue[0];
+          appliquerDonneesCarte(carteActive, d, idPropre);
+        }
+
+        ecrireStockage();
+        remplirFormulaire();
+        mettreAJourApercu();
+        afficherStatut("Synchronisation terminée (" + listeRecue.length + " carte(s)).");
+      } catch (e) {
+        afficherStatut("Impossible de lire la base de données. Vérifiez le déploiement Apps Script.");
+      }
     }
 
     function dessinerRectangleArrondi(ctx, x, y, largeur, hauteur, rayon) {
@@ -1586,7 +1791,24 @@
     function decouperTexteLignes(ctx, texte, largeurMax) {
       const mots = (texte || "").split(/\s+/), lignes = [];
       let ligneCourante = "";
+      const pousserMorceauLong = (morceau) => {
+        let frag = "";
+        for (const ch of morceau) {
+          const essai = frag + ch;
+          if (ctx.measureText(essai).width <= largeurMax) frag = essai;
+          else {
+            if (frag) lignes.push(frag);
+            frag = ch;
+          }
+        }
+        if (frag) ligneCourante = frag;
+      };
       mots.forEach(mot => {
+        if (ctx.measureText(mot).width > largeurMax) {
+          if (ligneCourante) { lignes.push(ligneCourante); ligneCourante = ""; }
+          pousserMorceauLong(mot);
+          return;
+        }
         const test = ligneCourante ? ligneCourante + " " + mot : mot;
         if (ctx.measureText(test).width <= largeurMax) ligneCourante = test;
         else { if (ligneCourante) lignes.push(ligneCourante); ligneCourante = mot; }
@@ -1606,7 +1828,7 @@
       const toile = document.createElement("canvas");
       toile.width = largeurCarte; toile.height = hauteurCarte;
       const ctx = toile.getContext("2d");
-      ctx.fillStyle = carte.couleur || "#1f6b2c"; ctx.fillRect(0, 0, largeurCarte, hauteurCarte);
+      ctx.fillStyle = carte.couleur || "#163c72"; ctx.fillRect(0, 0, largeurCarte, hauteurCarte);
       let curseurY = 56; const centreX = largeurCarte / 2;
 
       if (carte.entreprise) {
@@ -1638,6 +1860,7 @@
       curseurY += tailleCadreQr + 34;
 
       const infos = [];
+      if ((carte.modeQr || "pass") === "pass") infos.push("Pass : " + construireUrlPassPro(carte));
       if (carte.telephone) infos.push("Tél : " + carte.telephone);
       if (carte.email) infos.push("E-mail : " + carte.email);
       if (carte.siteWeb) infos.push("Site : " + carte.siteWeb);
@@ -1656,11 +1879,11 @@
       }
 
       const lien = document.createElement("a");
-      lien.download = "carte-wallet-" + (carte.libelleCarte || "contact").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".png";
+      lien.download = "grd-pass-pro-" + (carte.libelleCarte || "contact").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".png";
       lien.href = toile.toDataURL("image/png");
       document.body.appendChild(lien); lien.click(); document.body.removeChild(lien);
       basculerVueMobile("apercu");
-      afficherStatut("Image PNG téléchargée pour Google Wallet.");
+      afficherStatut("QR code téléchargé.");
     }
 
     function exporterFichierVcf() {
@@ -1678,14 +1901,14 @@
 
     function exporterSauvegardeJson() {
       lireChampsVersCarteActive(); ecrireStockage();
-      const paquet = { application: "Cartes de Visite Wallet - GRD Solutions Numériques", version: 1, dateSauvegarde: new Date().toISOString(), donnees: etatApplication };
+      const paquet = { application: "GRD Pass Pro Wallet - GRD Solutions Numériques", version: 4, dateSauvegarde: new Date().toISOString(), donnees: etatApplication };
       const blob = new Blob([JSON.stringify(paquet, null, 2)], { type: "application/json;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const lien = document.createElement("a");
-      lien.href = url; lien.download = "sauvegarde-cartes-wallet-" + new Date().toISOString().slice(0, 10) + ".json";
+      lien.href = url; lien.download = "sauvegarde-grd-pass-pro-" + new Date().toISOString().slice(0, 10) + ".json";
       document.body.appendChild(lien); lien.click(); document.body.removeChild(lien);
       URL.revokeObjectURL(url);
-      afficherStatut("Sauvegarde .json téléchargée.");
+      afficherStatut("Sauvegarde téléchargée.");
     }
 
     function importerSauvegardeJson(fichier) {
@@ -1719,11 +1942,14 @@
         basculerVueMobile(vueMobileActive === "edition" ? "apercu" : "edition");
       });
       document.getElementById("boutonMobilePng").addEventListener("click", exporterCartePng);
+      document.getElementById("boutonEnregistrerSheet").addEventListener("click", enregistrerDansGoogleSheet);
+      document.getElementById("boutonResynchroniserBase").addEventListener("click", resynchroniserAvecBase);
       document.getElementById("boutonTelechargerPng").addEventListener("click", exporterCartePng);
       document.getElementById("boutonTelechargerVcf").addEventListener("click", exporterFichierVcf);
 
       document.getElementById("boutonNouvelleCarte").addEventListener("click", function () {
-        const nouvelle = creerCarteVierge("Carte " + (etatApplication.cartes.length + 1), "#116466");
+        const index = etatApplication.cartes.length + 1;
+        const nouvelle = creerCarteVierge("Carte " + index, "#116466", "");
         etatApplication.cartes.push(nouvelle);
         etatApplication.identifiantActif = nouvelle.identifiant;
         ecrireStockage(); remplirFormulaire(); mettreAJourApercu();
@@ -1731,8 +1957,10 @@
       });
 
       document.getElementById("boutonSupprimerCarte").addEventListener("click", function () {
+        const ok = window.confirm("Confirmer la réinitialisation ou la suppression de cette carte ?");
+        if (!ok) return;
         if (etatApplication.cartes.length <= 1) {
-          const vierge = creerCarteVierge("Carte 1", "#1f6b2c");
+          const vierge = creerCarteVierge("Carte 1", "#163c72", "");
           etatApplication.cartes = [vierge]; etatApplication.identifiantActif = vierge.identifiant;
         } else {
           etatApplication.cartes = etatApplication.cartes.filter(c => c.identifiant !== etatApplication.identifiantActif);
