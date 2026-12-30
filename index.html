@@ -828,6 +828,38 @@
       gap: 8px;
     }
 
+
+    .bloc-config-accueil.masque-configuree {
+      display: none !important;
+    }
+    .barre-base-compacte {
+      width: 100%;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: #f4f8fc;
+      border: 1px solid #c9d9ed;
+      font-size: 0.8rem;
+      color: var(--bleu-grd);
+      font-weight: 700;
+    }
+    .barre-base-compacte.visible {
+      display: flex;
+    }
+    .bouton-lien-base {
+      background: none;
+      border: none;
+      color: var(--bleu-grd);
+      text-decoration: underline;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
   </style>
 </head>
 <body>
@@ -858,14 +890,28 @@
         </p>
       </div>
 
-      <div class="bloc-config-sheet" id="blocConfigAccueil" style="width: 100%; text-align: left; margin-top: 4px;">
+      <div class="barre-base-compacte" id="barreBaseCompacte">
+        <span>Base de données connectée</span>
+        <button type="button" class="bouton-lien-base" id="boutonModifierBaseAccueil">Modifier</button>
+      </div>
+
+      <div class="bloc-config-sheet bloc-config-accueil" id="blocConfigAccueil" style="width: 100%; text-align: left; margin-top: 4px;">
         <div class="bloc-config-sheet-entete">
           <span class="bloc-sauvegarde-titre">Étape indispensable : Ma base Google Sheet</span>
           <span class="badge-etat-base" id="badgeEtatBaseAccueil">Non configurée</span>
         </div>
-        <div class="bloc-sauvegarde-desc">
-          Pour que vos cartes soient enregistrées dans <strong>votre propre Google Sheet</strong> et que vos QR codes fonctionnent, collez ci-dessous l'URL de votre déploiement Apps Script (finissant par <code>/exec</code>).
+        <div class="procedure-sheet">
+          <strong>Procédure rapide (1 fois) :</strong>
+          <ol>
+            <li>Créez un Google Sheet vierge (l'onglet <strong>Cartes</strong> sera créé automatiquement).</li>
+            <li>Allez dans <strong>Extensions &gt; Apps Script</strong>, effacez le contenu, collez le script copié et enregistrez.</li>
+            <li>Cliquez sur <strong>Déployer &gt; Nouveau déploiement &gt; Application Web</strong>. Exécuter en tant que : <em>Moi</em>. Qui a accès : <em>Tout le monde</em>.</li>
+            <li>Copiez l'URL fournie (<code>.../exec</code>) et collez-la dans la zone ci-dessous.</li>
+          </ol>
         </div>
+        <button type="button" class="bouton bouton-secondaire" id="boutonCopierCodeAccueil" style="font-size: 0.84rem; padding: 10px 10px;">
+          Copier le script
+        </button>
         <div class="ligne-url-script">
           <input
             type="url"
@@ -874,28 +920,14 @@
             placeholder="https://script.google.com/macros/s/.../exec"
           />
         </div>
-        <div class="actions-config-sheet">
-          <button type="button" class="bouton bouton-bleu" id="boutonEnregistrerUrlAccueil" style="font-size: 0.82rem; padding: 10px 8px;">
-            Valider &amp; Ouvrir
-          </button>
-          <button type="button" class="bouton bouton-secondaire" id="boutonCopierCodeAccueil" style="font-size: 0.82rem; padding: 10px 8px;">
-            Copier le script
-          </button>
-        </div>
-        <div class="procedure-sheet">
-          <strong>Procédure rapide (1 fois) :</strong>
-          <ol>
-            <li>Créez un Google Sheet vierge (l'onglet <strong>Cartes</strong> sera créé automatiquement).</li>
-            <li>Allez dans <strong>Extensions &gt; Apps Script</strong>, effacez le contenu, collez le script copié et enregistrez.</li>
-            <li>Cliquez sur <strong>Déployer &gt; Nouveau déploiement &gt; Application Web</strong>. Exécuter en tant que : <em>Moi</em>. Qui a accès : <em>Tout le monde</em>.</li>
-            <li>Copiez l'URL fournie (<code>.../exec</code>), collez-la ci-dessus puis cliquez sur <strong>Valider &amp; Ouvrir</strong>.</li>
-          </ol>
-        </div>
+        <button type="button" class="bouton bouton-bleu" id="boutonEnregistrerUrlAccueil" style="font-size: 0.88rem; padding: 11px 10px;">
+          Valider &amp; Ouvrir
+        </button>
       </div>
 
       <div class="accueil-actions">
-        <button type="button" class="bouton bouton-secondaire" id="boutonOuvrirApplication" onclick="if(typeof fermerEcranAccueil==='function'){fermerEcranAccueil();}else{var e=document.getElementById('ecranAccueilGrd');if(e)e.classList.add('cache');}">
-          Accéder à l'application (sans base en ligne)
+        <button type="button" class="bouton bouton-principal" id="boutonOuvrirApplication" onclick="if(typeof fermerEcranAccueil==='function'){fermerEcranAccueil();}else{var e=document.getElementById('ecranAccueilGrd');if(e)e.classList.add('cache');}">
+          Ouvrir l'application de cartes
         </button>
         <a
           href="https://grd-solutions-numeriques.vercel.app/"
@@ -2108,6 +2140,8 @@ const CODE_APPS_SCRIPT_MODELE = (function () {
       return new TextDecoder("utf-8").decode(bytes);
     })();
 
+    let forcerAffichageConfigAccueil = false;
+
     function mettreAJourInterfaceConfigSheet() {
       const urlActuelle = obtenirUrlAppsScript();
       const configuree = !!urlActuelle;
@@ -2115,6 +2149,8 @@ const CODE_APPS_SCRIPT_MODELE = (function () {
       const champAccueil = document.getElementById("champUrlAppsScriptAccueil");
       const badge = document.getElementById("badgeEtatBase");
       const badgeAccueil = document.getElementById("badgeEtatBaseAccueil");
+      const blocAccueil = document.getElementById("blocConfigAccueil");
+      const barreCompacte = document.getElementById("barreBaseCompacte");
 
       if (champUrl) champUrl.value = urlActuelle;
       if (champAccueil) champAccueil.value = urlActuelle;
@@ -2126,6 +2162,12 @@ const CODE_APPS_SCRIPT_MODELE = (function () {
       if (badgeAccueil) {
         badgeAccueil.textContent = configuree ? "Connectée" : "Non configurée";
         badgeAccueil.classList.toggle("perso", configuree);
+      }
+      if (blocAccueil) {
+        blocAccueil.classList.toggle("masque-configuree", configuree && !forcerAffichageConfigAccueil);
+      }
+      if (barreCompacte) {
+        barreCompacte.classList.toggle("visible", configuree && !forcerAffichageConfigAccueil);
       }
     }
 
@@ -2149,6 +2191,7 @@ const CODE_APPS_SCRIPT_MODELE = (function () {
             return;
           }
           enregistrerUrlAppsScript(saisie);
+          forcerAffichageConfigAccueil = false;
           mettreAJourInterfaceConfigSheet();
           mettreAJourApercu();
           afficherStatut("Base Google Sheet personnelle enregistrée. Le QR code utilise maintenant votre URL.");
@@ -2180,6 +2223,14 @@ const CODE_APPS_SCRIPT_MODELE = (function () {
             zone.remove();
             afficherStatut("Code Apps Script copié ! Collez-le dans Extensions > Apps Script de votre Google Sheet.");
           }
+        });
+      }
+
+      const btnModifierAccueil = document.getElementById("boutonModifierBaseAccueil");
+      if (btnModifierAccueil) {
+        btnModifierAccueil.addEventListener("click", () => {
+          forcerAffichageConfigAccueil = true;
+          mettreAJourInterfaceConfigSheet();
         });
       }
 
